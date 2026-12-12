@@ -1,0 +1,82 @@
+[
+  {
+    "reference_backend": "NumPy dense inverse (reduced grids)",
+    "profile": "cylinder",
+    "nr": 4,
+    "nz": 6,
+    "lumped_reference": {
+      "center_C": 475.46776918230694,
+      "peak_wall_delta_C": 24.064084864411313,
+      "max_inner_rate_C_min": 32.157825829265164,
+      "energy_balance_relative": 4.463145132133953e-15
+    },
+    "difference_C": 1.166540641861502e-09,
+    "consistent_unmodified_reference": {
+      "center_C": 475.4682938560307,
+      "peak_wall_delta_C": 24.405521986776677,
+      "max_inner_rate_C_min": 32.101438767953255,
+      "energy_balance_relative": 5.1804296730726514e-14
+    },
+    "scheme_difference_final_C": 0.004106881471329871
+  },
+  {
+    "reference_backend": "NumPy dense inverse (reduced grids)",
+    "profile": "cylinder",
+    "nr": 8,
+    "nz": 12,
+    "lumped_reference": {
+      "center_C": 475.4605001840116,
+      "peak_wall_delta_C": 24.143917703842163,
+      "max_inner_rate_C_min": 32.127014624067925,
+      "energy_balance_relative": 1.9479935894632826e-13
+    },
+    "difference_C": 1.3029080037085805e-09,
+    "consistent_unmodified_reference": {
+      "center_C": 475.46063490232143,
+      "peak_wall_delta_C": 24.226642301222796,
+      "max_inner_rate_C_min": 32.11339162408886,
+      "energy_balance_relative": 3.3412382896456937e-13
+    },
+    "scheme_difference_final_C": 0.0007961382265193606
+  },
+  {
+    "reference_backend": "NumPy dense inverse (reduced grids)",
+    "profile": "flange",
+    "nr": 4,
+    "nz": 6,
+    "lumped_reference": {
+      "center_C": 469.17515804964944,
+      "peak_wall_delta_C": 29.382607366641295,
+      "max_inner_rate_C_min": 31.992277153535383,
+      "energy_balance_relative": 3.084866606929963e-14
+    },
+    "difference_C": 1.5321006685553584e-09,
+    "consistent_unmodified_reference": {
+      "center_C": 469.17225273072063,
+      "peak_wall_delta_C": 29.680844239928092,
+      "max_inner_rate_C_min": 31.934305109792632,
+      "energy_balance_relative": 4.6205002977982734e-15
+    },
+    "scheme_difference_final_C": 0.015608186176962136
+  },
+  {
+    "reference_backend": "NumPy dense inverse (reduced grids)",
+    "profile": "flange",
+    "nr": 8,
+    "nz": 12,
+    "lumped_reference": {
+      "center_C": 469.0990253976103,
+      "peak_wall_delta_C": 29.629752776601222,
+      "max_inner_rate_C_min": 31.97255600972477,
+      "energy_balance_relative": 4.077541093586293e-15
+    },
+    "difference_C": 3.1572540137858596e-09,
+    "consistent_unmodified_reference": {
+      "center_C": 469.0983188415251,
+      "peak_wall_delta_C": 29.704249837891794,
+      "max_inner_rate_C_min": 31.958125774372974,
+      "energy_balance_relative": 3.873662897123505e-14
+    },
+    "scheme_difference_final_C": 0.003656073482204647
+  }
+]

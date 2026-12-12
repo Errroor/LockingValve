@@ -1,0 +1,152 @@
+{
+  "demonstration": true,
+  "evaluation": {
+    "criteria": [
+      {
+        "end_s": null,
+        "equality": "unspecified",
+        "interval": "unspecified",
+        "quantity": "max_temperature",
+        "region": "unspecified",
+        "source": "ВКР, раздел 4.4: зависящее от температуры ограничение; постоянный предел не согласован",
+        "start_s": null,
+        "unit": "degC"
+      },
+      {
+        "end_s": null,
+        "equality": "unspecified",
+        "interval": "unspecified",
+        "quantity": "temperature_difference",
+        "region": "unspecified",
+        "source": "ВКР, раздел 4.4: зависящее от температуры ограничение; постоянный предел не согласован",
+        "start_s": null,
+        "unit": "degC"
+      },
+      {
+        "end_s": null,
+        "equality": "unspecified",
+        "interval": "unspecified",
+        "quantity": "heating_rate",
+        "region": "unspecified",
+        "source": "ВКР, раздел 4.4: зависящее от температуры ограничение; постоянный предел не согласован",
+        "start_s": null,
+        "unit": "degC/min"
+      }
+    ],
+    "target": {
+      "region": "unspecified",
+      "rule": "unspecified",
+      "source": "ВКР, раздел 4.4: цель относится к внутренней поверхности; в текущем ядре выбирается область ячеек отдельно"
+    }
+  },
+  "format": "lockingvalve-project",
+  "geometry": {
+    "inlet_mm": null,
+    "inner_radius_mm": null,
+    "length_mm": null,
+    "outer_radius_mm": null,
+    "outlet_mm": null,
+    "stem_mm": null,
+    "wall_mm": 47.3
+  },
+  "initial_temperature_c": 497,
+  "material": {
+    "conductivity_w_m_k": 45,
+    "density_kg_m3": 7700,
+    "heat_capacity_j_kg_k": 514,
+    "id": "Сталь корпуса СК (марка в использованном разделе ВКР не указана)",
+    "source": "ВКР Чучман 4-44, раздел 3.1, таблица 9; не является физической валидацией модели"
+  },
+  "model": "axisymmetric-2d",
+  "modes": [
+    {
+      "boundaries": [
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "time_s": 0,
+              "temperature_c": 497
+            }
+          ],
+          "region": "inner_wall",
+          "source": "ВКР, таблица 9 и рисунок 7; номинальное состояние таблицы 8",
+          "transfer_w_m2_k": 8000,
+          "type": "convection"
+        },
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "time_s": 0,
+              "temperature_c": 30
+            }
+          ],
+          "region": "outer_wall",
+          "source": "ВКР, таблица 9 и рисунок 7; номинальное состояние таблицы 8",
+          "transfer_w_m2_k": 2,
+          "type": "convection"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_min",
+          "source": "Торцевое условие для 2D модели в ВКР не задано",
+          "transfer_w_m2_k": null,
+          "type": "unspecified"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_max",
+          "source": "Торцевое условие для 2D модели в ВКР не задано",
+          "transfer_w_m2_k": null,
+          "type": "unspecified"
+        }
+      ],
+      "end_c": 497,
+      "id": "diploma-nominal",
+      "included": true,
+      "name": "Номинальное состояние 497 °C (черновик)",
+      "ramp_s": null,
+      "start_c": 497,
+      "transfer_w_m2_k": 8000
+    }
+  ],
+  "name": "ВКР: параметры СК, геометрия требует уточнения",
+  "project_id": "diploma-nominal-draft-v1",
+  "schema_version": 4,
+  "settings": {
+    "environment_c": 30,
+    "max_c": null,
+    "max_delta_c": null,
+    "max_duration_s": null,
+    "max_rate_c_min": null,
+    "outer_transfer_w_m2_k": 2,
+    "source": "ВКР: рис. 7, среда 30 C и наружная теплоотдача 2; раздел 4.4, цель 497 C и зона 0.5 C. Динамические ограничения не заменены постоянными.",
+    "target_c": 497,
+    "tolerance_c": 0.5
+  },
+  "template": {
+    "id": "blank-axisymmetric",
+    "version": 1
+  },
+  "units": {
+    "conductivity": "W/(m*K)",
+    "density": "kg/m3",
+    "heat_capacity": "J/(kg*K)",
+    "heat_transfer": "W/(m2*K)",
+    "heating_rate": "degC/min",
+    "length": "mm",
+    "temperature": "degC",
+    "time": "s"
+  }
+}

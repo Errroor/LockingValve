@@ -1,0 +1,197 @@
+{
+  "format": "lockingvalve-diploma-wall-probe",
+  "schema_version": 1,
+  "experiment_kind": "exploratory surrogate comparison; no parameter fitting",
+  "source_revision": "137df71ca24d74020f0f5854cc23db4845c1f49e",
+  "script_sha256": "d989653366461d7d4f9fcc0bfeea5132fe82a01e26793635cf3840b8887a9337",
+  "geometry": {
+    "inner_radius_m": 1.3237144927536242,
+    "outer_radius_m": 1.371014492753624,
+    "length_m": 0.23217105863299725,
+    "wall_thickness_m": 0.0473,
+    "inner_area_m2": 1.931,
+    "outer_area_m2": 2.0,
+    "volume_m3": 0.09296814999999979,
+    "diploma_volume_m3": 0.093,
+    "volume_difference_percent": -0.034247311828180756,
+    "interpretation": "Equivalent cylinder constrained by areas and thickness; not measured valve radii"
+  },
+  "hypotheses": [
+    "Equivalent cylinder matches the supplied areas and wall thickness, not real valve radii",
+    "Axial end faces are insulated; response is uniform in z",
+    "25 percent valve stroke is replaced by an instantaneous 25 degC steam-temperature step",
+    "The initial field is uniform 472 degC; subtracting an unforced baseline removes shared cooling drift",
+    "The observable is the reconstructed inner face temperature, not the first cell-centre temperature"
+  ],
+  "hypotheses_approved_as_physical_specification": false,
+  "physical_validation_checked": false,
+  "reference_sha256": "da8ef56ea1765494d5a3e890e5ee23494e13765242fed368554cd49d4c8e7764",
+  "reference_kind": "digitized_simulation_plot",
+  "metric": "maximum absolute difference of temperature rises divided by 25 degC over all digitized times",
+  "target_percent": 5.0,
+  "target_absolute_c": 1.25,
+  "interpolation": "Linear interpolation of model samples every 5 s to original reference times; no extrapolation",
+  "numerical_checks": "32/64/128 radial cells, 4 axial cells; final grid also repeated with half stability step",
+  "grids": [
+    {
+      "radial_cells": 32,
+      "axial_cells": 4,
+      "stability_step_s": 0.07681430179693917,
+      "max_absolute_difference_c": 15.414087567697802,
+      "at_time_s": 17.035775127768314,
+      "max_error_percent_of_25_c_step": 61.65635027079121,
+      "rms_error_percent_of_25_c_step": 15.42384551289942,
+      "minimum_separation_percent_with_raster_bounds": 47.60839728293849,
+      "observed_5_percent_metric_passed": false,
+      "steady_inner_surface_rise_exact_c": 24.993542157800622,
+      "last_inner_surface_rise_c": 24.993542157792678,
+      "steady_surface_error_c": 7.94386778579792e-12
+    },
+    {
+      "radial_cells": 64,
+      "axial_cells": 4,
+      "stability_step_s": 0.019212914421736185,
+      "max_absolute_difference_c": 15.41036165297125,
+      "at_time_s": 17.035775127768314,
+      "max_error_percent_of_25_c_step": 61.641446611885,
+      "rms_error_percent_of_25_c_step": 15.422997361512374,
+      "minimum_separation_percent_with_raster_bounds": 47.603228704325424,
+      "observed_5_percent_metric_passed": false,
+      "steady_inner_surface_rise_exact_c": 24.993542157800622,
+      "last_inner_surface_rise_c": 24.99354215776035,
+      "steady_surface_error_c": 4.027356226288248e-11
+    },
+    {
+      "radial_cells": 128,
+      "axial_cells": 4,
+      "stability_step_s": 0.0048038126460756584,
+      "max_absolute_difference_c": 15.40942801005728,
+      "at_time_s": 17.035775127768314,
+      "max_error_percent_of_25_c_step": 61.63771204022912,
+      "rms_error_percent_of_25_c_step": 15.422784793703883,
+      "minimum_separation_percent_with_raster_bounds": 47.601933826581096,
+      "observed_5_percent_metric_passed": false,
+      "steady_inner_surface_rise_exact_c": 24.993542157800622,
+      "last_inner_surface_rise_c": 24.993542157632483,
+      "steady_surface_error_c": 1.681392802765913e-10
+    }
+  ],
+  "spatial_refinement": {
+    "max_change_32_to_64_c": 1.362147199634978,
+    "max_change_64_to_128_c": 0.7460533240256135,
+    "max_change_64_to_128_for_saved_t_ge_5_c": 0.0044109937656848786
+  },
+  "temporal_refinement": {
+    "max_step_s": 0.0024019063230378292,
+    "max_change_c": 0.0008894260248339947
+  },
+  "mpi_equivalence": [
+    {
+      "processes": 1,
+      "max_temperature_difference_c": 0.0,
+      "technical_limit_passed": true
+    },
+    {
+      "processes": 2,
+      "max_temperature_difference_c": 0.0,
+      "technical_limit_passed": true
+    },
+    {
+      "processes": 4,
+      "max_temperature_difference_c": 0.0,
+      "technical_limit_passed": true
+    }
+  ],
+  "status": "completed_exploratory_comparison",
+  "binary_sha256": {
+    "lockingvalve_solver.exe": "9a9462a15aa5b1cbb6ad56f86a0e6abad4ac52cde3fc9c163f40acd6fe6b0e07",
+    "benchmark_driver.exe": "d6786c5716ded1860ab37709a2e3d3a749984954c65a85c8d92ff035f8051956",
+    "mpiexec.exe": "161d18ac9f66d28add3aec8719f834297d0dc08ce07ec536c8aed5a9172fca8e",
+    "lockingvalve_mpi.exe": "3ee1bdb18bca5718869a32f2fdc40dd055913ecd06c57c1360e660cffd54a501",
+    "lockingvalve_mpi_host.exe": "c7f9a1d404c9e7af2c62a3b1695d403c01a73029b0943035213324d3593765fb"
+  },
+  "interpretation": "The declared H1 hypothesis has been tested; its discrepancy does not by itself identify the missing steam/valve dynamics or establish physical validation.",
+  "source_revision_is_base": true,
+  "raw_report": "build-qt/diploma-wall-probe-02/report.json",
+  "raw_report_sha256": "8be686e507de75f976eb4ca3bfb14fef5f306c46d1209b042767cbf242ab8434",
+  "runs": [
+    {
+      "label": "r32-baseline",
+      "request_sha256": "1c2f814c6c481a7fdbfb2e0198a85ace44b8bfc796486631ac5dcae037cc6aae",
+      "result_sha256": "6cd8c9618cfeda830f796a12503f9064153ab88f961cef6f6a9e84937ea78c7b",
+      "compute_s": 0.033205200000000934,
+      "steps": 52866
+    },
+    {
+      "label": "r32-step",
+      "request_sha256": "8a07649476c86f350310a8a777cc764576e1fa5194550bd35737680a3f8ee3cd",
+      "result_sha256": "e7e508151806880d28adaa99ba727575c7f55b26147c5498a0476cbeeb76d930",
+      "compute_s": 0.03162320000000362,
+      "steps": 52866
+    },
+    {
+      "label": "r64-baseline",
+      "request_sha256": "871d26e9890d7915b287b45c786e80843a672d4fc7ec452ba4ef867bbcb0ce9c",
+      "result_sha256": "a21586d53cc2c2a83fdf3be3a5a217df3efeb8a6d7d5d9b675aba0cfdab3c6cd",
+      "compute_s": 0.23655420000044505,
+      "steps": 209061
+    },
+    {
+      "label": "r64-step",
+      "request_sha256": "6ed822103007fb4311d3440b75a02abe4f14f1ae821450970a60bdac25c2e2d0",
+      "result_sha256": "541419baaac273f239125f2fd5f1725da4b787f18625f8c3f0ccaec3c527a4cf",
+      "compute_s": 0.23866490000044363,
+      "steps": 209061
+    },
+    {
+      "label": "r128-baseline",
+      "request_sha256": "9096f8605363e74a5f16498fa057904b823d9a1fae0906300ee008a541a78acc",
+      "result_sha256": "16affd8a0a380b5ce000b9ae028b89fedd0e8d124600e24d3de92f2f82e8e7fd",
+      "compute_s": 1.8320620999641235,
+      "steps": 833841
+    },
+    {
+      "label": "r128-step",
+      "request_sha256": "8aaf6f5cea8bdc3c22c348b3fbd781c148fe054d3dd84b0eb65565d85fe71e8c",
+      "result_sha256": "2a60de0619de4d5e7547a332cee84c79e47af78760d810515e161f2860af5931",
+      "compute_s": 1.8253212999649437,
+      "steps": 833841
+    },
+    {
+      "label": "r128-halfstep-baseline",
+      "request_sha256": "e36738775a014c7dbd56bbc28ff74ab17d43b13d836bde9133bd3bb6eefc6605",
+      "result_sha256": "7b6201fd6386a486358a3b385710706e21ad09ae8be944a9725b9d75bfcc9347",
+      "compute_s": 3.7276866000330933,
+      "steps": 1667682
+    },
+    {
+      "label": "r128-halfstep-step",
+      "request_sha256": "8be6b19777b697725f0138be2b805c20cdcb360c947aeb9001e1f4efe6572569",
+      "result_sha256": "57545b533dc21bf4f9532d6af4dda15b46fc75c7d1aacf3b9ec45b8115500685",
+      "compute_s": 3.648305800030207,
+      "steps": 1667682
+    },
+    {
+      "label": "r128-mpi1",
+      "request_sha256": "270217be994c41e2557840ea26efa3782d418a8b2bbd39131728bef3fd974950",
+      "result_sha256": "5d781fc577bf930a718452087c3634e02aa2e2410bdce451542e4d7bda6fab7c",
+      "compute_s": 1.9203132080147043,
+      "steps": 833841
+    },
+    {
+      "label": "r128-mpi2",
+      "request_sha256": "9867369dd4a518b64d19ce98f3d54fcb1f9000ce8585f5ab9b09e570f01c02b9",
+      "result_sha256": "905fe01595cb07170ab4bcd51670379773c478c42f5e38c1f0dadd3c9941734c",
+      "compute_s": 1.4006556972162798,
+      "steps": 833841
+    },
+    {
+      "label": "r128-mpi4",
+      "request_sha256": "e4837851c02cbf4ae463c2a438e2413976ac852962f544f130c970cafd322499",
+      "result_sha256": "b678f7e9b791fe615f3392dbc9a540dcdd29b7b983d4c681a2c9cc3d6cb97afa",
+      "compute_s": 1.0263361940160394,
+      "steps": 833841
+    }
+  ],
+  "comparison_csv_sha256": "055b06fa6e10f9064be4a85a9c1ae3d8f0754bf6e06e94d0f462b198eefc2a17"
+}

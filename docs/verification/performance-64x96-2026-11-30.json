@@ -1,0 +1,761 @@
+{
+  "format": "lockingvalve-performance",
+  "schema_version": 1,
+  "source_revision": "e757870ff7b94ee84e5c58d1eb726f4282f60e04",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "logical_processors": 12,
+  "environment": {
+    "cpu": "AMD Ryzen 5 7500F 6-Core Processor             ",
+    "physical_cores": 6,
+    "logical_processors": 12,
+    "physical_memory_bytes": 33883607040,
+    "os_caption": "Майкрософт Windows 11 Pro",
+    "os_version": "10.0.26200",
+    "os_build": "26200",
+    "mpi_runtime_version": "10.1.12498.52",
+    "build_type": "Release",
+    "power_scheme": "GUID схемы питания: 381b4222-f694-41f0-9685-ff5bb260df2e  (Сбалансированная)",
+    "affinity": "No task-specific affinity or priority changes; MPI launcher defaults",
+    "scope": "Local computer, educational annular-wall example, not an approved release target"
+  },
+  "compiler": {
+    "build_date": "Nov 30 2026",
+    "compiler": "MSVC",
+    "compiler_version": 194435229,
+    "cplusplus": 199711,
+    "ndebug": true
+  },
+  "warmups_per_backend": 1,
+  "measured_cycles": 5,
+  "order": "rotating backend order per cycle; all warmups excluded",
+  "timing": {
+    "compute_s": "production worker timer: sequential profile and step; MPI maximum of local accumulated halo exchange, profile, step and copy times; excludes setup, gather, progress, JSON and file I/O",
+    "process_wall_s": "Python perf_counter around child process: includes worker/MPI startup, input, solve, progress output, JSON and file I/O; on Windows includes the production MPI supervisor and its child cleanup; excludes later contract validation and comparison; Qt is not included"
+  },
+  "temperature_error_metric": "max absolute difference over every cell at saved times only, degC",
+  "temperature_limit_c": 0.01,
+  "summary": {
+    "sequential": {
+      "compute_s": {
+        "count": 5,
+        "median": 0.7985880999999426,
+        "min": 0.7880509999999916,
+        "max": 0.8548104000000354,
+        "speedup_ratio_of_medians": 1.0
+      },
+      "process_wall_s": {
+        "count": 5,
+        "median": 0.831469599972479,
+        "min": 0.818568899994716,
+        "max": 0.8880681999726221,
+        "speedup_ratio_of_medians": 1.0
+      }
+    },
+    "mpi-1": {
+      "compute_s": {
+        "count": 5,
+        "median": 0.8103277006885037,
+        "min": 0.7973952990723774,
+        "max": 0.8224094006000087,
+        "speedup_ratio_of_medians": 0.9855125269954533
+      },
+      "process_wall_s": {
+        "count": 5,
+        "median": 0.9160902999574319,
+        "min": 0.9030601000413299,
+        "max": 0.9237937999423593,
+        "speedup_ratio_of_medians": 0.9076284292182933
+      }
+    },
+    "mpi-2": {
+      "compute_s": {
+        "count": 5,
+        "median": 0.49970710079651326,
+        "min": 0.48800220037810504,
+        "max": 0.5054555987007916,
+        "speedup_ratio_of_medians": 1.5981123716813808
+      },
+      "process_wall_s": {
+        "count": 5,
+        "median": 0.6072385999141261,
+        "min": 0.6056673000566661,
+        "max": 0.6221950999461114,
+        "speedup_ratio_of_medians": 1.3692634165385122
+      }
+    },
+    "mpi-4": {
+      "compute_s": {
+        "count": 5,
+        "median": 0.29410700174048543,
+        "min": 0.2649813995230943,
+        "max": 0.32591540121939033,
+        "speedup_ratio_of_medians": 2.7152978177126226
+      },
+      "process_wall_s": {
+        "count": 5,
+        "median": 0.3999425999354571,
+        "min": 0.3864799999864772,
+        "max": 0.44201709993649274,
+        "speedup_ratio_of_medians": 2.078972332796411
+      }
+    }
+  },
+  "physical_validation_checked": false,
+  "release_target_approved": false,
+  "release_speedup_target_confirmed": false,
+  "observed_compute_speedup_ge_2_on_4": true,
+  "status": "completed",
+  "started_at_utc": "2026-11-30T06:38:49.263887+00:00",
+  "completed_at_utc": "2026-11-30T06:39:06.602468+00:00",
+  "raw_report": "build-qt/performance-64x96-01/report.json",
+  "raw_report_sha256": "afd44f9875c683554d2373dc35c77f4e34573dc000566ae8d0e056993a2ccb58",
+  "request": {
+    "format": "lockingvalve-solver-request",
+    "input_revision": "benchmark-input-v1",
+    "mesh": {
+      "axial_cells": 96,
+      "radial_cells": 64
+    },
+    "mode_id": "fdb1a5aeb421d5f887bbc8c649f44893",
+    "model": "annular-wall-fvm-v1",
+    "project": {
+      "demonstration": true,
+      "evaluation": {
+        "criteria": [
+          {
+            "end_s": null,
+            "equality": "allow",
+            "interval": "all",
+            "quantity": "max_temperature",
+            "region": "whole_model",
+            "source": "First-run tutorial; synthetic criterion, not approved for equipment",
+            "start_s": null,
+            "unit": "degC"
+          },
+          {
+            "end_s": null,
+            "equality": "allow",
+            "interval": "all",
+            "quantity": "temperature_difference",
+            "region": "whole_model",
+            "source": "First-run tutorial; synthetic criterion, not approved for equipment",
+            "start_s": null,
+            "unit": "degC"
+          },
+          {
+            "end_s": null,
+            "equality": "allow",
+            "interval": "all",
+            "quantity": "heating_rate",
+            "region": "whole_model",
+            "source": "First-run tutorial; synthetic criterion, not approved for equipment",
+            "start_s": null,
+            "unit": "degC/min"
+          }
+        ],
+        "target": {
+          "region": "whole_model",
+          "rule": "minimum_within_tolerance",
+          "source": "First-run tutorial; synthetic target for interface verification"
+        }
+      },
+      "format": "lockingvalve-project",
+      "geometry": {
+        "inlet_mm": 180.0,
+        "inner_radius_mm": 120.0,
+        "length_mm": 480.0,
+        "outer_radius_mm": 260.0,
+        "outlet_mm": 180.0,
+        "stem_mm": 55.0,
+        "wall_mm": 140.0
+      },
+      "initial_temperature_c": 25.0,
+      "material": {
+        "conductivity_w_m_k": 35.0,
+        "density_kg_m3": 7800.0,
+        "heat_capacity_j_kg_k": 520.0,
+        "id": "15X1M1F",
+        "source": "Figma demo, unverified"
+      },
+      "model": "axisymmetric-2d",
+      "modes": [
+        {
+          "boundaries": [
+            {
+              "after_last": "hold",
+              "interpolation": "linear",
+              "jumps": "reject",
+              "points": [
+                {
+                  "temperature_c": 25.0,
+                  "time_s": 0.0
+                },
+                {
+                  "temperature_c": 550.0,
+                  "time_s": 1680.0
+                }
+              ],
+              "region": "inner_wall",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": 920.0,
+              "type": "convection"
+            },
+            {
+              "after_last": "hold",
+              "interpolation": "linear",
+              "jumps": "reject",
+              "points": [
+                {
+                  "temperature_c": 25.0,
+                  "time_s": 0.0
+                }
+              ],
+              "region": "outer_wall",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": 15.0,
+              "type": "convection"
+            },
+            {
+              "after_last": "unspecified",
+              "interpolation": "unspecified",
+              "jumps": "unspecified",
+              "points": [],
+              "region": "z_min",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": null,
+              "type": "insulated"
+            },
+            {
+              "after_last": "unspecified",
+              "interpolation": "unspecified",
+              "jumps": "unspecified",
+              "points": [],
+              "region": "z_max",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": null,
+              "type": "insulated"
+            }
+          ],
+          "end_c": 550.0,
+          "id": "fdb1a5aeb421d5f887bbc8c649f44893",
+          "included": true,
+          "name": "A – Быстрый",
+          "ramp_s": 1680.0,
+          "start_c": 25.0,
+          "transfer_w_m2_k": 920.0
+        },
+        {
+          "boundaries": [
+            {
+              "after_last": "hold",
+              "interpolation": "linear",
+              "jumps": "reject",
+              "points": [
+                {
+                  "temperature_c": 25.0,
+                  "time_s": 0.0
+                },
+                {
+                  "temperature_c": 535.0,
+                  "time_s": 2520.0
+                }
+              ],
+              "region": "inner_wall",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": 850.0,
+              "type": "convection"
+            },
+            {
+              "after_last": "hold",
+              "interpolation": "linear",
+              "jumps": "reject",
+              "points": [
+                {
+                  "temperature_c": 25.0,
+                  "time_s": 0.0
+                }
+              ],
+              "region": "outer_wall",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": 15.0,
+              "type": "convection"
+            },
+            {
+              "after_last": "unspecified",
+              "interpolation": "unspecified",
+              "jumps": "unspecified",
+              "points": [],
+              "region": "z_min",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": null,
+              "type": "insulated"
+            },
+            {
+              "after_last": "unspecified",
+              "interpolation": "unspecified",
+              "jumps": "unspecified",
+              "points": [],
+              "region": "z_max",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": null,
+              "type": "insulated"
+            }
+          ],
+          "end_c": 535.0,
+          "id": "17255b244fd80307cc2d9617eb152994",
+          "included": true,
+          "name": "B – Сбалансированный",
+          "ramp_s": 2520.0,
+          "start_c": 25.0,
+          "transfer_w_m2_k": 850.0
+        },
+        {
+          "boundaries": [
+            {
+              "after_last": "hold",
+              "interpolation": "linear",
+              "jumps": "reject",
+              "points": [
+                {
+                  "temperature_c": 25.0,
+                  "time_s": 0.0
+                },
+                {
+                  "temperature_c": 520.0,
+                  "time_s": 3480.0
+                }
+              ],
+              "region": "inner_wall",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": 720.0,
+              "type": "convection"
+            },
+            {
+              "after_last": "hold",
+              "interpolation": "linear",
+              "jumps": "reject",
+              "points": [
+                {
+                  "temperature_c": 25.0,
+                  "time_s": 0.0
+                }
+              ],
+              "region": "outer_wall",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": 15.0,
+              "type": "convection"
+            },
+            {
+              "after_last": "unspecified",
+              "interpolation": "unspecified",
+              "jumps": "unspecified",
+              "points": [],
+              "region": "z_min",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": null,
+              "type": "insulated"
+            },
+            {
+              "after_last": "unspecified",
+              "interpolation": "unspecified",
+              "jumps": "unspecified",
+              "points": [],
+              "region": "z_max",
+              "source": "Teaching example: annular wall, unverified physical parameters",
+              "transfer_w_m2_k": null,
+              "type": "insulated"
+            }
+          ],
+          "end_c": 520.0,
+          "id": "ddddd0eddd25802326fef2b44b377e84",
+          "included": true,
+          "name": "C – Щадящий",
+          "ramp_s": 3480.0,
+          "start_c": 25.0,
+          "transfer_w_m2_k": 720.0
+        }
+      ],
+      "name": "Учебный первый расчёт",
+      "project_id": "first-run-annular-wall-v1",
+      "schema_version": 4,
+      "settings": {
+        "environment_c": 25.0,
+        "max_c": 600,
+        "max_delta_c": 300,
+        "max_duration_s": 5400.0,
+        "max_rate_c_min": 20,
+        "outer_transfer_w_m2_k": 15.0,
+        "source": "First-run tutorial; synthetic criteria, not approved engineering limits",
+        "target_c": 300,
+        "tolerance_c": 10
+      },
+      "template": {
+        "id": "demo-dn180",
+        "version": 1
+      },
+      "units": {
+        "conductivity": "W/(m*K)",
+        "density": "kg/m3",
+        "heat_capacity": "J/(kg*K)",
+        "heat_transfer": "W/(m2*K)",
+        "heating_rate": "degC/min",
+        "length": "mm",
+        "temperature": "degC",
+        "time": "s"
+      }
+    },
+    "run_id": "benchmark-template",
+    "schema_version": 1,
+    "time": {
+      "duration_s": 5400.0,
+      "max_step_s": 1.0,
+      "output_interval_s": 5400.0
+    }
+  },
+  "binary_sha256": {
+    "benchmark_driver.exe": "d6786c5716ded1860ab37709a2e3d3a749984954c65a85c8d92ff035f8051956",
+    "lockingvalve_solver.exe": "9a9462a15aa5b1cbb6ad56f86a0e6abad4ac52cde3fc9c163f40acd6fe6b0e07",
+    "lockingvalve_mpi.exe": "3ee1bdb18bca5718869a32f2fdc40dd055913ecd06c57c1360e660cffd54a501",
+    "mpiexec.exe": "161d18ac9f66d28add3aec8719f834297d0dc08ce07ec536c8aed5a9172fca8e",
+    "lockingvalve_mpi_host.exe": "c7f9a1d404c9e7af2c62a3b1695d403c01a73029b0943035213324d3593765fb"
+  },
+  "max_temperature_difference_c": 0.0,
+  "samples": [
+    {
+      "phase": "warmup",
+      "cycle": 1,
+      "backend": "sequential",
+      "processes": 1,
+      "run_id": "df2357d6-4e36-4b5c-969c-c36ffc326342",
+      "compute_s": 0.8797705999999437,
+      "process_wall_s": 0.9125451999716461,
+      "steps": 29005,
+      "solver_version": "sequential-fvm-1",
+      "request_sha256": "c6b83ce690fedf8e5a3752b6fff6d3ef9d1a0a3870cd89c2ab8d720f79200458",
+      "result_sha256": "3977a2bce2b09af65849e4f7de2e4cf09eaa7979cefc65c0267abce4cf877bb1",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "warmup",
+      "cycle": 1,
+      "backend": "mpi-1",
+      "processes": 1,
+      "run_id": "22807702-1ba5-4f3a-94ff-8e9126cc7152",
+      "compute_s": 0.8719275008188561,
+      "process_wall_s": 0.9854546000715345,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "22302a97ebc0d5416d52f609caafe1e7a716f60ae51618c0a63de07d7fc70a97",
+      "result_sha256": "e657926772876f8aa320da539d16f1adaebf0dbf31488fb7272625ec31fbec19",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "warmup",
+      "cycle": 1,
+      "backend": "mpi-2",
+      "processes": 2,
+      "run_id": "414cf585-772e-41b8-967c-d35cff8a1b2d",
+      "compute_s": 0.4997855005785823,
+      "process_wall_s": 0.605927100055851,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "c53cc164805c8538b80d134242275ab7f4358e5ba4b7ec3ec26cd17b38df4643",
+      "result_sha256": "094fc4e63192bba90c56368e82bf4a65003c12ecaabcc006d443ef01d8f0b374",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "warmup",
+      "cycle": 1,
+      "backend": "mpi-4",
+      "processes": 4,
+      "run_id": "b2193e80-8ee4-4ac2-a65d-063312bfb5bc",
+      "compute_s": 0.2942157997749746,
+      "process_wall_s": 0.40495929995086044,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "922921827c34d5fbb59722e4d7df5598e901dd66f3a0c84b172c0ba333394580",
+      "result_sha256": "14bd11a8431eec541e4817c3b41d06e514f49d924d225b213eef29ecf75f5066",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 1,
+      "backend": "sequential",
+      "processes": 1,
+      "run_id": "696e491f-bc82-436f-a378-276d119a1fa4",
+      "compute_s": 0.7985880999999426,
+      "process_wall_s": 0.831469599972479,
+      "steps": 29005,
+      "solver_version": "sequential-fvm-1",
+      "request_sha256": "a06cdfc53c3af5a4a024c66f7eb0e25575ee1a287927490883c04b72e7f1b808",
+      "result_sha256": "ae72951a1a1ac1e39bf4e73777cdcb00fe4518c63a99704cde173737c0fa9fdd",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 1,
+      "backend": "mpi-1",
+      "processes": 1,
+      "run_id": "748ba326-0eb3-4496-889f-ef6d68895c2d",
+      "compute_s": 0.8140150004765019,
+      "process_wall_s": 0.9169800999807194,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "91b177c5902699d60b1955a45f4247edda76d8d41ba01f179476ca1e625a0cf3",
+      "result_sha256": "bab5261116e0fea3a9e974b125ca80fc09a9b6bec4a2f8b93ea7f0bf9872e710",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 1,
+      "backend": "mpi-2",
+      "processes": 2,
+      "run_id": "7cd94ab3-3ecd-4129-a732-77adfcbe220b",
+      "compute_s": 0.4905543968779966,
+      "process_wall_s": 0.6061764999758452,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "802d61051f604884c33b8147e72b0d67141c5d876df150fbf61bff2c72243bcc",
+      "result_sha256": "c0ca7d34b90b70ac9c61d924004b7bdc00b070e8327c436dcd6d4739c19e5bcb",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 1,
+      "backend": "mpi-4",
+      "processes": 4,
+      "run_id": "c556885b-957b-45f1-b7db-a420bd783701",
+      "compute_s": 0.30285759875550866,
+      "process_wall_s": 0.4172694000881165,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "de71f857f46232d439fd98feb43a3ee50af27c3c5326092c722f1aebc9aaa088",
+      "result_sha256": "0e7f889e0823c9fbea47fb7b0c5170d05d2ee86e4c59cc9a95cc917ee318b272",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 2,
+      "backend": "mpi-1",
+      "processes": 1,
+      "run_id": "d9cf3a10-3a7a-42bb-851e-7e02dfc9bab9",
+      "compute_s": 0.8224094006000087,
+      "process_wall_s": 0.9237937999423593,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "9dc2773edb7fa8617a4e5efee041f3b5b65e7ed8e8db50ca11829180238fb832",
+      "result_sha256": "958e3677835b1f7be1c1a8f15c2b769da32edef37900b337abfd34bf644468c5",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 2,
+      "backend": "mpi-2",
+      "processes": 2,
+      "run_id": "098aee68-c2fe-4742-9426-8881e4a237ab",
+      "compute_s": 0.49970710079651326,
+      "process_wall_s": 0.6072385999141261,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "31c1ff53d52bd84f5930054c9501dd9b2a47f4eb8bb78e6ea13dc1a175227918",
+      "result_sha256": "9eec74a8f772239c4bc00900d5ec8f26458ec5b94f69b1a9db0d9586c6ab8587",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 2,
+      "backend": "mpi-4",
+      "processes": 4,
+      "run_id": "69c1d022-9d39-467f-aae7-634b75b0a39e",
+      "compute_s": 0.28616919880732894,
+      "process_wall_s": 0.38913769996725023,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "76ee8af4c83eda910ae8a6d64a85137f80e0dcf99b59e1b84c5f2e146ab03757",
+      "result_sha256": "ec4439175a7a0065320d6e6ba9e1be66081aad311e918ce4320f1f559f29b32e",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 2,
+      "backend": "sequential",
+      "processes": 1,
+      "run_id": "2bacd3fb-6dfd-492a-9009-1e44416c96b0",
+      "compute_s": 0.8548104000000354,
+      "process_wall_s": 0.8880681999726221,
+      "steps": 29005,
+      "solver_version": "sequential-fvm-1",
+      "request_sha256": "1563583e48625c6f55338ccbd6d16425b799a65eb1d938694c42a8e40387c9a8",
+      "result_sha256": "e085361d5be10ede4ce5407a39d2a22eb93efe761025296774ead66b1ee0469a",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 3,
+      "backend": "mpi-2",
+      "processes": 2,
+      "run_id": "e7103945-0c57-48d9-af1a-c9586ba0cbc3",
+      "compute_s": 0.5009967993246391,
+      "process_wall_s": 0.615565299987793,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "d9b77d0b6ea5309bc64886dc4721a4b25e37ea4be6a94c95aaf3e83b9cb7c548",
+      "result_sha256": "c4252a76fdbfe948306d8bf19be3d1ca16b9fe27c8fd034cd90b85af5b2f9224",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 3,
+      "backend": "mpi-4",
+      "processes": 4,
+      "run_id": "10563e09-b44b-4e4d-b246-7dd81aa100ec",
+      "compute_s": 0.2649813995230943,
+      "process_wall_s": 0.3864799999864772,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "75b19fb784d9a9c0df1e59f7fcc44a8dcce502ad8fc0973e32513359080a2b1d",
+      "result_sha256": "fcebb1912a563c72dfb24c831ae3dc3caa36e79f859269d9e2a3992656053275",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 3,
+      "backend": "sequential",
+      "processes": 1,
+      "run_id": "cbd6051b-4e32-4908-ba44-d8607412f6a3",
+      "compute_s": 0.8197094999998635,
+      "process_wall_s": 0.8496097999159247,
+      "steps": 29005,
+      "solver_version": "sequential-fvm-1",
+      "request_sha256": "fbc04e919aed899f74129f74dc689f9246e849007da5187a9e63f7dd49a20b3a",
+      "result_sha256": "d81835ee776272721e8b1997326ad3cf2b289f673477b80557d190f89cd55431",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 3,
+      "backend": "mpi-1",
+      "processes": 1,
+      "run_id": "1f628372-60f6-43cb-82ff-2feadcfe0c75",
+      "compute_s": 0.7973952990723774,
+      "process_wall_s": 0.9085117999929935,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "cca27c24c1de6a5a37d9780044f42b8e5904c850434e1360bb3fa245ac38c0c8",
+      "result_sha256": "6689323d7fa9e95edb004777134e02ecb906846cd5c0bcc894478442e05d11eb",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 4,
+      "backend": "mpi-4",
+      "processes": 4,
+      "run_id": "d26faf69-5723-4a0e-b39e-5eab50c7d748",
+      "compute_s": 0.32591540121939033,
+      "process_wall_s": 0.44201709993649274,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "0f90cbcb95529ad4a6a9620f4fad23c3ebc2022e74dcc3c30182185d02a25536",
+      "result_sha256": "99720158a3d944aa5db9cdd8b2c5a8255f69db39fe5ecb71f373d73102c0c01d",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 4,
+      "backend": "sequential",
+      "processes": 1,
+      "run_id": "f72c48dc-e120-4eb3-87dc-b490fa5e7fab",
+      "compute_s": 0.7948109999999753,
+      "process_wall_s": 0.82519940007478,
+      "steps": 29005,
+      "solver_version": "sequential-fvm-1",
+      "request_sha256": "fac68e0cfaaf579ae9209164d0e1b4a6a4922967619e8ef34d0a5ead299af3eb",
+      "result_sha256": "0bb05ecb134feede767dc10404fefd92b23cc07e9cc327e2f9cb9580accfaa91",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 4,
+      "backend": "mpi-1",
+      "processes": 1,
+      "run_id": "be27725f-8e1d-4986-943a-1c603d00b28d",
+      "compute_s": 0.8103277006885037,
+      "process_wall_s": 0.9160902999574319,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "24821e17467ed26b746e58db21a4aa8c661251ad13a51cc11b94853b507bff83",
+      "result_sha256": "373aa0cc9e0dbe9ee429fe1724e28240e10269ffcfda57b7dd90b5d315f4b434",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 4,
+      "backend": "mpi-2",
+      "processes": 2,
+      "run_id": "ca033318-ddd3-4106-b5d7-f31bf1fd5273",
+      "compute_s": 0.48800220037810504,
+      "process_wall_s": 0.6056673000566661,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "740376e3e3e45c25bae95383645414e8411efbd2f807291ccf8fe4a087c2f890",
+      "result_sha256": "fa0088a45c7e39f5dbacc8086fd082920ee68321cefb7327ede138c06832a64f",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 5,
+      "backend": "sequential",
+      "processes": 1,
+      "run_id": "c5b42ae8-cd22-4523-a557-1475e78e4931",
+      "compute_s": 0.7880509999999916,
+      "process_wall_s": 0.818568899994716,
+      "steps": 29005,
+      "solver_version": "sequential-fvm-1",
+      "request_sha256": "3d5358abbb755e6ff241590b26c55a169b817c28bf54fa6bec7f6a5684564afc",
+      "result_sha256": "39d64a9e1518cbc96971d4353871eacfb7c57ac6445ee53eaeac67ba66ef2816",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 5,
+      "backend": "mpi-1",
+      "processes": 1,
+      "run_id": "f46c4a9e-a351-46f2-8561-5039fc8f0d5c",
+      "compute_s": 0.798736498109065,
+      "process_wall_s": 0.9030601000413299,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "7276b13538c0c49d3945559ca12ecacdb2018c7cd07b58b645f9e9b58092ea31",
+      "result_sha256": "5b2b817e7f3764fe7fece21272997ec33cb33dc94b180c1dd3e7d87cac4dfc03",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 5,
+      "backend": "mpi-2",
+      "processes": 2,
+      "run_id": "17196b3b-2afb-4a80-ac67-ebdf17ad0fa9",
+      "compute_s": 0.5054555987007916,
+      "process_wall_s": 0.6221950999461114,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "f6558f0bc9841660f87354e11bde27004395f571846d3a16327cdf115f87e86e",
+      "result_sha256": "9957d68b41d09678833fd8b23256b4236582824736c9e56569b87d723922aa91",
+      "max_temperature_difference_c": 0.0
+    },
+    {
+      "phase": "measured",
+      "cycle": 5,
+      "backend": "mpi-4",
+      "processes": 4,
+      "run_id": "1e297b1d-3686-4455-bc40-920706b8728f",
+      "compute_s": 0.29410700174048543,
+      "process_wall_s": 0.3999425999354571,
+      "steps": 29005,
+      "solver_version": "mpi-fvm-1",
+      "request_sha256": "beb4c0c171a567082226ef2d96cd70fca0165f6dfd5123b876702d4ca4a644d9",
+      "result_sha256": "0a5b40a1a375961e34276c07c4cc2258e42e07f18c1b9a3b66764d785d2a6055",
+      "max_temperature_difference_c": 0.0
+    }
+  ]
+}

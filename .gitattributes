@@ -1,0 +1,6 @@
+vendor/nlohmann/json.hpp text eol=lf
+vendor/LICENSE.nlohmann-json text eol=lf
+# Preserve the exact reference bytes recorded in its provenance manifest.
+docs/verification/diploma-figure-16/reference.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/verification/diploma-wall-h1/*.csv text eol=lf
+scripts/probe-diploma-wall.py text eol=lf

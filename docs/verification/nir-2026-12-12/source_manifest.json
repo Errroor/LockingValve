@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "d4665ab43e5a92e7a0f2a7a093a15e8ac862cbc2d5fa822ec8eba58c84395c32",
+  "original": {
+    "heat.hpp": "2c48ba73ff0a3c23dfcbc9dd5f2481f8cffa86f8e8bd498d1bc7123f239406b1",
+    "sequential.cpp": "7d9d6b6d29e23a1a94bb0661ef0802d669c7693bb7d990e95f4ea8d496fd7557",
+    "parallel.cpp": "6a8b33f470e6806f3884aa1ff6d9a4023074cf4da5af58da118352f68385b175"
+  },
+  "integrated": {
+    "heat.hpp": "a6120d1c924c75d2e838949671ca46ea0d91bc2b9e5011ecd3a604ba2a22b496",
+    "sequential.cpp": "7d9d6b6d29e23a1a94bb0661ef0802d669c7693bb7d990e95f4ea8d496fd7557",
+    "parallel.cpp": "6a8b33f470e6806f3884aa1ff6d9a4023074cf4da5af58da118352f68385b175"
+  },
+  "changes": "Shared source retained. Added optional output/progress/cancellation observer, namespace isolation for MPI linkage and correct MSVC language reporting. FE quadrature, mass/Robin lumping, PCG and steam law unchanged."
+}

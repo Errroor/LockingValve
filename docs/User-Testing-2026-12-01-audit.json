@@ -1,0 +1,23 @@
+{
+  "source_commit": "b2097cf",
+  "csv": {
+    "summary.csv": {
+      "rows": 9,
+      "bytes": 11928,
+      "sha256": "a7eda6d865d5c8121aee02c53d6f7370f79476b84338799f574ea0d5bfbe66df"
+    },
+    "field-a.csv": {
+      "rows": 5733,
+      "bytes": 3693557,
+      "sha256": "cefd42fa4f54f5d3f631ac5d5e4e33758aff2fb58de3077cc576aff6b05298b4"
+    },
+    "points-a.csv": {
+      "rows": 273,
+      "bytes": 192064,
+      "sha256": "7eaa0a8d3914c560ebfce746e9e74df19bec73788299b5fbeda8989b0c29c5e4"
+    }
+  },
+  "total_rows": 6015,
+  "embedded_result_hashes_verified": 3,
+  "physical_validation_checked": false
+}

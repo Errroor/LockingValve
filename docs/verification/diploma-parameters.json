@@ -1,0 +1,113 @@
+{
+  "source_document": "ВКР Чучман 4-44.docx",
+  "sha256": "6b5dcfc52ca5dfcbc6f853e3b5307fc445e6252166cd031c168c8aa702533306",
+  "scope": "Parameters attributed to the supplied diploma; no external physical validation claimed",
+  "parameters": [
+    {
+      "name": "wall_thickness",
+      "value": 0.0473,
+      "unit": "m",
+      "location": "section 3.1 table 7"
+    },
+    {
+      "name": "inner_area",
+      "value": 1.931,
+      "unit": "m2",
+      "location": "section 3.1 table 7"
+    },
+    {
+      "name": "outer_area",
+      "value": 2,
+      "unit": "m2",
+      "location": "section 3.1 table 7"
+    },
+    {
+      "name": "volume_Vm",
+      "value": 0.093,
+      "unit": "m3",
+      "location": "table 7; metal-mass branch in figure 7",
+      "note": "Table labels this internal valve volume; figure 7 uses it for metal mass. Do not use as steam cavity volume without resolving the label."
+    },
+    {
+      "name": "steam_cavity_volume_on_diagram",
+      "value": 0.011,
+      "unit": "m3",
+      "location": "figure 7"
+    },
+    {
+      "name": "density",
+      "value": 7700,
+      "unit": "kg/m3",
+      "location": "table 9"
+    },
+    {
+      "name": "heat_capacity",
+      "value": 514,
+      "unit": "J/(kg*K)",
+      "location": "table 9"
+    },
+    {
+      "name": "conductivity",
+      "value": 45,
+      "unit": "W/(m*K)",
+      "location": "table 9"
+    },
+    {
+      "name": "inner_heat_transfer",
+      "value": 8000,
+      "unit": "W/(m2*K)",
+      "location": "table 9 and figure 7"
+    },
+    {
+      "name": "outer_heat_transfer",
+      "value": 2,
+      "unit": "W/(m2*K)",
+      "location": "figure 7"
+    },
+    {
+      "name": "ambient_temperature",
+      "value": 30,
+      "unit": "degC",
+      "location": "figure 7"
+    },
+    {
+      "name": "nominal_steam_and_metal_temperature",
+      "value": 497,
+      "unit": "degC",
+      "location": "table 8"
+    },
+    {
+      "name": "identification_initial_temperature",
+      "value": 472,
+      "unit": "degC",
+      "location": "section 3.3; different experiment from nominal table 8"
+    },
+    {
+      "name": "control_target",
+      "value": 497,
+      "unit": "degC",
+      "location": "section 4.4"
+    },
+    {
+      "name": "control_deadzone",
+      "value": 0.5,
+      "unit": "degC",
+      "location": "section 4.4"
+    }
+  ],
+  "missing_for_current_2d_model": [
+    "actual inner radius",
+    "actual outer radius",
+    "axial length",
+    "end-face boundary conditions",
+    "matching reference excitation and observable",
+    "agreed physical error metric"
+  ],
+  "model_difference": "Diploma: coupled lumped steam/metal energy balances and algebraic surface temperatures. Current app: transient distributed annular-wall field with prescribed boundary profiles.",
+  "physical_validation_checked": false,
+  "draft_project": "examples/diploma-input-draft.json",
+  "selected_reference_figure": 16,
+  "reference_data": "docs/verification/diploma-figure-16/reference.csv",
+  "original_reference_array_available": false,
+  "reference_status": "Owner selected figure 16; 470 raster-digitized samples with reading bounds; not a matched 2D physical experiment"
+}

@@ -1,0 +1,44 @@
+{
+  "record_kind": "owner_clarification",
+  "recorded_date": "2026-11-30",
+  "figure_16": {
+    "plot_application": "TempSystem",
+    "plot_application_confirmed_by_owner": true,
+    "input_method": "Imported numerical array",
+    "original_array_available": false,
+    "array_origin_confirmed_by_owner": true,
+    "array_origin": "simulator_recorded_data",
+    "owner_description": "Был снят с оборудования - симулятора",
+    "simulator_name": null,
+    "simulator_type": "private_departmental_simulator",
+    "simulator_description": "Частный симулятор на кафедре; точная модель и реализация не указаны",
+    "input_signal_confirmed": true,
+    "output_signal_confirmed": true,
+    "experiment": {
+      "source": "Owner confirmation consistent with diploma section 3.3",
+      "input_quantity": "bypass_valve_position",
+      "input_valve": "Регулирующий клапан байпаса ГПЗ",
+      "input_kind": "step",
+      "stroke_increment_percent_full_travel": 25,
+      "initial_valve_position_percent": null,
+      "output_quantity": "inner_wall_surface_temperature",
+      "baseline_temperature_c": 472,
+      "baseline_kind": "equilibrium before the experiment",
+      "nominal_target_temperature_c": 497,
+      "approximate_output_rise_c": 25,
+      "output_rise_is_approximate": true,
+      "fluid_temperature_history_c": null,
+      "valve_to_fluid_temperature_mapping": null
+    },
+    "real_plant_measurements_confirmed": false,
+    "link_to_supplied_prt_branch_confirmed": false,
+    "diploma_account": "Sections 3.3 and 3.4 describe an open-loop computational experiment, export of its numerical response and import into TempSystem. This account is distinct from owner confirmation of the actual array origin."
+  },
+  "figures_from_23": {
+    "plot_application": "SimInTech",
+    "plot_application_confirmed_by_owner": true
+  },
+  "digitized_csv_sha256": "da8ef56ea1765494d5a3e890e5ee23494e13765242fed368554cd49d4c8e7764",
+  "digitized_data_changed": false,
+  "physical_validation_checked": false
+}

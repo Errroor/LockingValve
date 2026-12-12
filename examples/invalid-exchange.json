@@ -1,0 +1,11 @@
+{
+  "format": "lockingvalve-exchange",
+  "schema_version": 1,
+  "project_id": "test-project",
+  "run_id": "test-run",
+  "input_revision": "fixture-input-v1",
+  "solver_version": "fixture-only",
+  "demonstration": true,
+  "state": "completed",
+  "payload": {}
+}

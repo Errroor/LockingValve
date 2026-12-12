@@ -1,0 +1,27 @@
+{
+  "format": "lockingvalve-exchange",
+  "schema_version": 1,
+  "project_id": "test-project",
+  "run_id": "test-run",
+  "input_revision": "fixture-input-v1",
+  "solver_version": "fixture-only",
+  "demonstration": true,
+  "state": "completed",
+  "payload": {
+    "result": {
+      "units": {
+        "time": "s",
+        "coordinate": "m",
+        "temperature": "degC"
+      },
+      "samples": [
+        {
+          "time_s": 0.0,
+          "r_m": 0.12,
+          "z_m": 0.0,
+          "temperature_c": 25.0
+        }
+      ]
+    }
+  }
+}

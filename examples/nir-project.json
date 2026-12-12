@@ -1,0 +1,128 @@
+{
+  "demonstration": true,
+  "evaluation": {
+    "criteria": [
+      {
+        "end_s": null,
+        "equality": "unspecified",
+        "interval": "unspecified",
+        "quantity": "max_temperature",
+        "region": "unspecified",
+        "source": "",
+        "start_s": null,
+        "unit": "degC"
+      },
+      {
+        "end_s": null,
+        "equality": "unspecified",
+        "interval": "unspecified",
+        "quantity": "temperature_difference",
+        "region": "unspecified",
+        "source": "",
+        "start_s": null,
+        "unit": "degC"
+      },
+      {
+        "end_s": null,
+        "equality": "unspecified",
+        "interval": "unspecified",
+        "quantity": "heating_rate",
+        "region": "unspecified",
+        "source": "",
+        "start_s": null,
+        "unit": "degC/min"
+      }
+    ],
+    "target": {
+      "region": "center_wall",
+      "rule": "first_crossing",
+      "source": "Цель учебной модели НИР"
+    }
+  },
+  "fem": {
+    "alpha_initial": 8000.0,
+    "flange_mm": 23.65,
+    "max_iterations": 3000,
+    "profile": "cylinder",
+    "tolerance": 1e-12
+  },
+  "format": "lockingvalve-project",
+  "geometry": {
+    "inlet_mm": null,
+    "inner_radius_mm": 112.5,
+    "length_mm": 189.2,
+    "outer_radius_mm": 159.8,
+    "outlet_mm": null,
+    "stem_mm": null,
+    "wall_mm": 47.3
+  },
+  "initial_temperature_c": 90.0,
+  "material": {
+    "conductivity_w_m_k": 45.0,
+    "density_kg_m3": 7700.0,
+    "heat_capacity_j_kg_k": 514.0,
+    "id": "Учебная сталь",
+    "source": "Постоянные свойства из НИР; не паспорт оборудования"
+  },
+  "model": "axisymmetric-2d",
+  "modes": [
+    {
+      "boundaries": [],
+      "end_c": 497.0,
+      "id": "c84315743b7ece926eaf9e8df57141e5",
+      "included": true,
+      "name": "A",
+      "ramp_s": 9000.0,
+      "start_c": 120.21154593648885,
+      "transfer_w_m2_k": 600.0
+    },
+    {
+      "boundaries": [],
+      "end_c": 497.0,
+      "id": "3d65c83647dba06fc17692c06efe5c16",
+      "included": true,
+      "name": "B",
+      "ramp_s": 9000.0,
+      "start_c": 120.21154593648885,
+      "transfer_w_m2_k": 300.0
+    },
+    {
+      "boundaries": [],
+      "end_c": 497.0,
+      "id": "87889eb654dc55f4ed9a8898666dce8d",
+      "included": true,
+      "name": "C",
+      "ramp_s": 9000.0,
+      "start_c": 120.21154593648885,
+      "transfer_w_m2_k": 150.0
+    }
+  ],
+  "name": "Учебная модель НИР",
+  "project_id": "e52c9181acde88ee0cffffaab4eb7bd1",
+  "schema_version": 5,
+  "settings": {
+    "environment_c": null,
+    "max_c": null,
+    "max_delta_c": null,
+    "max_duration_s": 9000.0,
+    "max_rate_c_min": null,
+    "outer_transfer_w_m2_k": null,
+    "source": "Учебная модель НИР",
+    "target_c": 450.0,
+    "tolerance_c": 0.0
+  },
+  "template": {
+    "id": "nir-p1-fem-v2",
+    "version": 1
+  },
+  "units": {
+    "conductivity": "W/(m*K)",
+    "density": "kg/m3",
+    "heat_capacity": "J/(kg*K)",
+    "heat_transfer": "W/(m2*K)",
+    "heating_rate": "degC/min",
+    "length": "mm",
+    "temperature": "degC",
+    "time": "s"
+  }
+}

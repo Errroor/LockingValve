@@ -1,0 +1,54 @@
+{
+  "format": "lockingvalve-digitized-reference",
+  "schema_version": 1,
+  "source_document": "ВКР Чучман 4-44.docx",
+  "source_document_sha256": "6b5dcfc52ca5dfcbc6f853e3b5307fc445e6252166cd031c168c8aa702533306",
+  "source_figure": 16,
+  "image_part": "word/media/image16.png",
+  "image_sha256": "ce49eb55ccb743eb711f4ba871aac8bf15600fa74af07797eabd902d43359a80",
+  "image_size_px": [
+    725,
+    300
+  ],
+  "selection": "The owner selected figure 16 after confirming that the original numerical data was lost",
+  "calibration": {
+    "time_zero_x": 84,
+    "time_5000_s_x": 671,
+    "response_zero_y": 254,
+    "response_1_2_y": 58,
+    "seconds_per_pixel": 8.517887563884157,
+    "response_units_per_pixel": 0.006122448979591836
+  },
+  "pixel_rule": {
+    "red_min_exclusive": 170,
+    "red_minus_green_min_exclusive": 20,
+    "red_minus_blue_min_exclusive": 20,
+    "response_reading_envelope": "whole vertical coloured stroke plus 2 pixels on each side",
+    "time_reading_bound_pixels": 2
+  },
+  "points": 470,
+  "time_range_s": [
+    8.517887563884157,
+    4003.407155025554
+  ],
+  "reference_csv_sha256": "da8ef56ea1765494d5a3e890e5ee23494e13765242fed368554cd49d4c8e7764",
+  "origin_kind": "digitized_simulation_plot",
+  "temperature_reconstruction": {
+    "formula": "472 + 25 * response",
+    "baseline_c": 472,
+    "stroke_step_percent": 25,
+    "source": "diploma section 3.3; inferred normalization of figure 16 in degC per percent stroke",
+    "assumption": "Linear normalization about the identification operating point; not original measured samples"
+  },
+  "initial_zero_point_invented": false,
+  "interpolated_columns": false,
+  "statistical_confidence_interval": false,
+  "physical_validation_checked": false,
+  "limitations": [
+    "No original numerical array",
+    "SimInTech/TempSystem response of the control channel, not a measured 2D temperature field",
+    "Surface response is not the centre of an annular-wall cell",
+    "Time/temperature reading bounds are raster estimates, not source-experiment uncertainty",
+    "No data is extrapolated to 5000 s or an exact t=0 sample"
+  ]
+}

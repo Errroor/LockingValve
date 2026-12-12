@@ -1,0 +1,33 @@
+{
+  "demonstration": true,
+  "format": "lockingvalve-project",
+  "geometry": {
+    "inner_radius_mm": 120.0,
+    "length_mm": 480.0,
+    "outer_radius_mm": 260.0,
+    "wall_mm": 140.0
+  },
+  "initial_temperature_c": 25.0,
+  "material": {
+    "conductivity_w_m_k": 35.0,
+    "density_kg_m3": 7800.0,
+    "heat_capacity_j_kg_k": 520.0,
+    "id": "15X1M1F",
+    "source": "Figma demo, unverified"
+  },
+  "model": "axisymmetric-2d",
+  "name": "Demo DN 180",
+  "project_id": "689fe876c9c5afa06d1146fa05e7d2fc",
+  "schema_version": 99,
+  "template": {
+    "id": "demo-dn180",
+    "version": 1
+  },
+  "units": {
+    "conductivity": "W/(m*K)",
+    "density": "kg/m3",
+    "heat_capacity": "J/(kg*K)",
+    "length": "mm",
+    "temperature": "degC"
+  }
+}

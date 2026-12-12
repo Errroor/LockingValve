@@ -2,3 +2,9 @@
 ~$*.docx
 __pycache__/
 *.pyc
+build*/
+*.obj
+*.pdb
+*.ilk
+
+results/

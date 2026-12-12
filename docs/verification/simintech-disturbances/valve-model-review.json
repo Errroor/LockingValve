@@ -1,0 +1,6151 @@
+{
+  "source": {
+    "name": "Модель СК.prt",
+    "bytes": 198903,
+    "sha256": "4d262d5c5a5d0490a12e3bfd603a4fc863910c3a38ca45883a4577e72d3fd819"
+  },
+  "vendor_export": {
+    "name": "valve-model.xprt",
+    "bytes": 39545737,
+    "sha256": "7a41b345731b2695b528f3a6f50cfd39fd869191bc6f2264e6e29f58b55e8924"
+  },
+  "method": "Static reading of SimInTech XPRT; no calculation or embedded script execution.",
+  "limitations": [
+    "Stored settings describe this saved file, not historical runs or figure 16.",
+    "Thermal-submodel branch origins are followed through explicit zero-based parent_wire_index metadata; other edges retain raw names.",
+    "No physical validation, parameter fitting or automatic 2D boundary conversion."
+  ],
+  "top_level_object_count": 808,
+  "step_count": 7,
+  "steps": [
+    {
+      "name": "Step_source_38",
+      "class": "Ступенька",
+      "properties": {
+        "t": "0",
+        "y0": "8000",
+        "yk": "8000"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire2123",
+          "from": "Step_source_38",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro121",
+          "to_port_index": 0,
+          "to_port": "а2_t"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire2103",
+          "from": "Macro121",
+          "from_port_index": 9,
+          "from_port": "tп''",
+          "to": "TimeGraphic273",
+          "to_port_index": 0,
+          "to_port": "inport_1"
+        },
+        {
+          "wire": "MBTYWire2125",
+          "from": "Macro121",
+          "from_port_index": 10,
+          "from_port": "Qп",
+          "to": "TimeGraphic276",
+          "to_port_index": 0,
+          "to_port": "inport_1"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire2104",
+          "from": "k491",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro121",
+          "to_port_index": 11,
+          "to_port": "Fв"
+        },
+        {
+          "wire": "MBTYWire2105",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro121",
+          "to_port_index": 1,
+          "to_port": "Tм"
+        },
+        {
+          "wire": "MBTYWire2110",
+          "from": "WaterPH_Block128",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro121",
+          "to_port_index": 5,
+          "to_port": "c1п''"
+        },
+        {
+          "wire": "MBTYWire2111",
+          "from": "Mul_oper99",
+          "from_port_index": 0,
+          "from_port": "result",
+          "to": "Macro121",
+          "to_port_index": 4,
+          "to_port": "d1п'"
+        },
+        {
+          "wire": "MBTYWire2112",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro121",
+          "to_port_index": 7,
+          "to_port": "d1п''"
+        },
+        {
+          "wire": "MBTYWire2113",
+          "from": "Mul_oper98",
+          "from_port_index": 0,
+          "from_port": "result",
+          "to": "Macro121",
+          "to_port_index": 8,
+          "to_port": "М1п"
+        },
+        {
+          "wire": "MBTYWire2114",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro121",
+          "to_port_index": 6,
+          "to_port": "t1п''"
+        },
+        {
+          "wire": "MBTYWire2119",
+          "from": "WaterPH_Block126",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro121",
+          "to_port_index": 2,
+          "to_port": "c1п'"
+        },
+        {
+          "wire": "MBTYWire2153",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro121",
+          "to_port_index": 3,
+          "to_port": "t1п'"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Macro121",
+          "class": "Субмодель",
+          "properties": {},
+          "ports": [
+            {
+              "index": 0,
+              "name": "а2_t",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "Tм",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "c1п'",
+              "mode": "0"
+            },
+            {
+              "index": 3,
+              "name": "t1п'",
+              "mode": "0"
+            },
+            {
+              "index": 4,
+              "name": "d1п'",
+              "mode": "0"
+            },
+            {
+              "index": 5,
+              "name": "c1п''",
+              "mode": "0"
+            },
+            {
+              "index": 6,
+              "name": "t1п''",
+              "mode": "0"
+            },
+            {
+              "index": 7,
+              "name": "d1п''",
+              "mode": "0"
+            },
+            {
+              "index": 8,
+              "name": "М1п",
+              "mode": "0"
+            },
+            {
+              "index": 9,
+              "name": "tп''",
+              "mode": "1"
+            },
+            {
+              "index": 10,
+              "name": "Qп",
+              "mode": "1"
+            },
+            {
+              "index": 11,
+              "name": "Fв",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Mul_oper98",
+          "class": "Перемножитель",
+          "properties": {
+            "nport": "2"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "result",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "multiplier_1",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "multiplier_2",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Mul_oper99",
+          "class": "Перемножитель",
+          "properties": {
+            "nport": "2"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "result",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "multiplier_1",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "multiplier_2",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "TimeGraphic273",
+          "class": "Временной график",
+          "properties": {
+            "InPortCount": "1"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport_1",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "TimeGraphic276",
+          "class": "Временной график",
+          "properties": {
+            "InPortCount": "1"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport_1",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block126",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block128",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "k491",
+          "class": "Константа",
+          "properties": {
+            "a": "[1.931]",
+            "src_type": {
+              "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+              "index": "0"
+            },
+            "txt": "Fвне"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step_source_40",
+      "class": "Ступенька",
+      "properties": {
+        "t": "0",
+        "y0": "0",
+        "yk": "25"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire2154",
+          "from": "Step_source_40",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Add_oper_13",
+          "to_port_index": 2,
+          "to_port": "+"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire2150",
+          "from": "Add_oper_13",
+          "from_port_index": 0,
+          "from_port": " ",
+          "to": "WaterPH_Block126",
+          "to_port_index": 2,
+          "to_port": "enth temp"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire2149",
+          "from": "Add_oper72",
+          "from_port_index": 0,
+          "from_port": " ",
+          "to": "Add_oper_13",
+          "to_port_index": 1,
+          "to_port": "+"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Add_oper72",
+          "class": "Сумматор",
+          "properties": {
+            "a": "[1 , 1]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": " ",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "+",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "+",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Add_oper_13",
+          "class": "Сумматор",
+          "properties": {
+            "a": "[1 , 1]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": " ",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "+",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "+",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block126",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step_source_41",
+      "class": "Ступенька",
+      "properties": {
+        "t": "0",
+        "y0": "8000",
+        "yk": "8000"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire3238",
+          "from": "Step_source_41",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro124",
+          "to_port_index": 0,
+          "to_port": "а2_t"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire3218",
+          "from": "Macro124",
+          "from_port_index": 9,
+          "from_port": "tп''",
+          "to": "TimeGraphic408",
+          "to_port_index": 0,
+          "to_port": "inport_1"
+        },
+        {
+          "wire": "MBTYWire3240",
+          "from": "Macro124",
+          "from_port_index": 10,
+          "from_port": "Qп",
+          "to": "TimeGraphic411",
+          "to_port_index": 0,
+          "to_port": "inport_1"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire3219",
+          "from": "k503",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro124",
+          "to_port_index": 11,
+          "to_port": "Fв"
+        },
+        {
+          "wire": "MBTYWire3220",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro124",
+          "to_port_index": 1,
+          "to_port": "Tм"
+        },
+        {
+          "wire": "MBTYWire3225",
+          "from": "WaterPH_Block132",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro124",
+          "to_port_index": 5,
+          "to_port": "c1п''"
+        },
+        {
+          "wire": "MBTYWire3226",
+          "from": "Mul_oper102",
+          "from_port_index": 0,
+          "from_port": "result",
+          "to": "Macro124",
+          "to_port_index": 4,
+          "to_port": "d1п'"
+        },
+        {
+          "wire": "MBTYWire3227",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro124",
+          "to_port_index": 7,
+          "to_port": "d1п''"
+        },
+        {
+          "wire": "MBTYWire3228",
+          "from": "Mul_oper101",
+          "from_port_index": 0,
+          "from_port": "result",
+          "to": "Macro124",
+          "to_port_index": 8,
+          "to_port": "М1п"
+        },
+        {
+          "wire": "MBTYWire3229",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro124",
+          "to_port_index": 6,
+          "to_port": "t1п''"
+        },
+        {
+          "wire": "MBTYWire3234",
+          "from": "WaterPH_Block130",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro124",
+          "to_port_index": 2,
+          "to_port": "c1п'"
+        },
+        {
+          "wire": "MBTYWire3267",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro124",
+          "to_port_index": 3,
+          "to_port": "t1п'"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Macro124",
+          "class": "Субмодель",
+          "properties": {},
+          "ports": [
+            {
+              "index": 0,
+              "name": "а2_t",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "Tм",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "c1п'",
+              "mode": "0"
+            },
+            {
+              "index": 3,
+              "name": "t1п'",
+              "mode": "0"
+            },
+            {
+              "index": 4,
+              "name": "d1п'",
+              "mode": "0"
+            },
+            {
+              "index": 5,
+              "name": "c1п''",
+              "mode": "0"
+            },
+            {
+              "index": 6,
+              "name": "t1п''",
+              "mode": "0"
+            },
+            {
+              "index": 7,
+              "name": "d1п''",
+              "mode": "0"
+            },
+            {
+              "index": 8,
+              "name": "М1п",
+              "mode": "0"
+            },
+            {
+              "index": 9,
+              "name": "tп''",
+              "mode": "1"
+            },
+            {
+              "index": 10,
+              "name": "Qп",
+              "mode": "1"
+            },
+            {
+              "index": 11,
+              "name": "Fв",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Mul_oper101",
+          "class": "Перемножитель",
+          "properties": {
+            "nport": "2"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "result",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "multiplier_1",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "multiplier_2",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Mul_oper102",
+          "class": "Перемножитель",
+          "properties": {
+            "nport": "2"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "result",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "multiplier_1",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "multiplier_2",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "TimeGraphic408",
+          "class": "Временной график",
+          "properties": {
+            "InPortCount": "1"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport_1",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "TimeGraphic411",
+          "class": "Временной график",
+          "properties": {
+            "InPortCount": "1"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport_1",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block130",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block132",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "k503",
+          "class": "Константа",
+          "properties": {
+            "a": "[1.931]",
+            "src_type": {
+              "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+              "index": "0"
+            },
+            "txt": "Fвне"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step_source_42",
+      "class": "Ступенька",
+      "properties": {
+        "t": "0",
+        "y0": "0",
+        "yk": "25"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire3268",
+          "from": "Step_source_42",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Add_oper_14",
+          "to_port_index": 2,
+          "to_port": "+"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire3264",
+          "from": "Add_oper_14",
+          "from_port_index": 0,
+          "from_port": " ",
+          "to": "WaterPH_Block130",
+          "to_port_index": 2,
+          "to_port": "enth temp"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire3263",
+          "from": "Add_oper74",
+          "from_port_index": 0,
+          "from_port": " ",
+          "to": "Add_oper_14",
+          "to_port_index": 1,
+          "to_port": "+"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Add_oper74",
+          "class": "Сумматор",
+          "properties": {
+            "a": "[1 , 1]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": " ",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "+",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "+",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Add_oper_14",
+          "class": "Сумматор",
+          "properties": {
+            "a": "[1 , 1]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": " ",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "+",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "+",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block130",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step_source_43",
+      "class": "Ступенька",
+      "properties": {
+        "t": "0",
+        "y0": "1560",
+        "yk": "1560"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire3310",
+          "from": "Step_source_43",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro127",
+          "to_port_index": 0,
+          "to_port": "а2_t"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire3290",
+          "from": "Macro127",
+          "from_port_index": 9,
+          "from_port": "tп''",
+          "to": "TimeGraphic418",
+          "to_port_index": 0,
+          "to_port": "inport_1"
+        },
+        {
+          "wire": "MBTYWire3312",
+          "from": "Macro127",
+          "from_port_index": 10,
+          "from_port": "Qп",
+          "to": "TimeGraphic421",
+          "to_port_index": 0,
+          "to_port": "inport_1"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire3291",
+          "from": "k516",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro127",
+          "to_port_index": 11,
+          "to_port": "Fв"
+        },
+        {
+          "wire": "MBTYWire3292",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro127",
+          "to_port_index": 1,
+          "to_port": "Tм"
+        },
+        {
+          "wire": "MBTYWire3297",
+          "from": "WaterPH_Block136",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro127",
+          "to_port_index": 5,
+          "to_port": "c1п''"
+        },
+        {
+          "wire": "MBTYWire3298",
+          "from": "Mul_oper105",
+          "from_port_index": 0,
+          "from_port": "result",
+          "to": "Macro127",
+          "to_port_index": 4,
+          "to_port": "d1п'"
+        },
+        {
+          "wire": "MBTYWire3299",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro127",
+          "to_port_index": 7,
+          "to_port": "d1п''"
+        },
+        {
+          "wire": "MBTYWire3300",
+          "from": "Mul_oper104",
+          "from_port_index": 0,
+          "from_port": "result",
+          "to": "Macro127",
+          "to_port_index": 8,
+          "to_port": "М1п"
+        },
+        {
+          "wire": "MBTYWire3301",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro127",
+          "to_port_index": 6,
+          "to_port": "t1п''"
+        },
+        {
+          "wire": "MBTYWire3306",
+          "from": "WaterPH_Block134",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro127",
+          "to_port_index": 2,
+          "to_port": "c1п'"
+        },
+        {
+          "wire": "MBTYWire3353",
+          "from": "",
+          "from_port_index": -1,
+          "to": "Macro127",
+          "to_port_index": 3,
+          "to_port": "t1п'"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Macro127",
+          "class": "Субмодель",
+          "properties": {},
+          "ports": [
+            {
+              "index": 0,
+              "name": "а2_t",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "Tм",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "c1п'",
+              "mode": "0"
+            },
+            {
+              "index": 3,
+              "name": "t1п'",
+              "mode": "0"
+            },
+            {
+              "index": 4,
+              "name": "d1п'",
+              "mode": "0"
+            },
+            {
+              "index": 5,
+              "name": "c1п''",
+              "mode": "0"
+            },
+            {
+              "index": 6,
+              "name": "t1п''",
+              "mode": "0"
+            },
+            {
+              "index": 7,
+              "name": "d1п''",
+              "mode": "0"
+            },
+            {
+              "index": 8,
+              "name": "М1п",
+              "mode": "0"
+            },
+            {
+              "index": 9,
+              "name": "tп''",
+              "mode": "1"
+            },
+            {
+              "index": 10,
+              "name": "Qп",
+              "mode": "1"
+            },
+            {
+              "index": 11,
+              "name": "Fв",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Mul_oper104",
+          "class": "Перемножитель",
+          "properties": {
+            "nport": "2"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "result",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "multiplier_1",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "multiplier_2",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Mul_oper105",
+          "class": "Перемножитель",
+          "properties": {
+            "nport": "2"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "result",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "multiplier_1",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "multiplier_2",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "TimeGraphic418",
+          "class": "Временной график",
+          "properties": {
+            "InPortCount": "1"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport_1",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "TimeGraphic421",
+          "class": "Временной график",
+          "properties": {
+            "InPortCount": "1"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport_1",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block134",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block136",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "k516",
+          "class": "Константа",
+          "properties": {
+            "a": "[1.931]",
+            "src_type": {
+              "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+              "index": "0"
+            },
+            "txt": "Fвне"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step_source_45",
+      "class": "Ступенька",
+      "properties": {
+        "t": "1000",
+        "y0": "497",
+        "yk": "550"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire3567",
+          "from": "Step_source_45",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "WaterPH_Block150",
+          "to_port_index": 2,
+          "to_port": "enth temp"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire3544",
+          "from": "WaterPH_Block150",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Macro139",
+          "to_port_index": 2,
+          "to_port": "c1п'"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire3522",
+          "from": "k584",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "WaterPH_Block150",
+          "to_port_index": 1,
+          "to_port": "pressure"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Macro139",
+          "class": "Субмодель",
+          "properties": {},
+          "ports": [
+            {
+              "index": 0,
+              "name": "а2_t",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "Tм",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "c1п'",
+              "mode": "0"
+            },
+            {
+              "index": 3,
+              "name": "t1п'",
+              "mode": "0"
+            },
+            {
+              "index": 4,
+              "name": "d1п'",
+              "mode": "0"
+            },
+            {
+              "index": 5,
+              "name": "c1п''",
+              "mode": "0"
+            },
+            {
+              "index": 6,
+              "name": "t1п''",
+              "mode": "0"
+            },
+            {
+              "index": 7,
+              "name": "d1п''",
+              "mode": "0"
+            },
+            {
+              "index": 8,
+              "name": "М1п",
+              "mode": "0"
+            },
+            {
+              "index": 9,
+              "name": "tп''",
+              "mode": "1"
+            },
+            {
+              "index": 10,
+              "name": "Qп",
+              "mode": "1"
+            },
+            {
+              "index": 11,
+              "name": "Fв",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block150",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "k584",
+          "class": "Константа",
+          "properties": {
+            "a": "[6500000]",
+            "src_type": {
+              "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+              "index": "0"
+            },
+            "txt": "k"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Step_source_47",
+      "class": "Ступенька",
+      "properties": {
+        "t": "0",
+        "y0": "0",
+        "yk": "25"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ],
+      "connections": [
+        {
+          "wire": "MBTYWire3633",
+          "from": "Step_source_47",
+          "from_port_index": 0,
+          "from_port": "outport",
+          "to": "Add_oper_15",
+          "to_port_index": 2,
+          "to_port": "+"
+        }
+      ],
+      "following_connections": [
+        {
+          "wire": "MBTYWire3630",
+          "from": "Add_oper_15",
+          "from_port_index": 0,
+          "from_port": " ",
+          "to": "WaterPH_Block154",
+          "to_port_index": 2,
+          "to_port": "enth temp"
+        }
+      ],
+      "other_inputs": [
+        {
+          "wire": "MBTYWire3629",
+          "from": "Add_oper81",
+          "from_port_index": 0,
+          "from_port": " ",
+          "to": "Add_oper_15",
+          "to_port_index": 1,
+          "to_port": "+"
+        }
+      ],
+      "neighbours": [
+        {
+          "name": "Add_oper81",
+          "class": "Сумматор",
+          "properties": {
+            "a": "[1 , 1]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": " ",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "+",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "+",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "Add_oper_15",
+          "class": "Сумматор",
+          "properties": {
+            "a": "[1 , 1]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": " ",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "+",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "+",
+              "mode": "0"
+            }
+          ]
+        },
+        {
+          "name": "WaterPH_Block154",
+          "class": "Свойства воды и пара",
+          "properties": {
+            "inp": {
+              "items": "Температура\r\nЭнтальпия\r\nЭнтропия",
+              "index": "0"
+            },
+            "outp": {
+              "items": "Температура\r\nЭнтальпия\r\nУд.объем\r\nПрандтль\r\nВязкость\r\nТеплопроводность\r\nЭнтропия\r\nТеплоемкость Cp\r\nТеплоемкость Cv\r\n(dGamma/dI)p\r\n(dGamma/dP)i",
+              "selection": "[7]"
+            }
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "outport",
+              "mode": "1"
+            },
+            {
+              "index": 1,
+              "name": "pressure",
+              "mode": "0"
+            },
+            {
+              "index": 2,
+              "name": "enth temp",
+              "mode": "0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "thermal_submodels": [
+    {
+      "name": "Macro121",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "472"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k491",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2104"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro122",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire2105",
+            "MBTYWire2099",
+            "MBTYWire2095"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block128",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2110"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper99",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2111"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper99",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2112",
+            "MBTYWire2111"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper98",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2113"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro121",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire2114",
+            "MBTYWire2108",
+            "MBTYWire2103"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block126",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2119"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "Step_source_38",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2123"
+          ],
+          "source_class": "Ступенька",
+          "source_properties": {
+            "t": "0",
+            "y0": "8000",
+            "yk": "8000"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "Add_oper_13",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2153",
+            "MBTYWire2150"
+          ],
+          "source_class": "Сумматор",
+          "source_properties": {
+            "a": "[1 , 1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro122",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "[472]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k494",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2094"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro122",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire2095"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a2",
+          "source_name": "k497",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2100"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[50]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper97",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2115"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro121",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire2126",
+            "MBTYWire2125"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "Fвн",
+          "source_name": "k490",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2128"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tп'",
+          "source_name": "Add_oper_13",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2152",
+            "MBTYWire2150"
+          ],
+          "source_class": "Сумматор",
+          "source_properties": {
+            "a": "[1 , 1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro123",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro122",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire2121",
+            "MBTYWire2099",
+            "MBTYWire2095"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_40",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2122"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "0.1"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k497",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2124",
+            "MBTYWire2100"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[50]"
+          }
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro121",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire2127",
+            "MBTYWire2125"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k490",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire2129",
+            "MBTYWire2128"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro124",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "472"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k503",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3219"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro125",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3220",
+            "MBTYWire3214",
+            "MBTYWire3210"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block132",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3225"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper102",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3226"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper102",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3227",
+            "MBTYWire3226"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper101",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3228"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro124",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire3229",
+            "MBTYWire3223",
+            "MBTYWire3218"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block130",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3234"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "Step_source_41",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3238"
+          ],
+          "source_class": "Ступенька",
+          "source_properties": {
+            "t": "0",
+            "y0": "8000",
+            "yk": "8000"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "Add_oper_14",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3267",
+            "MBTYWire3264"
+          ],
+          "source_class": "Сумматор",
+          "source_properties": {
+            "a": "[1 , 1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro125",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "[472]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k506",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3209"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro125",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3210"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a_н",
+          "source_name": "k509",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3215"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper100",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3230"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro124",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3241",
+            "MBTYWire3240"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "F_н",
+          "source_name": "k502",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3243"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tв",
+          "source_name": "k514",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[30]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro126",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro125",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3236",
+            "MBTYWire3214",
+            "MBTYWire3210"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_43",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3237"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "45"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k509",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3239",
+            "MBTYWire3215"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro124",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3242",
+            "MBTYWire3240"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k502",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3244",
+            "MBTYWire3243"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro127",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "472"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k516",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3291"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro128",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3292",
+            "MBTYWire3286",
+            "MBTYWire3282"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block136",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3297"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper105",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3298"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper105",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3299",
+            "MBTYWire3298"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper104",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3300"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro127",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire3301",
+            "MBTYWire3295",
+            "MBTYWire3290"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block134",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3306"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "Step_source_43",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3310"
+          ],
+          "source_class": "Ступенька",
+          "source_properties": {
+            "t": "0",
+            "y0": "1560",
+            "yk": "1560"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "k528",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3353",
+            "MBTYWire3351"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[497]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro128",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "[472]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k519",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3281"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro128",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3282"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a_н",
+          "source_name": "k522",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3287"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper103",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3302"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro127",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3313",
+            "MBTYWire3312"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tв",
+          "source_name": "k527",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3350"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[30]"
+          }
+        },
+        {
+          "port_index": 2,
+          "port_name": "F_н",
+          "source_name": "k529",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3358"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro129",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro128",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3308",
+            "MBTYWire3286",
+            "MBTYWire3282"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro127",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3314",
+            "MBTYWire3312"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_46",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3354"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "0.0473"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k530",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3357"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "45"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k515",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3359"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "1.931"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro130",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "472"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k532",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3372"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro131",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3373",
+            "MBTYWire3367",
+            "MBTYWire3363"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block140",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3378"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper108",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3379"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper108",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3380",
+            "MBTYWire3379"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper107",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3381"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro130",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire3382",
+            "MBTYWire3376",
+            "MBTYWire3371"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block138",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3387"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "k543",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3403",
+            "MBTYWire3401"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[497]"
+          }
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "k546",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3409"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "1560"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro131",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "[472]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k535",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3362"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro131",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3363"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a_н",
+          "source_name": "k538",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3368"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper106",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3383"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro130",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3392",
+            "MBTYWire3391"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tв",
+          "source_name": "k542",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3400"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[30]"
+          }
+        },
+        {
+          "port_index": 2,
+          "port_name": "F_н",
+          "source_name": "k544",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3406"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro132",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro131",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3389",
+            "MBTYWire3367",
+            "MBTYWire3363"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro130",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3393",
+            "MBTYWire3391"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_49",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3404"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "0.0473"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k545",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3405"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "45"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k531",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3407"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "1.931"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro139",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "497"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k580",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3530"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro140",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3531",
+            "MBTYWire3525",
+            "MBTYWire3521"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block152",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3535"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper117",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3536"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper117",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3537",
+            "MBTYWire3536"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper116",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3538"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro139",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire3539",
+            "MBTYWire3534",
+            "MBTYWire3529"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block150",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3544"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "k593",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3560"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "1560"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "Step_source_45",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3569",
+            "MBTYWire3567"
+          ],
+          "source_class": "Ступенька",
+          "source_properties": {
+            "t": "1000",
+            "y0": "497",
+            "yk": "550"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro140",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "497"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k583",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3520"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro140",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3521"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a_н",
+          "source_name": "k586",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3526"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper115",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3540"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro139",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3548",
+            "MBTYWire3547"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tв",
+          "source_name": "k590",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3554"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[30]"
+          }
+        },
+        {
+          "port_index": 2,
+          "port_name": "F_н",
+          "source_name": "k591",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3557"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro141",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro140",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3546",
+            "MBTYWire3525",
+            "MBTYWire3521"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro139",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3549",
+            "MBTYWire3547"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_52",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3555"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "0.0473"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k592",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3556"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "45"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k579",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3558"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "1.931"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro142",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "472"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k595",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3585"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro143",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3586",
+            "MBTYWire3580",
+            "MBTYWire3576"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block156",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3591"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper120",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3592"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper120",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3593",
+            "MBTYWire3592"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper119",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3594"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro142",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire3595",
+            "MBTYWire3589",
+            "MBTYWire3584"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block154",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3600"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "k607",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3604"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "8000"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "Add_oper_15",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3632",
+            "MBTYWire3630"
+          ],
+          "source_class": "Сумматор",
+          "source_properties": {
+            "a": "[1 , 1]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro143",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "[472]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k598",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3575"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro143",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3576"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a_н",
+          "source_name": "k601",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3581"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper118",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3596"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro142",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3607",
+            "MBTYWire3606"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "F_н",
+          "source_name": "k594",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3609"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tв",
+          "source_name": "k606",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3644"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[30]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro144",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro143",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3602",
+            "MBTYWire3580",
+            "MBTYWire3576"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_53",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3603"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "45"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k601",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3605",
+            "MBTYWire3581"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro142",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3608",
+            "MBTYWire3606"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k594",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3610",
+            "MBTYWire3609"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro145",
+      "label": "ЗСЭ для пара",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "472"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 11,
+          "port_name": "Fв",
+          "source_name": "k609",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3657"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[1.931]"
+          }
+        },
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro146",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3658",
+            "MBTYWire3652",
+            "MBTYWire3648"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 5,
+          "port_name": "c1п''",
+          "source_name": "WaterPH_Block160",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3663"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 4,
+          "port_name": "d1п'",
+          "source_name": "Mul_oper123",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3664"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 7,
+          "port_name": "d1п''",
+          "source_name": "Mul_oper123",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3665",
+            "MBTYWire3664"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 8,
+          "port_name": "М1п",
+          "source_name": "Mul_oper122",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3666"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 6,
+          "port_name": "t1п''",
+          "source_name": "Macro145",
+          "source_port_index": 9,
+          "via_wires": [
+            "MBTYWire3667",
+            "MBTYWire3661",
+            "MBTYWire3656"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "c1п'",
+          "source_name": "WaterPH_Block158",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3672"
+          ],
+          "source_class": "Свойства воды и пара",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "а2_t",
+          "source_name": "k621",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3676"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "8000"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "t1п'",
+          "source_name": "k622",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3711",
+            "MBTYWire3709"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[497]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro146",
+      "label": "ЗСЭ для\r\nметалла",
+      "integrators": [
+        {
+          "name": "Integrator7",
+          "class": "Интегратор",
+          "properties": {
+            "k": "[1]",
+            "x0": "[472]"
+          },
+          "ports": [
+            {
+              "index": 0,
+              "name": "inport",
+              "mode": "0"
+            },
+            {
+              "index": 1,
+              "name": "outport",
+              "mode": "1"
+            }
+          ]
+        }
+      ],
+      "inputs": [
+        {
+          "port_index": 5,
+          "port_name": "Cм",
+          "source_name": "k612",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3647"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[514]"
+          }
+        },
+        {
+          "port_index": 3,
+          "port_name": "Tм",
+          "source_name": "Macro146",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3648"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 1,
+          "port_name": "a_н",
+          "source_name": "k615",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3653"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 6,
+          "port_name": "Mм",
+          "source_name": "Mul_oper121",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3668"
+          ],
+          "source_class": "Перемножитель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro145",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3679",
+            "MBTYWire3678"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "F_н",
+          "source_name": "k608",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3681"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "Tв",
+          "source_name": "k620",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3708"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[30]"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Macro147",
+      "label": "Внешняя и \r\nвнутреняя \r\nтемпература \r\nСК",
+      "integrators": [],
+      "inputs": [
+        {
+          "port_index": 1,
+          "port_name": "Tм",
+          "source_name": "Macro146",
+          "source_port_index": 7,
+          "via_wires": [
+            "MBTYWire3674",
+            "MBTYWire3652",
+            "MBTYWire3648"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 2,
+          "port_name": "b",
+          "source_name": "k_54",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3675"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "45"
+          }
+        },
+        {
+          "port_index": 4,
+          "port_name": "лямбда",
+          "source_name": "k615",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3677",
+            "MBTYWire3653"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        },
+        {
+          "port_index": 0,
+          "port_name": "Qп",
+          "source_name": "Macro145",
+          "source_port_index": 10,
+          "via_wires": [
+            "MBTYWire3680",
+            "MBTYWire3678"
+          ],
+          "source_class": "Субмодель",
+          "source_properties": {}
+        },
+        {
+          "port_index": 3,
+          "port_name": "Fвн",
+          "source_name": "k608",
+          "source_port_index": 0,
+          "via_wires": [
+            "MBTYWire3682",
+            "MBTYWire3681"
+          ],
+          "source_class": "Константа",
+          "source_properties": {
+            "a": "[2]"
+          }
+        }
+      ]
+    }
+  ],
+  "all_integrator_initial_values": {
+    "472": 12,
+    "[472]": 6,
+    "0": 6,
+    "497": 2
+  },
+  "top_level_constants": [
+    {
+      "name": "k490",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k491",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k492",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k493",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k494",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k495",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k496",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k497",
+      "class": "Константа",
+      "properties": {
+        "a": "[50]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k498",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k499",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k500",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_40",
+      "class": "Константа",
+      "properties": {
+        "a": "0.1",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_41",
+      "class": "Константа",
+      "properties": {
+        "a": "495.75",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_42",
+      "class": "Константа",
+      "properties": {
+        "a": "498.25",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k501",
+      "class": "Константа",
+      "properties": {
+        "a": "[497]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "zadatch"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k502",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k503",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k504",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k505",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k506",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k507",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k508",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k509",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k510",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k511",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k512",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_43",
+      "class": "Константа",
+      "properties": {
+        "a": "45",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_44",
+      "class": "Константа",
+      "properties": {
+        "a": "495.75",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_45",
+      "class": "Константа",
+      "properties": {
+        "a": "498.25",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k513",
+      "class": "Константа",
+      "properties": {
+        "a": "[497]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "zadatch"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k514",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "tвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k515",
+      "class": "Константа",
+      "properties": {
+        "a": "1.931",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k516",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k517",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k518",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k519",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k520",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k521",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k522",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k523",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k524",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k525",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_46",
+      "class": "Константа",
+      "properties": {
+        "a": "0.0473",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_47",
+      "class": "Константа",
+      "properties": {
+        "a": "495.75",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_48",
+      "class": "Константа",
+      "properties": {
+        "a": "498.25",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k527",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "tвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k528",
+      "class": "Константа",
+      "properties": {
+        "a": "[497]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k529",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k530",
+      "class": "Константа",
+      "properties": {
+        "a": "45",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "lambda"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k531",
+      "class": "Константа",
+      "properties": {
+        "a": "1.931",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k532",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k533",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k534",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k535",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k536",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k537",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k538",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k539",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k540",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k541",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_49",
+      "class": "Константа",
+      "properties": {
+        "a": "0.0473",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k542",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "tвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k543",
+      "class": "Константа",
+      "properties": {
+        "a": "[497]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k544",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k545",
+      "class": "Константа",
+      "properties": {
+        "a": "45",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "lambda"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k546",
+      "class": "Константа",
+      "properties": {
+        "a": "1560",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k579",
+      "class": "Константа",
+      "properties": {
+        "a": "1.931",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k580",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k581",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k582",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k583",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k584",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k585",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k586",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k587",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k588",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k589",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_52",
+      "class": "Константа",
+      "properties": {
+        "a": "0.0473",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k590",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "tвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k591",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k592",
+      "class": "Константа",
+      "properties": {
+        "a": "45",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "lambda"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k593",
+      "class": "Константа",
+      "properties": {
+        "a": "1560",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k594",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k595",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k596",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k597",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k598",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k599",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k600",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k601",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k602",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k603",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k604",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_53",
+      "class": "Константа",
+      "properties": {
+        "a": "45",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k605",
+      "class": "Константа",
+      "properties": {
+        "a": "[497]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "zadatch"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k606",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "tвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k607",
+      "class": "Константа",
+      "properties": {
+        "a": "8000",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k608",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвну"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k609",
+      "class": "Константа",
+      "properties": {
+        "a": "[1.931]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k610",
+      "class": "Константа",
+      "properties": {
+        "a": "[7700]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "РОм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k611",
+      "class": "Константа",
+      "properties": {
+        "a": "0.093",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k612",
+      "class": "Константа",
+      "properties": {
+        "a": "[514]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Cм"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k613",
+      "class": "Константа",
+      "properties": {
+        "a": "[6500000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k614",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.011]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Vвн"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k615",
+      "class": "Константа",
+      "properties": {
+        "a": "[2]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k616",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k617",
+      "class": "Константа",
+      "properties": {
+        "a": "[7300000]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k618",
+      "class": "Константа",
+      "properties": {
+        "a": "[0.5]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "k"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k_54",
+      "class": "Константа",
+      "properties": {
+        "a": "45",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "b",
+        "formula_visible": "0"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k620",
+      "class": "Константа",
+      "properties": {
+        "a": "[30]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "tвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k621",
+      "class": "Константа",
+      "properties": {
+        "a": "8000",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "Fвне"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    },
+    {
+      "name": "k622",
+      "class": "Константа",
+      "properties": {
+        "a": "[497]",
+        "src_type": {
+          "items": "double\r\nboolean\r\ninteger\r\npointer\r\nfloat\r\nfix32\r\nint64\r\nint16\r\nКомплексное\r\ncomplex_float\r\ncomplex_fix16\r\nint8\r\nuint8\r\nuint16\r\nuint32\r\nuint64\r\n",
+          "index": "0"
+        },
+        "txt": "t"
+      },
+      "ports": [
+        {
+          "index": 0,
+          "name": "outport",
+          "mode": "1"
+        }
+      ]
+    }
+  ],
+  "physical_validation_checked": false,
+  "figure_16_run_identified": false
+}

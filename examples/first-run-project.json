@@ -1,0 +1,286 @@
+{
+  "demonstration": true,
+  "evaluation": {
+    "criteria": [
+      {
+        "end_s": null,
+        "equality": "allow",
+        "interval": "all",
+        "quantity": "max_temperature",
+        "region": "whole_model",
+        "source": "First-run tutorial; synthetic criterion, not approved for equipment",
+        "start_s": null,
+        "unit": "degC"
+      },
+      {
+        "end_s": null,
+        "equality": "allow",
+        "interval": "all",
+        "quantity": "temperature_difference",
+        "region": "whole_model",
+        "source": "First-run tutorial; synthetic criterion, not approved for equipment",
+        "start_s": null,
+        "unit": "degC"
+      },
+      {
+        "end_s": null,
+        "equality": "allow",
+        "interval": "all",
+        "quantity": "heating_rate",
+        "region": "whole_model",
+        "source": "First-run tutorial; synthetic criterion, not approved for equipment",
+        "start_s": null,
+        "unit": "degC/min"
+      }
+    ],
+    "target": {
+      "region": "whole_model",
+      "rule": "minimum_within_tolerance",
+      "source": "First-run tutorial; synthetic target for interface verification"
+    }
+  },
+  "format": "lockingvalve-project",
+  "geometry": {
+    "inlet_mm": 180.0,
+    "inner_radius_mm": 120.0,
+    "length_mm": 480.0,
+    "outer_radius_mm": 260.0,
+    "outlet_mm": 180.0,
+    "stem_mm": 55.0,
+    "wall_mm": 140.0
+  },
+  "initial_temperature_c": 25.0,
+  "material": {
+    "conductivity_w_m_k": 35.0,
+    "density_kg_m3": 7800.0,
+    "heat_capacity_j_kg_k": 520.0,
+    "id": "15X1M1F",
+    "source": "Figma demo, unverified"
+  },
+  "model": "axisymmetric-2d",
+  "modes": [
+    {
+      "boundaries": [
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "temperature_c": 25.0,
+              "time_s": 0.0
+            },
+            {
+              "temperature_c": 550.0,
+              "time_s": 1680.0
+            }
+          ],
+          "region": "inner_wall",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": 920.0,
+          "type": "convection"
+        },
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "temperature_c": 25.0,
+              "time_s": 0.0
+            }
+          ],
+          "region": "outer_wall",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": 15.0,
+          "type": "convection"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_min",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": null,
+          "type": "insulated"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_max",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": null,
+          "type": "insulated"
+        }
+      ],
+      "end_c": 550.0,
+      "id": "fdb1a5aeb421d5f887bbc8c649f44893",
+      "included": true,
+      "name": "A – Быстрый",
+      "ramp_s": 1680.0,
+      "start_c": 25.0,
+      "transfer_w_m2_k": 920.0
+    },
+    {
+      "boundaries": [
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "temperature_c": 25.0,
+              "time_s": 0.0
+            },
+            {
+              "temperature_c": 535.0,
+              "time_s": 2520.0
+            }
+          ],
+          "region": "inner_wall",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": 850.0,
+          "type": "convection"
+        },
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "temperature_c": 25.0,
+              "time_s": 0.0
+            }
+          ],
+          "region": "outer_wall",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": 15.0,
+          "type": "convection"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_min",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": null,
+          "type": "insulated"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_max",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": null,
+          "type": "insulated"
+        }
+      ],
+      "end_c": 535.0,
+      "id": "17255b244fd80307cc2d9617eb152994",
+      "included": true,
+      "name": "B – Сбалансированный",
+      "ramp_s": 2520.0,
+      "start_c": 25.0,
+      "transfer_w_m2_k": 850.0
+    },
+    {
+      "boundaries": [
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "temperature_c": 25.0,
+              "time_s": 0.0
+            },
+            {
+              "temperature_c": 520.0,
+              "time_s": 3480.0
+            }
+          ],
+          "region": "inner_wall",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": 720.0,
+          "type": "convection"
+        },
+        {
+          "after_last": "hold",
+          "interpolation": "linear",
+          "jumps": "reject",
+          "points": [
+            {
+              "temperature_c": 25.0,
+              "time_s": 0.0
+            }
+          ],
+          "region": "outer_wall",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": 15.0,
+          "type": "convection"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_min",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": null,
+          "type": "insulated"
+        },
+        {
+          "after_last": "unspecified",
+          "interpolation": "unspecified",
+          "jumps": "unspecified",
+          "points": [],
+          "region": "z_max",
+          "source": "Teaching example: annular wall, unverified physical parameters",
+          "transfer_w_m2_k": null,
+          "type": "insulated"
+        }
+      ],
+      "end_c": 520.0,
+      "id": "ddddd0eddd25802326fef2b44b377e84",
+      "included": true,
+      "name": "C – Щадящий",
+      "ramp_s": 3480.0,
+      "start_c": 25.0,
+      "transfer_w_m2_k": 720.0
+    }
+  ],
+  "name": "Учебный первый расчёт",
+  "project_id": "first-run-annular-wall-v1",
+  "schema_version": 4,
+  "settings": {
+    "environment_c": 25.0,
+    "max_c": 600,
+    "max_delta_c": 300,
+    "max_duration_s": 5400.0,
+    "max_rate_c_min": 20,
+    "outer_transfer_w_m2_k": 15.0,
+    "source": "First-run tutorial; synthetic criteria, not approved engineering limits",
+    "target_c": 300,
+    "tolerance_c": 10
+  },
+  "template": {
+    "id": "demo-dn180",
+    "version": 1
+  },
+  "units": {
+    "conductivity": "W/(m*K)",
+    "density": "kg/m3",
+    "heat_capacity": "J/(kg*K)",
+    "heat_transfer": "W/(m2*K)",
+    "heating_rate": "degC/min",
+    "length": "mm",
+    "temperature": "degC",
+    "time": "s"
+  }
+}

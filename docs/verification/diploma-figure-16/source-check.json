@@ -1,0 +1,25 @@
+{
+  "format": "lockingvalve-diploma-source-check",
+  "schema_version": 1,
+  "source": "figure 16 selected by the owner vs transfer function in diploma section 3.4",
+  "reference_sha256": "da8ef56ea1765494d5a3e890e5ee23494e13765242fed368554cd49d4c8e7764",
+  "coefficients": {
+    "gain": 1.00191,
+    "a3": 336723.78,
+    "a2": 11243.07,
+    "a1": 219.123
+  },
+  "ode": "a3*y''' + a2*y'' + a1*y' + y = gain for unit stroke step; zero initial state",
+  "method": "RK4 with maximum step 0.25 s; checked again with 0.125 s",
+  "sample_count": 470,
+  "max_absolute_response_difference_degC_per_percent_stroke": 0.2977667990592047,
+  "at_time_s": 68.14310051107326,
+  "digitized_response": 0.3826530612244898,
+  "transfer_function_response": 0.08488626216528505,
+  "max_distance_outside_raster_envelope": 0.2763382276306333,
+  "max_step_refinement_difference": 1.7277151931338608e-12,
+  "difference_percent_of_unit_response_scale": 29.77667990592047,
+  "physical_validation_checked": false,
+  "current_2d_solver_tested": false,
+  "interpretation": "Consistency check of two descriptions in the diploma. No parameters were fitted. This is not a physical error estimate of the annular-wall solver."
+}
