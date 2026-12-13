@@ -1,4 +1,7 @@
-"""Independent analytic P1 assembly + SciPy sparse LU; no C++ PCG reuse."""
+# Независимо собирает систему МКЭ на Python и решает её прямым методом. Сравнивает полученные
+# температуры с результатами ядра C++.
+
+"""Независимо собираем матрицы элементов P1 по аналитическим формулам и решаем систему разреженным LU-разложением SciPy без вызова PCG из C++."""
 from pathlib import Path
 from math import pi,factorial,sqrt
 import csv,json,subprocess,time
@@ -8,7 +11,7 @@ try:
     from scipy.sparse.linalg import factorized
     backend="SciPy sparse LU"
 except ImportError:
-    # NumPy is sufficient for a small independent reference grid.
+    # Для небольшой эталонной сетки достаточно NumPy.
     backend="NumPy dense inverse (reduced grids)"
     def coo_matrix(data,shape):
         values,(rows,cols)=data
@@ -63,7 +66,7 @@ def solve(nr,nz,profile,dt=10,project=True,scenario='B',consistent=False):
             for l in range(2):bi.append(edgeids[k]);bj.append(edgeids[l]);bv.append(area*(1/3 if k==l else 1/6))
     B=csr(coo_matrix((bv,(bi,bj)),shape=(N,N))) if consistent else diags(edge)
     if not consistent:M=diags(mass)
-    # No artificial diffusion: only row-sum lumping distinguishes the schemes.
+    # Искусственной диффузии нет. Схемы различаются только сосредоточением матрицы суммированием по строкам.
     mid=(max(1,int(np.floor(.35*nz+.5)))+min(nz-1,max(max(1,int(np.floor(.35*nz+.5)))+1,int(np.floor(.65*nz+.5)))) )//2 if extra else nz//2
     row_ids=[ids[mid,i] for i in range(nr+1+extra)];center_r=(radial[0]+radial[-1])/2
     def probes(u):

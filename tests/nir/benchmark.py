@@ -1,4 +1,7 @@
-"""Strong scaling, actual host/binary metadata, randomized repetitions; no trace."""
+# Измеряет время решения одной задачи НИР на разных сетках и числе процессов. Повторяет запуски и
+# сохраняет результаты для анализа ускорения.
+
+"""Измеряем ускорение при фиксированном размере задачи. Записываем данные компьютера и программ, повторы запускаем в случайном порядке без трассировки."""
 from pathlib import Path
 import argparse, csv, hashlib, json, os, platform, random, shutil, statistics, subprocess, time
 root=Path(__file__).resolve().parents[2]

@@ -4,31 +4,31 @@
     "criteria": [
       {
         "end_s": null,
-        "equality": "unspecified",
-        "interval": "unspecified",
+        "equality": "allow",
+        "interval": "all",
         "quantity": "max_temperature",
-        "region": "unspecified",
-        "source": "",
+        "region": "whole_model",
+        "source": "Учебный предел 500 °C",
         "start_s": null,
         "unit": "degC"
       },
       {
         "end_s": null,
-        "equality": "unspecified",
-        "interval": "unspecified",
+        "equality": "allow",
+        "interval": "all",
         "quantity": "temperature_difference",
-        "region": "unspecified",
-        "source": "",
+        "region": "whole_model",
+        "source": "Учебный предел размаха по области 50 °C",
         "start_s": null,
         "unit": "degC"
       },
       {
         "end_s": null,
-        "equality": "unspecified",
-        "interval": "unspecified",
+        "equality": "allow",
+        "interval": "all",
         "quantity": "heating_rate",
-        "region": "unspecified",
-        "source": "",
+        "region": "inner_wall",
+        "source": "Базовая скорость нагрева",
         "start_s": null,
         "unit": "degC/min"
       }
@@ -102,12 +102,12 @@
   "schema_version": 5,
   "settings": {
     "environment_c": null,
-    "max_c": null,
-    "max_delta_c": null,
+    "max_c": 500.0,
+    "max_delta_c": 50.0,
     "max_duration_s": 9000.0,
-    "max_rate_c_min": null,
+    "max_rate_c_min": 4.0,
     "outer_transfer_w_m2_k": null,
-    "source": "Учебная модель НИР",
+    "source": "Учебные пределы T и размаха, скорость и ΔT стенки",
     "target_c": 450.0,
     "tolerance_c": 0.0
   },

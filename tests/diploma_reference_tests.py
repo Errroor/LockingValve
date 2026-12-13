@@ -1,3 +1,6 @@
+# Проверяет скрипт сравнения отклика передаточной функции с оцифрованными данными рисунка 16 из
+# ВКР.
+
 import importlib.util
 import math
 from pathlib import Path

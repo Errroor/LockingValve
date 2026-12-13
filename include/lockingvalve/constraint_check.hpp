@@ -1,23 +1,93 @@
-#pragma once
-#include "metrics.hpp"
-#include "solver.hpp"
+// Файл содержит структуры для хранения результатов проверки ограничений
+// прогрева клапана и функции формирования итогового отчёта.
+// Позволяет определить, соответствует ли выбранный режим заданным требованиям.
+
+#pragma once // Защита от повторного подключения файла.
+
+#include "metrics.hpp" // Показатели прогрева клапана.
+#include "solver.hpp"  // Исходные параметры и результаты расчёта.
 
 namespace lockingvalve {
-struct ConstraintCheck {
-    std::string quantity, unit, region, interval, equality, source;
-    std::string state = "unknown", reason;
-    std::optional<double> limit, fact, time_s, excess, margin;
-    std::optional<double> start_s, end_s, first_violation_s;
-    size_t checked_samples = 0, violated_samples = 0;
-};
-struct ConstraintReport {
-    std::string project_id, mode_id, run_id, input_revision, model, solver_version;
-    std::string state = "incomplete", reason;
-    bool demonstration = false, all_evaluated = false, has_violations = false;
-    Json input_snapshot = nullptr;
-    std::vector<ConstraintCheck> checks;
-};
-// An absent or invalid result produces unknown checks, never a positive status.
-ConstraintReport check_constraints(const SolverRequest* request, const Json& result);
-Json encode_constraint_report(const ConstraintReport& report);
-}
+    using namespace std;
+
+    // Результат проверки одного ограничения.
+    struct ConstraintCheck {
+
+        string quantity; // Название проверяемого показателя.
+        string unit;     // Единица измерения показателя (°C, °C/мин).
+        string region;   // Область проверки (вся стенка, внутренняя поверхность).
+        string interval; // Период проверки (весь расчёт или заданный интервал).
+        string equality; // Правило допустимости равенства значения пределу.
+        string source;   // Источник установленного ограничения.
+
+        // Состояние проверки:
+        // unknown  — недостаточно данных для проверки.
+        // passed   — ограничение выполнено.
+        // violated — ограничение нарушено.
+        string state = "unknown";
+
+        string reason; // Пояснение результата проверки.
+
+        // optional позволяет хранить число или отсутствие значения.
+        optional<double> limit;  // Предельно допустимое значение показателя.
+        optional<double> fact;   // Фактическое значение в наиболее неблагоприятный момент.
+        optional<double> time_s; // Время фиксации этого значения, с.
+        optional<double> excess; // Величина превышения предела, не меньше нуля.
+        optional<double> margin; // Запас до предела (limit - fact).
+
+        optional<double> start_s;           // Время начала проверки, с.
+        optional<double> end_s;             // Время окончания проверки, с.
+        optional<double> first_violation_s; // Время первого обнаруженного нарушения, с.
+
+        size_t checked_samples = 0;  // Количество проверенных значений.
+        size_t violated_samples = 0; // Количество значений, нарушающих ограничение.
+    };
+
+    // Итоговый отчёт о проверке всех ограничений выбранного режима прогрева.
+    struct ConstraintReport {
+
+        string project_id;     // Уникальный идентификатор проекта.
+        string mode_id;        // Идентификатор режима прогрева.
+        string run_id;         // Идентификатор конкретного запуска расчёта.
+        string input_revision; // Версия исходных данных на момент запуска.
+        string model;          // Используемая математическая модель.
+        string solver_version; // Версия вычислительного решателя.
+
+        // Общее состояние проверки режима:
+        // incomplete — проверены не все ограничения.
+        // passed     — все ограничения выполнены.
+        // violated   — обнаружены нарушения при завершённой проверке.
+        string state = "incomplete";
+
+        string reason; // Пояснение итогового результата проверки.
+
+        bool demonstration = false;  // Используются ли демонстрационные данные.
+        bool all_evaluated = false;  // Удалось ли проверить все ограничения.
+        bool has_violations = false; // Обнаружено ли хотя бы одно нарушение.
+
+        // Копия исходных данных, использованных при выполнении расчёта.
+        Json input_snapshot = nullptr;
+
+        // Список результатов проверки каждого отдельного ограничения.
+        vector<ConstraintCheck> checks;
+    };
+
+    // Проверяет соответствие результатов расчёта заданным ограничениям.
+    //
+    // request — указатель на исходные параметры расчёта.
+    // result — результаты расчёта в формате JSON.
+    //
+    // Возвращает итоговый отчёт по выбранному режиму прогрева.
+    // При отсутствии или некорректности данных проверка остаётся незавершённой.
+    ConstraintReport check_constraints(
+        const SolverRequest* request,
+        const Json& result
+    );
+
+    // Преобразует итоговый отчёт о проверке ограничений в формат JSON
+    // для дальнейшего сохранения, передачи и отображения результатов.
+    //
+    // report — сформированный отчёт о проверке ограничений.
+    Json encode_constraint_report(const ConstraintReport& report);
+
+} // Конец пространства имён lockingvalve.

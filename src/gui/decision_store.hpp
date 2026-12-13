@@ -1,3 +1,6 @@
+// Хранит журнал решений инженера в текущем сеансе и записывает изменения на диск. Сохраняет
+// предыдущую версию при ошибке записи.
+
 #pragma once
 #include "lockingvalve/decision.hpp"
 #include <QDir>
@@ -9,13 +12,14 @@ class DecisionStore final {
     QString path_, error_;
     std::unique_ptr<QTemporaryDir> directory_;
     void persist(const lockingvalve::Json& document) {
+        using namespace std;
         if (path_.isEmpty()) {
-            directory_ = std::make_unique<QTemporaryDir>(QDir::tempPath() + "/LockingValve-decisions-XXXXXX");
-            if (!directory_->isValid()) throw std::runtime_error("Не удалось создать каталог решений");
+            directory_ = make_unique<QTemporaryDir>(QDir::tempPath() + "/LockingValve-decisions-XXXXXX");
+            if (!directory_->isValid()) throw runtime_error("Не удалось создать каталог решений");
             path_ = directory_->filePath("decisions.json");
         }
         QSaveFile file(path_); auto payload = QByteArray::fromStdString(document.dump(2));
-        if (!file.open(QIODevice::WriteOnly) || file.write(payload) != payload.size() || !file.commit()) throw std::runtime_error("Не удалось сохранить журнал решений. Имя и выбранный режим оставлены в форме");
+        if (!file.open(QIODevice::WriteOnly) || file.write(payload) != payload.size() || !file.commit()) throw runtime_error("Не удалось сохранить журнал решений. Имя и выбранный режим оставлены в форме");
         if (directory_) directory_->setAutoRemove(false);
     }
 public:
@@ -34,14 +38,16 @@ public:
         return nullptr;
     }
     void confirm(const lockingvalve::Json& record) {
+        using namespace std;
         try { auto next = lockingvalve::append_decision(journal_, record); persist(next); journal_ = std::move(next); error_.clear(); }
-        catch (const std::exception& error) { error_ = QString::fromUtf8(error.what()); throw; }
+        catch (const exception& error) { error_ = QString::fromUtf8(error.what()); throw; }
     }
     void invalidate(const QString& reason, const std::string& at_utc) {
+        using namespace std;
         if (!current()) return;
-        // Clear the live state even when the disk is no longer writable.
+        // Сбрасываем текущее состояние в памяти даже при ошибке записи на диск.
         journal_ = lockingvalve::invalidate_decision(journal_, reason.toStdString(), at_utc);
         try { persist(journal_); error_.clear(); }
-        catch (const std::exception& error) { error_ = QString::fromUtf8(error.what()); }
+        catch (const exception& error) { error_ = QString::fromUtf8(error.what()); }
     }
 };

@@ -8,3 +8,13 @@ build*/
 *.ilk
 
 results/
+
+.vs/
+build/
+build-qt/
+out/
+CMakeSettings.json
+*.ipch
+*.suo
+*.opendb
+

@@ -1,4 +1,7 @@
-"""Exploratory comparison of a declared equivalent-wall hypothesis with figure 16."""
+# Проверяет, насколько выбранная модель эквивалентной стенки воспроизводит график из ВКР. Это
+# проверка гипотезы о геометрии и заданных условиях прогрева.
+
+"""Сопоставляет расчёт для выбранной эквивалентной стенки с графиком на рисунке 16 из ВКР."""
 import argparse
 import bisect
 import copy
@@ -242,8 +245,8 @@ def main():
             results[nr] = (baseline, step, trace)
         coarse_difference = max(abs(a-b) for a, b in zip(results[32][2]["inner_surface_rise_c"], results[64][2]["inner_surface_rise_c"]))
         fine_difference = max(abs(a-b) for a, b in zip(results[64][2]["inner_surface_rise_c"], results[128][2]["inner_surface_rise_c"]))
-        # t=0 reconstruction has a mesh-dependent half-cell resistance jump; report
-        # saved t>=5 s separately as well, since the reference starts at ~8.5 s.
+        # При t = 0 сопротивление половины ячейки даёт скачок восстановленной температуры, зависящий от сетки.
+        # Отдельно приводим сохранённые значения при t ≥ 5 с, поскольку эталонный ряд начинается примерно с 8,5 с.
         report["spatial_refinement"] = {"max_change_32_to_64_c": coarse_difference, "max_change_64_to_128_c": fine_difference,
             "max_change_64_to_128_for_saved_t_ge_5_c": max(abs(a-b) for a, b in zip(results[64][2]["inner_surface_rise_c"][1:], results[128][2]["inner_surface_rise_c"][1:]))}
         half_step = results[128][1]["stability_step_s"]/2

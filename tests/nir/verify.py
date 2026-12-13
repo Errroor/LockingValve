@@ -1,4 +1,7 @@
-"""Run compiled programs; compare every saved node and time layer."""
+# Проверяет решатели НИР на задаче с известным точным решением (MMS). Оценивает сходимость и
+# сверяет сохранённые поля последовательного и MPI-расчётов.
+
+"""Запускаем собранные программы и сравниваем все узлы на каждом сохранённом временном слое."""
 from pathlib import Path
 import subprocess, json, csv, math, xml.etree.ElementTree as ET, statistics, time, hashlib, sys, os, shutil
 root = Path(__file__).resolve().parents[2]

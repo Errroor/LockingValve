@@ -1,3 +1,7 @@
+// Общее ядро НИР. Собирает систему МКЭ для осесимметричной стенки и на каждом шаге времени решает
+// её методом сопряжённых градиентов с предобусловливателем Якоби.
+// В режиме MPI процессы делят сетку вдоль оси z и обмениваются температурами соседних слоёв.
+
 #pragma once
 #include <algorithm>
 #include <array>
@@ -126,10 +130,10 @@ struct Config {
     double dt = 10, end = 9000, tol = 1e-12;
     double ri = .1125, ro = .1598, height = .1892, flange = .02365;
     double rho = 7700, cp = 514, k = 45, t0 = 90, alpha = 300;
-    double alpha_initial = 8000, target = 450;
+    double alpha_initial = 8000, target = 450, target_tolerance = 0;
     string test = "heat", profile = "cylinder", scenario = "B", out;
 };
-// Convert one command-line value and reject incomplete or invalid input.
+// Преобразуем один аргумент командной строки и отклоняем неполные или ошибочные значения.
 inline double parse_number(const string &value) {
     size_t used = 0;
     double result = stod(value, &used);
@@ -147,7 +151,7 @@ inline int parse_integer(const string &value) {
     return int(result);
 }
 
-// The three scenarios differ only in the convection coefficient.
+// В трёх исходных сценариях НИР меняется только коэффициент теплоотдачи.
 inline double convection_alpha(const Config &c) {
     if (c.scenario == "A") {
         return 2 * c.alpha;
@@ -238,7 +242,7 @@ inline Config parse(int argc, char **argv) {
         if (c.profile != "cylinder") {
             throw runtime_error("MMS requires cylinder");
         }
-        // The manufactured-solution test keeps its published independent inputs.
+        // Для теста с заданным точным решением используем опубликованный набор параметров, независимый от настроек прогрева.
         c.ri = .10; c.ro = .16; c.height = .18; c.rho = 7800;
         c.cp = 500;
         c.k = 35;
@@ -246,7 +250,7 @@ inline Config parse(int argc, char **argv) {
     }
     return c;
 }
-// IAPWS-IF97, region 4, equation 31; pressure in MPa.
+// Температура насыщения по IAPWS-IF97, область 4, уравнение 31. Давление задано в МПа.
 inline double saturation(double p) {
     const double n[] = {0,
                         1167.0521452767,
@@ -285,9 +289,9 @@ inline array<double, 2> steam(double t) {
 struct Point {
     double r, z;
 };
-// The teaching flange is a rectangular outer lip with exact band endpoints.
-// An orthogonal grid gives right P1 triangles and a nonpositive stiffness
-// off-diagonal, avoiding artificial diffusion on a skewed mapped mesh.
+// Наружный выступ учебной модели имеет прямоугольное сечение. Узлы сетки совпадают с его границами по оси.
+// На ортогональной сетке получаются прямоугольные треугольники P1 и неположительные внедиагональные
+// элементы матрицы жёсткости. Это позволяет обойтись без искусственной диффузии на скошенных элементах.
 inline int extra_cells(const Config& c) {
     return c.profile=="flange" && c.flange>0 ? max(1,int(ceil(c.nr*c.flange/(c.ro-c.ri)))) : 0;
 }
@@ -469,8 +473,8 @@ struct Matrix {
                 }
             }
         }
-        // Row-sum lumping preserves heat capacity and incoming heat flux.
-        // Right triangles give K_ij <= 0 (i != j); no added edge diffusion.
+        // Перенос сумм строк на диагональ сохраняет полную теплоёмкость и входящий тепловой поток.
+        // Для прямоугольных треугольников K_ij ≤ 0 при i ≠ j. Добавочная диффузия вдоль рёбер не нужна.
         lumped_mass.resize(d.count);
         for(int i=0;i<d.count;++i){
             int gi=i+d.first;double capacity=0,robin=0;
@@ -554,14 +558,25 @@ inline SolveInfo pcg(const Matrix &a, const Vec &rhs, Vec &x, double dt,
     const Config &c = a.d.c;
     Vec ax = a.multiply(x, dt, alpha), r(x.size()), z(x.size()),
         p(x.size());
-    Vec diag = a.diagonal(dt, alpha);
-    for (size_t i = 0; i < x.size(); ++i) {
-        r[i] = rhs[i] - ax[i];
-        z[i] = r[i] / diag[i];
-        p[i] = z[i];
-    }
-    double scale = max(1., sqrt(dot(rhs, rhs, comm)));
-    double residual = sqrt(dot(r, r, comm)) / scale, rz = dot(r, z, comm);
+    const Vec diag = a.diagonal(dt, alpha);
+    // Оба скалярных произведения используют одну невязку. Суммируем их по всем процессам за одну коллективную операцию.
+    auto precondition = [&] {
+        array<double,2> sums{};
+        for (size_t i=0;i<r.size();++i) {
+            z[i]=r[i]/diag[i];
+            sums[0]+=r[i]*r[i];
+            sums[1]+=r[i]*z[i];
+        }
+#ifdef HEAT_MPI
+        MPI_Allreduce(MPI_IN_PLACE,sums.data(),2,MPI_DOUBLE,MPI_SUM,MPI_COMM_WORLD);
+#endif
+        return sums;
+    };
+    for (size_t i=0;i<x.size();++i) r[i]=rhs[i]-ax[i];
+    const double scale = max(1., sqrt(dot(rhs, rhs, comm)));
+    auto products=precondition();
+    p=z;
+    double residual=sqrt(products[0])/scale, rz=products[1];
     if (residual <= c.tol) {
         return {0, residual};
     }
@@ -576,22 +591,17 @@ inline SolveInfo pcg(const Matrix &a, const Vec &rhs, Vec &x, double dt,
             x[i] += step * p[i];
             r[i] -= step * ap[i];
         }
-        residual = sqrt(dot(r, r, comm)) / scale;
-        bool restart = residual <= c.tol;
+        products=precondition();
+        residual=sqrt(products[0])/scale;
+        const bool restart=residual<=c.tol;
         if (restart) {
-            ax = a.multiply(x, dt, alpha);
-            for (size_t i = 0; i < x.size(); ++i) {
-                r[i] = rhs[i] - ax[i];
-            }
-            residual = sqrt(dot(r, r, comm)) / scale;
-            if (residual <= c.tol) {
-                return {it, residual};
-            }
+            ax=a.multiply(x,dt,alpha);
+            for (size_t i=0;i<x.size();++i) r[i]=rhs[i]-ax[i];
+            products=precondition();
+            residual=sqrt(products[0])/scale;
+            if (residual<=c.tol) return {it,residual};
         }
-        for (size_t i = 0; i < x.size(); ++i) {
-            z[i] = r[i] / diag[i];
-        }
-        double next = dot(r, z, comm);
+        const double next=products[1];
         for (size_t i = 0; i < x.size(); ++i) {
             p[i] = z[i] + (restart ? 0 : next / rz) * p[i];
         }
@@ -694,19 +704,28 @@ inline double l2_error(const Domain &d, const Vec &u, double t) {
     return sqrt(d.comm.reduce(err) / d.comm.reduce(norm));
 }
 struct Cancelled : runtime_error { Cancelled():runtime_error("Calculation cancelled"){} };
+struct Sample {
+    double time, minimum, maximum, center, inner, outer, delta;
+    optional<double> rate;
+};
 struct Observer {
     double output_interval=0;
     function<bool(double)> progress;
     function<void(double,const Vec&)> frame;
-    bool quiet=false;
+    function<double(double)> steam_temperature;
+    vector<double> knots;
+    function<void(const Sample&)> sample;
+    function<void(const string&)> summary;
 };
 inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
     double start = now();
     Domain d(c, comm);
     auto out = filesystem::u8path(c.out);
+    // Консольные программы записывают файлы НИР. В приложении решатель передаёт результаты обработчикам в памяти.
+    const bool files = !observer.summary;
     bool owned = false;
     try {
-    if (comm.rank == 0) {
+    if (files && comm.rank == 0) {
         if (filesystem::exists(out)) {
             throw runtime_error("Output exists; choose a NEW directory");
         }
@@ -733,7 +752,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
              "\n";
     }
     comm.barrier();
-    owned = true;
+    owned = files;
     double assemble_start = now();
     Matrix a(d);
     double assembly = comm.reduce(now() - assemble_start, true);
@@ -745,7 +764,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         }
     }
     ofstream history, trace;
-    if (comm.rank == 0) {
+    if (files && comm.rank == 0) {
         history = file(out / "history.csv");
         history << "time_s,min_C,max_C,center_C,pcg_iterations,true_relative_residual,inner_C,outer_C,wall_delta_C,inner_rate_60s_C_min\n";
         if (c.trace) {
@@ -769,6 +788,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
     optional<double> reached;
     int steps = 0;
     double next_frame=0;
+    double lower_bound_c=c.t0, upper_bound_c=c.t0;
     auto record = [&](double t, SolveInfo info, double alpha, double ts) {
         if(observer.frame && t>=next_frame-1e-9){auto full=d.gather(u);if(comm.rank==0)observer.frame(t,full);next_frame=min(c.end,next_frame+observer.output_interval);}
         if(observer.progress){double stop=!observer.progress(t/c.end)?1:0;if(comm.reduce(stop,true)>0)throw Cancelled();}
@@ -794,12 +814,14 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         if (delta > peak_delta) {peak_delta=delta;peak_delta_time=t;}
         if (have_rate && rate > peak_rate) {peak_rate=rate;peak_rate_time=t;}
         if (c.test == "heat") {
-            // Comparison principle for uniform initial data, insulated outside,
-            // positive conductivities and the prescribed monotone steam history.
-            if (!isfinite(low) || !isfinite(high) || low < min(c.t0,steam(0)[1])-1e-7 ||
-                high > max(c.t0,ts)+1e-7) throw runtime_error("Temperature bound violated");
-            if (!reached && center >= c.target) {
-                reached = t == 0 ? 0 : last_t+(t-last_t)*(c.target-last_center)/(center-last_center);
+            // Пользовательский профиль допускает и охлаждение. Учитываем все значения, заданные к текущему моменту.
+            lower_bound_c=min(lower_bound_c,ts);
+            upper_bound_c=max(upper_bound_c,ts);
+            if (!isfinite(low) || !isfinite(high) || low < lower_bound_c-1e-7 ||
+                high > upper_bound_c+1e-7) throw runtime_error("Temperature bound violated");
+            const double threshold = c.target - c.target_tolerance;
+        if (!reached && center >= threshold) {
+                reached = t == 0 ? 0 : last_t+(t-last_t)*(threshold-last_center)/(center-last_center);
             }
             if (t>last_t) {
                 double flux = 0;
@@ -810,7 +832,9 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         last_t=t;last_center=center;
         Vec full;
         if (c.trace) full = d.gather(u);
-        if (comm.rank == 0) {
+        if (comm.rank == 0 && observer.sample)
+            observer.sample({t,low,high,center,inner,outer,delta,have_rate ? optional<double>(rate) : nullopt});
+        if (files && comm.rank == 0) {
             history << t << ',' << low << ',' << high << ',' << center << ',' << info.iterations << ','
                     << info.residual << ',' << inner << ',' << outer << ',' << delta << ',';
             if(have_rate)history << rate;
@@ -820,14 +844,23 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
     };
     double requested = ceil(c.end / c.dt - 1e-12);
     if (!isfinite(requested) || requested > 1000000) throw runtime_error("Too many time steps");
-    record(0, {0,0}, 0, steam(0)[1]);
+    auto temperature=[&](double t){return observer.steam_temperature ? observer.steam_temperature(t) : steam(t)[1];};
+    record(0, {0,0}, 0, temperature(0));
     int requested_steps = int(requested), iterations = 0;
     double solve_seconds = 0, max_residual = 0;
     for (int s=1; s<=requested_steps; ++s) {
         double t=min(s*c.dt,c.end), prev=last_t;
         vector<double> endpoints;
-        if (c.test=="heat") for (double knot : {900.,1800.,2700.,4500.,6300.})
-            if (prev < knot && knot < t) endpoints.push_back(knot);
+        if (c.test=="heat") {
+            if (observer.steam_temperature) {
+                auto k=upper_bound(observer.knots.begin(),observer.knots.end(),prev);
+                while(k!=observer.knots.end() && *k<t) endpoints.push_back(*k++);
+                if(prev<1800 && 1800<t) endpoints.push_back(1800);
+            } else {
+                for (double knot : {900.,1800.,2700.,4500.,6300.})
+                    if (prev<knot && knot<t) endpoints.push_back(knot);
+            }
+        }
         if(observer.output_interval>0){for(double output=observer.output_interval*floor(prev/observer.output_interval+1);output<t-1e-9;output+=observer.output_interval)if(output>prev+1e-9)endpoints.push_back(output);}
         endpoints.push_back(t);
         sort(endpoints.begin(),endpoints.end());endpoints.erase(unique(endpoints.begin(),endpoints.end()),endpoints.end());
@@ -835,7 +868,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
             double dt=endpoint-prev, alpha=0,ts=0;
             if(c.test=="heat") {
                 alpha=endpoint<=1800 ? c.alpha_initial : convection_alpha(c);
-                ts=steam(endpoint)[1];
+                ts=temperature(endpoint);
             }
             double tic=now();
             Vec rhs=a.multiply(u,dt,alpha,true);
@@ -853,7 +886,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         for (int i=0;i<d.count;++i) energy+=a.lumped_mass[i]*u[i];
         energy=comm.reduce(energy);
     }
-    if (comm.rank == 0) {
+    if (files && comm.rank == 0) {
         history.close();
         if (c.trace) {
             trace.close();
@@ -870,48 +903,51 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         l2 = l2_error(d, u, c.end);
     }
     double save_start = now();
-    write_vtu(d, u);
-    Vec full = d.gather(u);
-    comm.barrier();
-    if (comm.rank == 0) {
-        auto f = file(out / "final.csv");
-        f << "node_id,r_m,z_m,temperature_C\n";
-        for (size_t i = 0; i < full.size(); ++i) {
-            if(!active_node(int(i),c))continue;
-            auto p = point(int(i), c);
-            f << i << ',' << p.r << ',' << p.z << ',' << full[i] + c.t0
-              << '\n';
+    if (files) {
+        write_vtu(d, u);
+        Vec full = d.gather(u);
+        comm.barrier();
+        if (comm.rank == 0) {
+            auto f = file(out / "final.csv");
+            f << "node_id,r_m,z_m,temperature_C\n";
+            for (size_t i = 0; i < full.size(); ++i) {
+                if(!active_node(int(i),c))continue;
+                auto p = point(int(i), c);
+                f << i << ',' << p.r << ',' << p.z << ',' << full[i] + c.t0
+                  << '\n';
+            }
+            f.close();
+            auto v = file(out / "result.pvtu");
+            v << "<VTKFile type=\"PUnstructuredGrid\" version=\"0.1\" "
+                 "byte_order=\"LittleEndian\"><PUnstructuredGrid "
+                 "GhostLevel=\"0\"><PPoints><PDataArray type=\"Float64\" "
+                 "NumberOfComponents=\"3\"/></PPoints><PPointData "
+                 "Scalars=\"Temperature_C\"><PDataArray type=\"Float64\" "
+                 "Name=\"Temperature_C\"/><PDataArray type=\"Int32\" "
+                 "Name=\"GlobalNodeId\"/></PPointData>";
+            for (int r = 0; r < comm.size; ++r) {
+                v << "<Piece Source=\"" << piece(r) << "\"/>";
+            }
+            v << "</PUnstructuredGrid></VTKFile>\n";
+            v.close();
+            auto pvd = file(out / "result.pvd");
+            pvd << "<VTKFile type=\"Collection\" version=\"0.1\" "
+                   "byte_order=\"LittleEndian\"><Collection><DataSet "
+                   "timestep=\""
+                << c.end
+                << "\" file=\"result.pvtu\"/></Collection></VTKFile>\n";
+            pvd.close();
         }
-        f.close();
-        auto v = file(out / "result.pvtu");
-        v << "<VTKFile type=\"PUnstructuredGrid\" version=\"0.1\" "
-             "byte_order=\"LittleEndian\"><PUnstructuredGrid "
-             "GhostLevel=\"0\"><PPoints><PDataArray type=\"Float64\" "
-             "NumberOfComponents=\"3\"/></PPoints><PPointData "
-             "Scalars=\"Temperature_C\"><PDataArray type=\"Float64\" "
-             "Name=\"Temperature_C\"/><PDataArray type=\"Int32\" "
-             "Name=\"GlobalNodeId\"/></PPointData>";
-        for (int r = 0; r < comm.size; ++r) {
-            v << "<Piece Source=\"" << piece(r) << "\"/>";
-        }
-        v << "</PUnstructuredGrid></VTKFile>\n";
-        v.close();
-        auto pvd = file(out / "result.pvd");
-        pvd << "<VTKFile type=\"Collection\" version=\"0.1\" "
-               "byte_order=\"LittleEndian\"><Collection><DataSet "
-               "timestep=\""
-            << c.end
-            << "\" file=\"result.pvtu\"/></Collection></VTKFile>\n";
-        pvd.close();
+        comm.barrier();
     }
-    comm.barrier();
     double save = comm.reduce(now() - save_start, true),
            total = comm.reduce(now() - start, true);
     if (comm.rank == 0) {
-        auto f = file(out / "summary.json");
+        ostringstream f;
+        f << setprecision(17);
         f << "{\"status\":\"completed\",\"processes\":" << comm.size
           << ",\"nodes\":" << physical_nodes(c)
-          << ",\"storage_nodes\":" << full.size()
+          << ",\"storage_nodes\":" << size_t(d.width)*(c.nz+1)
           << ",\"triangles\":" << physical_triangles(c)
           << ",\"time_steps\":" << steps
           << ",\"pcg_iterations_total\":" << iterations
@@ -937,27 +973,31 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         }
         f << ",\"center_C\":"
           << last_center << "}\n";
-        f.close();
-        auto st = file(out / "status.json");
-        st << "{\"status\":\"completed\"}\n";
-        st.close();
-        auto done = file(out / "COMPLETE");
-        done << "All result pieces and summary written successfully.\n";
-        done.close();
-        if(!observer.quiet)cout << setprecision(10) << "scenario=" << c.scenario
-             << " processes=" << comm.size
-             << " center_C=" << last_center
-             << " solver_s=" << solver << '\n';
+        if (observer.summary) {
+            observer.summary(f.str());
+        } else {
+            file(out / "summary.json") << f.str();
+            auto st = file(out / "status.json");
+            st << "{\"status\":\"completed\"}\n";
+            st.close();
+            auto done = file(out / "COMPLETE");
+            done << "All result pieces and summary written successfully.\n";
+            done.close();
+            cout << setprecision(10) << "scenario=" << c.scenario
+                 << " processes=" << comm.size
+                 << " center_C=" << last_center
+                 << " solver_s=" << solver << '\n';
+        }
     }
     comm.barrier();
     return 0;
     } catch (...) {
-        // Never alter a result directory that existed before this run.
+        // Не изменяем каталог результатов, если он существовал до начала этого запуска.
         if (owned) {
             try {
                 auto marker=file(out/("FAILED_rank_"+to_string(comm.rank)));
                 marker << "Calculation failed; inspect stderr.\n";marker.close();
-                // Obtain a unique writer for the shared state before MPI_Abort.
+                // Перед вызовом MPI_Abort выбираем один процесс для записи общего состояния.
                 if (filesystem::create_directory(out/"failure_state")) {
                     auto f=file(out/"status.json");f << "{\"status\":\"failed\"}\n";f.close();
                 }
@@ -966,4 +1006,4 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         throw;
     }
 }
-} // namespace heat
+} // Конец пространства имён вычислительного ядра.

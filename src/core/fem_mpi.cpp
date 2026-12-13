@@ -1,7 +1,12 @@
+// Подключает общий код МКЭ в режиме MPI. Передаёт задание в run_fem, где все процессы участвуют в
+// расчёте одной стенки.
+
 #define HEAT_MPI
 #define HEAT_NAMESPACE heat_parallel
 #include "fem_driver.hpp"
 #include "lockingvalve/mpi_solver.hpp"
 namespace lockingvalve {
-SolverResult solve_fem_mpi(const SolverRequest& q,const std::function<bool(double)>& progress){return run_fem(q,progress);}
+using namespace std;
+
+SolverResult solve_fem_mpi(const SolverRequest& q,const function<bool(double)>& progress,const FrameObserver& preview){return run_fem(q,progress,preview);}
 }

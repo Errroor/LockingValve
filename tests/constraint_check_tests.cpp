@@ -1,11 +1,16 @@
+// Проверяет применение пределов к результату. Охватывает превышение, равенство пределу и ситуации,
+// когда данных недостаточно для оценки.
+
 #include "lockingvalve/constraint_check.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+using namespace std;
+
 using namespace lockingvalve;
 namespace {
-int count = 0;
-void check(bool ok) { ++count; if (!ok) throw std::runtime_error("Constraint check failed at " + std::to_string(count)); }
+int checkCount = 0;
+void check(bool ok) { ++checkCount; if (!ok) throw runtime_error("Constraint check failed at " + to_string(checkCount)); }
 SolverRequest fixture() {
     auto project = demo_project(); apply_teaching_conditions(project);
     for (auto& c : project.evaluation.criteria) { c.region = "whole_model"; c.interval = "all"; c.equality = "allow"; c.source = "Synthetic test limit"; }
@@ -24,24 +29,24 @@ int main() { try {
     auto q = fixture(); auto result = result_for(q); auto report = check_constraints(&q, result);
     check(report.state == "violated" && report.all_evaluated && report.has_violations);
     check(report.checks[0].state == "passed" && report.checks[1].state == "passed");
-    auto& rate = report.checks[2]; check(std::abs(*rate.fact - 5.8) < 1e-12); check(std::abs(*rate.excess - .8) < 1e-12);
+    auto& rate = report.checks[2]; check(abs(*rate.fact - 5.8) < 1e-12); check(abs(*rate.excess - .8) < 1e-12);
     check(rate.unit == "degC/min" && rate.time_s == 60 && rate.first_violation_s == 60);
-    check(rate.checked_samples == 3 && rate.violated_samples == 1); check(std::abs(*rate.margin + .8) < 1e-12);
+    check(rate.checked_samples == 3 && rate.violated_samples == 1); check(abs(*rate.margin + .8) < 1e-12);
     const double worstRate = *rate.fact;
     auto close = q; close.project.settings.max_rate_c_min = worstRate - 1e-8;
     auto near = check_constraints(&close, result); check(near.checks[2].state == "violated");
-    check(std::abs(*near.checks[2].excess - 1e-8) < 1e-12);
+    check(abs(*near.checks[2].excess - 1e-8) < 1e-12);
     check(report.checks[0].time_s == 120 && report.checks[0].checked_samples == 4);
     auto restricted = q; auto& c = restricted.project.evaluation.criteria[2]; c.interval = "range"; c.start_s = 60; c.end_s = 120;
     report = check_constraints(&restricted, result); check(report.state == "passed");
-    check(std::abs(*report.checks[2].fact - 3.6) < 1e-12 && report.checks[2].checked_samples == 1);
+    check(abs(*report.checks[2].fact - 3.6) < 1e-12 && report.checks[2].checked_samples == 1);
     restricted.project.settings.max_c = 30; report = check_constraints(&restricted, result);
     check(report.checks[2].state == "passed" && report.state == "violated");
     auto equality = q; equality.project.settings.max_rate_c_min = worstRate;
     check(check_constraints(&equality, result).checks[2].state == "passed");
     equality.project.evaluation.criteria[2].equality = "violation"; report = check_constraints(&equality, result);
     check(report.checks[2].state == "violated" && report.checks[2].excess == 0);
-    check(report.checks[2].reason.find("Равенство") != std::string::npos);
+    check(report.checks[2].reason.find("Равенство") != string::npos);
     auto missing = q; missing.project.settings.max_rate_c_min.reset(); report = check_constraints(&missing, result);
     check(report.state == "incomplete" && !report.all_evaluated && report.checks[2].state == "unknown");
     check(report.checks[0].state == "passed" && !report.checks[2].fact);
@@ -50,7 +55,7 @@ int main() { try {
     missing = q; missing.project.evaluation.criteria[1].region = "unspecified"; check(check_constraints(&missing, result).checks[1].state == "unknown");
     missing = q; missing.project.evaluation.criteria[1].equality = "unspecified"; check(check_constraints(&missing, result).state == "incomplete");
     missing = q; missing.project.evaluation.criteria.clear(); report = check_constraints(&missing, result);
-    check(report.state == "incomplete" && std::all_of(report.checks.begin(), report.checks.end(), [](auto& check) { return check.state == "unknown"; }));
+    check(report.state == "incomplete" && all_of(report.checks.begin(), report.checks.end(), [](auto& check) { return check.state == "unknown"; }));
     restricted = q; restricted.project.evaluation.criteria[2].interval = "range";
     restricted.project.evaluation.criteria[2].start_s = 30; restricted.project.evaluation.criteria[2].end_s = 120;
     check(check_constraints(&restricted, result).checks[2].state == "unknown");
@@ -77,6 +82,6 @@ int main() { try {
     check(check_constraints(&q, mpi).checks[2].fact == check_constraints(&q, result).checks[2].fact);
     auto shortLast = q; shortLast.duration_s = 150; auto lastResult = result_for(shortLast);
     lastResult["frames"][2]["temperature_c"] = {25,25,25,25}; lastResult["frames"][3]["temperature_c"] = {28,25,25,25};
-    check(std::abs(*check_constraints(&shortLast, lastResult).checks[2].fact - 6) < 1e-12);
-    std::cout << count << " constraint checks passed\n"; return 0;
-} catch (const std::exception& error) { std::cerr << error.what() << '\n'; return 1; } }
+    check(abs(*check_constraints(&shortLast, lastResult).checks[2].fact - 6) < 1e-12);
+    cout << checkCount << " constraint checks passed\n"; return 0;
+} catch (const exception& error) { cerr << error.what() << '\n'; return 1; } }

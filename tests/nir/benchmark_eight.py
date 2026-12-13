@@ -1,4 +1,7 @@
-"""Optional eight-process extension using the same inputs as benchmark.py."""
+# Дополняет серию замеров benchmark.py запусками на восьми процессах MPI с теми же исходными
+# параметрами.
+
+"""Дополнительная проверка на восьми процессах с теми же входными данными, что и в benchmark.py."""
 from pathlib import Path
 import csv, json, random, statistics, subprocess, time
 

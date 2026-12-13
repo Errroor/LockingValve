@@ -1,3 +1,5 @@
+<!-- Перечисляет значки и шрифты, которые Qt встраивает в приложение при сборке. -->
+
 <RCC><qresource prefix="/">
 <file>icons/activity.svg</file>
 <file>icons/arrow-left.svg</file>

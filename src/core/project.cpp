@@ -1,3 +1,6 @@
+// Создаёт, проверяет, загружает и сохраняет проект. Отвечает за соответствие полей JSON структурам
+// данных приложения.
+
 #include "lockingvalve/project.hpp"
 #include <algorithm>
 #include <cmath>
@@ -15,41 +18,43 @@
 #endif
 
 namespace lockingvalve {
+using namespace std;
+
 namespace {
-void require(bool ok, const std::string& message) {
-    if (!ok) throw std::invalid_argument(message);
+void require(bool ok, const string& message) {
+    if (!ok) throw invalid_argument(message);
 }
-void keys(const Json& j, std::initializer_list<const char*> expected) {
+void keys(const Json& j, initializer_list<const char*> expected) {
     require(j.is_object(), "Expected an object");
     require(j.size() == expected.size(), "Missing or unknown object fields");
-    for (auto key : expected) require(j.contains(key), std::string("Missing field: ")+key);
+    for (auto key : expected) require(j.contains(key), string("Missing field: ")+key);
 }
-std::string str(const Json& j) {
+string str(const Json& j) {
     require(j.is_string(), "Expected a string");
-    return j.get<std::string>();
+    return j.get<string>();
 }
 bool flag(const Json& j) {
     require(j.is_boolean(), "Expected a boolean");
     return j.get<bool>();
 }
-std::optional<double> number(const Json& j) {
+optional<double> number(const Json& j) {
     if (j.is_null()) return {};
     require(j.is_number(), "Expected a finite number or null");
     auto x=j.get<double>();
-    require(std::isfinite(x), "Non-finite number");
+    require(isfinite(x), "Non-finite number");
     return x;
 }
-Json value(std::optional<double> x) {
+Json value(optional<double> x) {
     if (!x) return nullptr;
-    require(std::isfinite(*x), "Cannot encode a non-finite number");
+    require(isfinite(*x), "Cannot encode a non-finite number");
     return *x;
 }
-bool meaningful(const std::string& s) { return s.find_first_not_of(" \t\r\n")!=std::string::npos; }
-std::string unique_id() {
-    std::random_device random;
-    std::ostringstream s;
-    s<<std::hex<<std::setfill('0');
-    for (int i=0;i<4;++i) s<<std::setw(8)<<random();
+bool meaningful(const string& s) { return s.find_first_not_of(" \t\r\n")!=string::npos; }
+string unique_id() {
+    random_device random;
+    ostringstream s;
+    s<<hex<<setfill('0');
+    for (int i=0;i<4;++i) s<<setw(8)<<random();
     return s.str();
 }
 Json units(int version=2) {
@@ -60,14 +65,15 @@ Json units(int version=2) {
 }
 void metadata(const Project& p) {
     require(meaningful(p.id), "Empty project identifier");
-    if(p.fem)require(std::isfinite(p.fem->flange_mm)&&std::isfinite(p.fem->alpha_initial)&&std::isfinite(p.fem->tolerance),"Non-finite FEM setting");
+    if(p.fem)require(isfinite(p.fem->flange_mm)&&isfinite(p.fem->alpha_initial)&&isfinite(p.fem->tolerance),"Non-finite FEM setting");
     require(meaningful(p.name), "Empty project name");
+    require(p.template_id!="constant-alpha-v1","Этот шаблон больше не поддерживается. Откройте шаблон НИР или «Контроль прогрева».");
     require(meaningful(p.template_id) && p.template_version>0, "Invalid template");
     require(p.template_id!="demo-dn180" || p.demonstration, "Demo template requires demonstration flag");
 }
 }
-Project new_project(std::string name) {
-    Project p; p.id=unique_id(); p.name=std::move(name);p.evaluation=new_evaluation(); metadata(p); return p;
+Project new_project(string name) {
+    Project p; p.id=unique_id(); p.name=move(name);p.evaluation=new_evaluation(); metadata(p); return p;
 }
 Project demo_project() {
     auto p=new_project("Demo DN 180"); p.template_id="demo-dn180"; p.demonstration=true;
@@ -81,15 +87,15 @@ Project demo_project() {
     p.settings={25.,15.,500.,5.,90.*60,550.,60.,5.,"Figma demo, unverified"};
     return p;
 }
-HeatingMode new_mode(std::string name){HeatingMode m;m.id=unique_id();m.name=std::move(name);m.boundaries=new_boundaries();return m;}
-std::vector<Problem> validate(const Project& p) {
-    std::vector<Problem> out;
-    auto add=[&](std::string f,std::string m){out.push_back({std::move(f),std::move(m)});};
+HeatingMode new_mode(string name){HeatingMode m;m.id=unique_id();m.name=move(name);m.boundaries=new_boundaries();return m;}
+vector<Problem> validate(const Project& p) {
+    vector<Problem> out;
+    auto add=[&](string f,string m){out.push_back({move(f),move(m)});};
     if(!meaningful(p.id))add("project_id","Project identifier is required");
     if(!meaningful(p.name))add("name","Project name is required");
-    auto check=[&](std::optional<double> n,const char* f,bool positive=true){
+    auto check=[&](optional<double> n,const char* f,bool positive=true){
         if(!n)add(f,"Required value is missing");
-        else if(!std::isfinite(*n))add(f,"Value must be finite");
+        else if(!isfinite(*n))add(f,"Value must be finite");
         else if(positive && *n<=0)add(f,"Value must be positive");
     };
     auto& g=p.geometry;
@@ -97,9 +103,9 @@ std::vector<Problem> validate(const Project& p) {
     if(g.inner_mm&&g.outer_mm&&*g.outer_mm<=*g.inner_mm)add("outer_radius_mm","Outer radius must exceed inner radius");
     if(g.wall_mm){
         check(g.wall_mm,"wall_mm");
-        if(g.inner_mm&&g.outer_mm&&std::isfinite(*g.wall_mm)&&std::isfinite(*g.inner_mm)&&std::isfinite(*g.outer_mm)){
+        if(g.inner_mm&&g.outer_mm&&isfinite(*g.wall_mm)&&isfinite(*g.inner_mm)&&isfinite(*g.outer_mm)){
             auto expected=*g.outer_mm-*g.inner_mm;
-            if(std::abs(expected-*g.wall_mm)>1e-9*std::max({1.,std::abs(expected),std::abs(*g.wall_mm)}))
+            if(abs(expected-*g.wall_mm)>1e-9*max({1.,abs(expected),abs(*g.wall_mm)}))
                 add("wall_mm","Wall must equal outer radius minus inner radius");
         }
     }
@@ -107,7 +113,7 @@ std::vector<Problem> validate(const Project& p) {
     if(!meaningful(p.material.source))add("material.source","Property source is required");
     check(p.material.density,"density_kg_m3");check(p.material.heat_capacity,"heat_capacity_j_kg_k");
     check(p.material.conductivity,"conductivity_w_m_k");check(p.initial_c,"initial_temperature_c",false);
-    for(auto [v,k]:{std::pair{g.inlet_mm,"inlet_mm"},std::pair{g.outlet_mm,"outlet_mm"},std::pair{g.stem_mm,"stem_mm"}})
+    for(auto [v,k]:{pair{g.inlet_mm,"inlet_mm"},pair{g.outlet_mm,"outlet_mm"},pair{g.stem_mm,"stem_mm"}})
         if(v)check(v,k);
     return out;
 }
@@ -118,7 +124,7 @@ GeometrySI geometry_si(const Project& p) {
 Json encode(const Project& p) {
     metadata(p);
     Json modes=Json::array();
-    std::set<std::string> ids;
+    set<string> ids;
     for(auto& m:p.modes){
         require(meaningful(m.id)&&ids.insert(m.id).second,"Invalid or repeated mode identifier");
         modes.push_back({{"id",m.id},{"name",m.name},{"start_c",value(m.start_c)},{"end_c",value(m.end_c)},
@@ -167,7 +173,7 @@ Project decode(const Json& j) {
     p.material={str(m.at("id")),str(m.at("source")),number(m.at("density_kg_m3")),number(m.at("heat_capacity_j_kg_k")),number(m.at("conductivity_w_m_k"))};
     p.initial_c=number(j.at("initial_temperature_c"));
     if(version>=2){
-        auto& modes=j.at("modes");require(modes.is_array(),"Expected modes array");std::set<std::string> ids;
+        auto& modes=j.at("modes");require(modes.is_array(),"Expected modes array");set<string> ids;
         for(auto& item:modes){
             if(version==2)keys(item,{"id","name","start_c","end_c","ramp_s","transfer_w_m2_k","included"});
             else keys(item,{"id","name","start_c","end_c","ramp_s","transfer_w_m2_k","included","boundaries"});
@@ -183,45 +189,45 @@ Project decode(const Json& j) {
     if(version>=4)p.evaluation=decode_evaluation(j.at("evaluation"));
     metadata(p);return p;
 }
-Project open_project(const std::filesystem::path& path) {
-    std::ifstream f(path,std::ios::binary);
-    if(!f)throw std::runtime_error("Cannot open project file");
-    constexpr std::size_t max_size=4*1024*1024;
-    std::string data(max_size+1,'\0');f.read(data.data(),static_cast<std::streamsize>(data.size()));
-    auto count=f.gcount();if(f.bad())throw std::runtime_error("Project read failed");
-    require(count<=static_cast<std::streamsize>(max_size),"Project exceeds 4 MiB");data.resize(static_cast<std::size_t>(count));
-    std::vector<std::set<std::string>> seen;
+Project open_project(const filesystem::path& path) {
+    ifstream f(path,ios::binary);
+    if(!f)throw runtime_error("Cannot open project file");
+    constexpr size_t max_size=4*1024*1024;
+    string data(max_size+1,'\0');f.read(data.data(),static_cast<streamsize>(data.size()));
+    auto count=f.gcount();if(f.bad())throw runtime_error("Project read failed");
+    require(count<=static_cast<streamsize>(max_size),"Project exceeds 4 MiB");data.resize(static_cast<size_t>(count));
+    vector<set<string>> seen;
     auto callback=[&](int,Json::parse_event_t event,Json& parsed){
         if(event==Json::parse_event_t::object_start)seen.emplace_back();
-        if(event==Json::parse_event_t::key)require(seen.back().insert(parsed.get<std::string>()).second,"Duplicate JSON key");
+        if(event==Json::parse_event_t::key)require(seen.back().insert(parsed.get<string>()).second,"Duplicate JSON key");
         if(event==Json::parse_event_t::object_end)seen.pop_back();
         return true;
     };
     return decode(Json::parse(data,callback));
 }
-void save_project(const Project& p,const std::filesystem::path& path) {
+void save_project(const Project& p,const filesystem::path& path) {
     const auto data=encode(p).dump(2)+"\n";
     require(data.size()<=4*1024*1024,"Project exceeds 4 MiB");
     auto tmp=path; tmp += "."+unique_id()+".tmp";
     try {
-        std::ofstream f(tmp,std::ios::binary|std::ios::trunc);
-        if(!f)throw std::runtime_error("Cannot create temporary project file");
-        f.write(data.data(),static_cast<std::streamsize>(data.size()));f.flush();
-        if(!f)throw std::runtime_error("Project write failed");
-        f.close();if(!f)throw std::runtime_error("Project close failed");
+        ofstream f(tmp,ios::binary|ios::trunc);
+        if(!f)throw runtime_error("Cannot create temporary project file");
+        f.write(data.data(),static_cast<streamsize>(data.size()));f.flush();
+        if(!f)throw runtime_error("Project write failed");
+        f.close();if(!f)throw runtime_error("Project close failed");
 #ifdef _WIN32
         if(!MoveFileExW(tmp.c_str(),path.c_str(),MOVEFILE_REPLACE_EXISTING|MOVEFILE_WRITE_THROUGH))
-            throw std::runtime_error("Cannot replace project file");
+            throw runtime_error("Cannot replace project file");
 #else
-        std::filesystem::rename(tmp,path);
+        filesystem::rename(tmp,path);
 #endif
-    } catch(...) {std::error_code ec;std::filesystem::remove(tmp,ec);throw;}
+    } catch(...) {error_code ec;filesystem::remove(tmp,ec);throw;}
 }
 void validate_exchange(const Json& j) {
     keys(j,{"format","schema_version","project_id","run_id","input_revision","solver_version","demonstration","state","payload"});
     require(j.at("format")=="lockingvalve-exchange","Unsupported exchange format");
     require(j.at("schema_version").is_number_integer() && j.at("schema_version")==1,"Unsupported exchange version");
-    for(auto k:{"project_id","run_id","input_revision","solver_version"})require(meaningful(str(j.at(k))),std::string("Empty ")+k);
+    for(auto k:{"project_id","run_id","input_revision","solver_version"})require(meaningful(str(j.at(k))),string("Empty ")+k);
     flag(j.at("demonstration"));auto state=str(j.at("state"));auto& payload=j.at("payload");
     if(state=="failed") {
         keys(payload,{"error"});auto& e=payload.at("error");keys(e,{"code","message"});
@@ -234,7 +240,7 @@ void validate_exchange(const Json& j) {
             keys(row,{"time_s","r_m","z_m","temperature_c"});
             for(auto k:{"time_s","r_m","z_m","temperature_c"}){
                 auto n=number(row.at(k));require(n.has_value(),"Missing sample value");
-                if(std::string(k)!="temperature_c")require(*n>=0,"Negative time or coordinate");
+                if(string(k)!="temperature_c")require(*n>=0,"Negative time or coordinate");
             }
         }
     } else {

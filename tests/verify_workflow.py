@@ -1,4 +1,6 @@
-"""Run the real Qt workflow and audit its CSVs using Python's independent reader."""
+# Запускает сквозные тесты интерфейса и независимо проверяет созданные ими файлы CSV.
+
+"""Выполняем пользовательский сценарий в Qt и независимо проверяем файлы CSV средствами Python."""
 import argparse
 import hashlib
 import json
@@ -24,7 +26,7 @@ def main():
     args = parser.parse_args()
     root = Path(args.directory).resolve()
     root.mkdir(parents=True, exist_ok=True)
-    # Each invocation owns its previous output files; avoid overwrite prompts on reruns.
+    # Каждый запуск очищает свои прежние файлы, чтобы при повторе не появлялся запрос на перезапись.
     for case in CASES:
         for kind in EXTRA:
             (root/f"{case}-{kind}.csv").unlink(missing_ok=True)
@@ -67,8 +69,8 @@ def main():
                 continue
             raw = Path(run["result_file"]).read_bytes()
             need(hashlib.sha256(raw).hexdigest() == run["result_sha256"] and json.loads(raw) == result, "Saved result changed")
-            # Initial temperature is 25 °C. The test goal is reached at t=0;
-            # the rejecting case has a 24 °C limit and must fail without a solver failure.
+            # Начальная температура равна 25 °C. В тесте цель достигнута при t = 0.
+            # При пределе 24 °C проверка должна отклонить режим, хотя решатель завершает работу успешно.
             need(all(t == 25 for t in result["frames"][0]["temperature_c"]), "Initial field changed")
             if name == "first-run":
                 need(row["target_time_s"] is not None and row["target_time_s"] > 0, "Tutorial goal must be reached after heating")

@@ -1,4 +1,7 @@
-"""Independent CSV reader/oracle. Does not import the C++ serializer or metric routines."""
+# Независимо читает выгруженные CSV средствами Python и сверяет данные с исходными результатами,
+# не используя код записи CSV на C++.
+
+"""Независимо проверяем CSV без использования кода записи и расчёта показателей на C++."""
 import argparse
 import bisect
 import csv

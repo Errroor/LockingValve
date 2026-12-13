@@ -1,3 +1,6 @@
+// Проверяет обмен сообщениями между приложением и запущенным MPI-решателем, получение результата и
+// обработку неудачного запуска.
+
 #include "lockingvalve/mpi_solver.hpp"
 #include "lockingvalve/comparison.hpp"
 #include <QSysInfo>
@@ -6,20 +9,22 @@
 #include <QtTest>
 #include <QProcess>
 #include <QTemporaryDir>
+using namespace std;
+
 using namespace lockingvalve;
 class MpiProcessTests:public QObject {
     Q_OBJECT
     static SolverRequest request(){auto p=demo_project();apply_teaching_conditions(p);return {p,p.modes[0].id,"mpi-process","mpi-revision",7,9,123,10,13};}
-    static QStringList args(int processes,const QString& input,const QString& output,const QString& cancel){return {"-n",QString::number(processes),QCoreApplication::applicationDirPath()+"/lockingvalve_mpi.exe",input,output,cancel};}
+    static QStringList args(int processes,const QString& input,const QString& output,const QString& cancel){return {"-n",QString::number(processes),QCoreApplication::applicationDirPath()+"/lockingvalve_mpi" LV_EXE_SUFFIX,input,output,cancel};}
     static bool save(const QString& filename,const Json& j){QFile file(filename);return file.open(QIODevice::WriteOnly)&&file.write(QByteArray::fromStdString(j.dump()))>0;}
     static bool writeProtocol(const SolverRequest& q,const Json& mpi,int processes){
         auto sq=q;sq.run_id="reference-"+q.run_id;auto seq=encode_result(sq,solve_sequential(sq));
 #ifdef _MSC_FULL_VER
-        std::string compiler="MSVC "+std::to_string(_MSC_FULL_VER);
+        string compiler="MSVC "+to_string(_MSC_FULL_VER);
 #else
-        std::string compiler=__VERSION__;
+        string compiler=__VERSION__;
 #endif
-        Json environment={{"os",QSysInfo::prettyProductName().toStdString()},{"architecture",QSysInfo::currentCpuArchitecture().toStdString()},{"logical_processors",std::max(1,QThread::idealThreadCount())},{"compiler",compiler},{"build","Release"}};
+        Json environment={{"os",QSysInfo::prettyProductName().toStdString()},{"architecture",QSysInfo::currentCpuArchitecture().toStdString()},{"logical_processors",max(1,QThread::idealThreadCount())},{"compiler",compiler},{"build","Release"}};
         auto protocol=compare_results(sq,seq,q,mpi,processes,environment);protocol["created_utc"]=QDateTime::currentDateTimeUtc().toString(Qt::ISODate).toStdString();return save(QCoreApplication::applicationDirPath()+QString("/comparison-mpi-%1.json").arg(processes),protocol);
     }
 private slots:

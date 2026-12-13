@@ -375,7 +375,7 @@
           "transfer_w_m2_k": 720.0
         }
       ],
-      "name": "Учебный первый расчёт",
+      "name": "Учебный первый расчет",
       "project_id": "first-run-annular-wall-v1",
       "schema_version": 4,
       "settings": {

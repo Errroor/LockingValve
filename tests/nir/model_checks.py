@@ -1,4 +1,7 @@
-"""Additional model checks: bounds, energy, metrics, full-run refinement and errors."""
+# Проверяет энергетический баланс, диапазон температур и изменение результатов при сгущении сетки
+# и уменьшении шага времени.
+
+"""Проверяем границы значений, энергию, показатели, сходимость полного расчёта при сгущении сетки и обработку ошибок."""
 import csv, json, math, subprocess, time, hashlib, os
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]

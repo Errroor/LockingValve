@@ -1,4 +1,7 @@
-"""Check the supplied diploma's identified transfer function against digitized figure 16."""
+# Сопоставляет отклик передаточной функции из ВКР с точками, полученными по рисунку 16. Проверяет
+# воспроизведение графика исходной работы.
+
+"""Сверяет отклик передаточной функции из ВКР с оцифрованными данными рисунка 16."""
 import argparse
 import csv
 import hashlib

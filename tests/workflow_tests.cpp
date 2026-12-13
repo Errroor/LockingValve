@@ -1,11 +1,16 @@
+// Проходит пользовательский путь в Qt от подготовки модели до выгрузки результатов. Создаёт файлы,
+// которые затем проверяет verify_workflow.py.
+
 #define LOCKINGVALVE_GUI_TEST
 #include "../src/gui/main.cpp"
 #include "file_dialog_input.hpp"
 #include <QtTest>
 #include <QTimer>
 
-// These tests drive the same Window, dialogs, controller and CSV writer as the app.
-// Only fault injection uses process_fixture; successful fields are solved, never edited.
+// Тесты используют главное окно Window, диалоги, контроллер и запись CSV из приложения.
+// Только для имитации сбоев используем process_fixture. При успехе сохраняем рассчитанные поля без правок.
+using namespace std;
+
 static QString auditDirectory;
 static QString firstRunProject;
 static QString diplomaProject;
@@ -22,13 +27,13 @@ class WorkflowTests final:public QObject {
     }
     static CsvPanel* csv(Window& w){return dynamic_cast<CsvPanel*>(w.findChild<QFrame*>("csvPanel"));}
     static RankingPanel* ranking(Window& w){return dynamic_cast<RankingPanel*>(w.findChild<QFrame*>("rankingPanel"));}
-    static std::string bytes(const QString& path){return project_archive::read(path,project_archive::max_file_bytes);}
+    static string bytes(const QString& path){return project_archive::read(path,project_archive::max_file_bytes);}
     static Json json(const QString& path){return project_archive::parse(bytes(path));}
     static void write(const QString& path,const Json& value){
         QSaveFile file(path);auto raw=QByteArray::fromStdString(value.dump(2));
         if(!file.open(QIODevice::WriteOnly)||file.write(raw)!=raw.size()||!file.commit())qFatal("Cannot write workflow evidence");
     }
-    // A watchdog closes unexpected dialogs, so a regression reports a failure rather than hanging CTest.
+    // Таймер закрывает неожиданные диалоги, чтобы CTest мог сообщить об ошибке и продолжить работу.
     static int dialogs(Window& w,const char* action,const QString& path,int cancelStage=0){
         QTimer timer;QElapsedTimer elapsed;elapsed.start();int seen=0;bool choiceSeen=false,fileSeen=false;qint64 nextAccept=0;
         QObject::connect(&timer,&QTimer::timeout,[&]{
@@ -42,12 +47,15 @@ class WorkflowTests final:public QObject {
                 if(elapsed.elapsed()>=nextAccept){nextAccept=elapsed.elapsed()+50;QMetaObject::invokeMethod(file,"accept",Qt::QueuedConnection);}
             }else if(auto box=qobject_cast<QMessageBox*>(modal)){++seen;box->done(QMessageBox::Cancel);}
         });
-        timer.start(5);button(w,action)->click();timer.stop();
+        timer.start(5);
+        if(QString::fromUtf8(action)=="Открыть")w.findChild<QAction*>("openFromFile")->trigger();
+        else button(w,action)->click();
+        timer.stop();
         return elapsed.elapsed()>5000?-1:seen;
     }
     bool prepare(Window& w,const char* name,bool rejectAll=false){
         auto project=demo_project();apply_teaching_conditions(project);
-        project.name=std::string("Workflow test: ")+name;
+        project.name=string("Workflow test: ")+name;
         project.settings.target_c=25;project.settings.tolerance_c=.01;project.settings.max_duration_s=6;
         project.settings.max_c=rejectAll?24:1000;project.settings.max_delta_c=1000;project.settings.max_rate_c_min=100000;
         project.evaluation.target={"whole_model","minimum_within_tolerance","Integration test only"};
@@ -55,7 +63,7 @@ class WorkflowTests final:public QObject {
         auto path=auditDirectory+"/"+name+"-project.json";write(path,encode(project));
         if(dialogs(w,"Открыть",path)!=1){QTest::qFail("Project file dialog did not complete",__FILE__,__LINE__);return false;}
         if(w.findChild<QLineEdit*>("name")->text()!=QString::fromStdString(project.name)){QTest::qFail("Project did not open",__FILE__,__LINE__);return false;}
-        button(w,"Расчёты")->click();w.findChild<QSpinBox*>("radialCells")->setValue(3);w.findChild<QSpinBox*>("axialCells")->setValue(4);
+        button(w,"Расчеты")->click();w.findChild<QComboBox*>("processCount")->setCurrentText("2");w.findChild<QSpinBox*>("radialCells")->setValue(3);w.findChild<QSpinBox*>("axialCells")->setValue(4);
         w.findChild<QDoubleSpinBox*>("runDuration")->setValue(.1);w.findChild<QDoubleSpinBox*>("outputInterval")->setValue(3);return true;
     }
     void compare(Window& w,const QString& state){
@@ -67,16 +75,16 @@ class WorkflowTests final:public QObject {
     void exportAndRecord(Window& w,const char* name,Json rankingEvidence=nullptr){
         auto controller=batch(w);QVERIFY(!controller->running());auto source=csv(w)->source();
         Json entry={{"context",{{"batch_id",source.context.batch_id},{"batch_state",source.context.batch_state},{"batch_complete",source.context.batch_complete}}},{"runs",Json::array()},{"batch_manifest",json(controller->manifestPath())},{"ranking",rankingEvidence.is_null()?ranking(w)->archiveRanking():rankingEvidence}};
-        // Evidence is read directly from persisted controller inputs/results, not from the CSV writer.
+        // Сверяем данные с сохранёнными входами и результатами контроллера независимо от модуля записи CSV.
         for(const auto& item:source.items){
             auto request=json(item.snapshotPath);QCOMPARE(request,encode_request(item.request));
-            Json result=nullptr;std::string digest;
+            Json result=nullptr;string digest;
             if(item.state==JobState::Completed){auto raw=bytes(item.resultPath);result=project_archive::parse(raw);digest=project_archive::digest(raw);}
             auto pointsFile=QFileInfo(item.resultPath).absolutePath()+"/control-points.json";
             auto points=item.state==JobState::Completed&&QFile::exists(pointsFile)?json(pointsFile):Json(nullptr);
             entry["runs"].push_back({{"request",request},{"snapshot_file",item.snapshotPath.toStdString()},{"state",job_state_name(item.state)},{"message",item.message.toStdString()},{"result",result},{"result_file",item.resultPath.toStdString()},{"result_sha256",digest},{"mpi",item.mpi},{"processes",item.processes},{"points",points},{"journal",item.journalPath.isEmpty()?Json(nullptr):json(item.journalPath)}});
         }
-        const std::pair<const char*,const char*> exports[]={{"Скачать сводку CSV","summary-v1"},{"Скачать температурные ряды CSV","field-v1"},{"Скачать контрольные точки CSV","control-points-v1"}};
+        const pair<const char*,const char*> exports[]={{"Скачать сводку CSV","summary-v1"},{"Скачать температурные ряды CSV","field-v1"},{"Скачать контрольные точки CSV","control-points-v1"}};
         for(auto [action,kind]:exports){auto path=auditDirectory+"/"+name+"-"+kind+".csv";
             QCOMPARE(dialogs(w,action,path),2);QTRY_VERIFY_WITH_TIMEOUT(!csv(w)->busy(),10000);
             QCOMPARE(csv(w)->property("csvSavedPath").toString(),path);QVERIFY(QFileInfo(path).size()>0);
@@ -86,23 +94,23 @@ class WorkflowTests final:public QObject {
 private slots:
     void initTestCase(){QApplication::setAttribute(Qt::AA_DontUseNativeDialogs);QVERIFY(!auditDirectory.isEmpty());QVERIFY(QDir().mkpath(auditDirectory));}
     void completeModelToCsv(){
-        Window w;QVERIFY(prepare(w,"complete"));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);
+        Window w;QVERIFY(prepare(w,"complete"));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);
         QCOMPARE(batch(w)->state(),BatchState::Completed);QCOMPARE(w.findChild<QComboBox*>("resultRun")->count(),3);
         for(const auto& item:batch(w)->items())QCOMPARE(item.state,JobState::Completed);
         compare(w,"ranked");auto report=ranking(w)->archiveRanking();QCOMPARE(report["rows"].size(),size_t(3));
         for(const auto& row:report["rows"])QVERIFY(row["candidate"].get<bool>());
-        // Both modal cancellation points leave the existing CSV untouched, and no success is reported.
+        // Отмена в любом из двух диалогов сохраняет прежний CSV без сообщения об успешной записи.
         auto untouched=auditDirectory+"/cancel-export.csv";QFile file(untouched);QVERIFY(file.open(QIODevice::WriteOnly));file.write("original");file.close();
         QCOMPARE(dialogs(w,"Скачать сводку CSV",untouched,1),1);
         QCOMPARE(dialogs(w,"Скачать сводку CSV",untouched,2),2);
-        QCOMPARE(bytes(untouched),std::string("original"));QVERIFY(csv(w)->property("csvSavedPath").toString().isEmpty());
-        // A changed, invalid draft must not replace the immutable inputs used by the CSV.
+        QCOMPARE(bytes(untouched),string("original"));QVERIFY(csv(w)->property("csvSavedPath").toString().isEmpty());
+        // Некорректные правки черновика не должны менять исходные данные запуска, используемые для CSV.
         w.findChild<QLineEdit*>("initial_temperature_c")->setText("invalid draft, preserved");exportAndRecord(w,"complete",report);
         QCOMPARE(w.findChild<QLineEdit*>("initial_temperature_c")->text(),QString("invalid draft, preserved"));
     }
     void solverErrorRetainsOtherModesAndExportsIncompleteBatch(){
-        Window w(RunnerOptions{QCoreApplication::applicationDirPath()+"/process_fixture.exe",{"fail-first"},1000,100});QVERIFY(prepare(w,"solver-error"));
-        button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);
+        Window w(RunnerOptions{QCoreApplication::applicationDirPath()+"/process_fixture" LV_EXE_SUFFIX,{"fail-first"},1000,100});QVERIFY(prepare(w,"solver-error"));
+        button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);
         QCOMPARE(batch(w)->state(),BatchState::Partial);QCOMPARE(batch(w)->items()[0].state,JobState::Failed);
         for(size_t i=1;i<3;++i)QCOMPARE(batch(w)->items()[i].state,JobState::Completed);
         QCOMPARE(w.findChild<QComboBox*>("resultRun")->count(),2);compare(w,"ranked");
@@ -110,42 +118,42 @@ private slots:
         exportAndRecord(w,"solver-error");
     }
     void noAdmissibleModesStillExportsComputedFacts(){
-        Window w;QVERIFY(prepare(w,"no-candidates",true));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);
+        Window w;QVERIFY(prepare(w,"no-candidates",true));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);
         QCOMPARE(batch(w)->state(),BatchState::Completed);compare(w,"no_candidates");
         QVERIFY(!w.findChild<QPushButton*>("confirmEngineerMode")->isEnabled());
         auto report=ranking(w)->archiveRanking();for(const auto& row:report["rows"])QVERIFY(!row["candidate"].get<bool>());
         exportAndRecord(w,"no-candidates");
     }
     void runningCancellationWaitsForStopAndExportsNoInventedFacts(){
-        Window w(RunnerOptions{QCoreApplication::applicationDirPath()+"/process_fixture.exe",{"hang"},1000,100});QVERIFY(prepare(w,"cancel-running"));
-        button(w,"Запустить пакет")->click();QTRY_COMPARE_WITH_TIMEOUT(batch(w)->items()[0].state,JobState::Running,5000);
-        QVERIFY_THROWS_EXCEPTION(std::runtime_error,csv(w)->source());button(w,"Отменить расчёт")->click();
+        Window w(RunnerOptions{QCoreApplication::applicationDirPath()+"/process_fixture" LV_EXE_SUFFIX,{"hang"},1000,100});QVERIFY(prepare(w,"cancel-running"));
+        button(w,"Запустить пакет")->click();QVERIFY(!batch(w)->items().empty());QTRY_COMPARE_WITH_TIMEOUT(batch(w)->items()[0].state,JobState::Running,5000);
+        QVERIFY_THROWS_EXCEPTION(runtime_error,csv(w)->source());button(w,"Отменить расчет")->click();
         QCOMPARE(batch(w)->items()[0].state,JobState::Cancelling);QVERIFY(batch(w)->running());
-        QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);QCOMPARE(batch(w)->state(),BatchState::Cancelled);
+        QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);QCOMPARE(batch(w)->state(),BatchState::Cancelled);
         for(const auto& item:batch(w)->items()){QCOMPARE(item.state,JobState::Cancelled);QVERIFY(item.resultPath.isEmpty()||!QFile::exists(item.resultPath));}
         compare(w,"no_candidates");QVERIFY(!w.findChild<QPushButton*>("confirmEngineerMode")->isEnabled());exportAndRecord(w,"cancel-running");
     }
     void cancellationAfterOneResultPreservesItInPartialCsv(){
         Window w;QVERIFY(prepare(w,"cancel-partial"));bool cancelled=false;
         auto worker=w.findChild<QProcess*>("thermalSolverProcess");QVERIFY(worker);
-        connect(worker,&QProcess::finished,&w,[&]{if(!cancelled&&batch(w)->items()[0].state==JobState::Completed){cancelled=true;button(w,"Отменить расчёт")->click();}});
-        button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);QVERIFY(cancelled);
+        connect(worker,&QProcess::finished,&w,[&]{if(!cancelled&&batch(w)->items()[0].state==JobState::Completed){cancelled=true;button(w,"Отменить расчет")->click();}});
+        button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);QVERIFY(cancelled);
         QCOMPARE(batch(w)->state(),BatchState::Partial);QCOMPARE(batch(w)->items()[0].state,JobState::Completed);
         for(size_t i=1;i<3;++i)QCOMPARE(batch(w)->items()[i].state,JobState::Cancelled);
         compare(w,"ranked");exportAndRecord(w,"cancel-partial");
     }
     void exportErrorsPreserveInputsAndPreviousFile(){
-        Window w;auto panel=csv(w);button(w,"Скачать сводку CSV")->click();QVERIFY(panel->findChild<QLabel*>("csvStatus")->text().contains(QString::fromUtf8("нет расчётов")));
-        QVERIFY(prepare(w,"export-errors"));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);
+        Window w;auto panel=csv(w);button(w,"Скачать сводку CSV")->click();QVERIFY(panel->findChild<QLabel*>("csvStatus")->text().contains(QString::fromUtf8("нет расчетов")));
+        QVERIFY(prepare(w,"export-errors"));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);
         auto frozen=panel->source();auto path=auditDirectory+"/preserved.csv";panel->saveTo(path,CsvKind::Summary,frozen);QTRY_VERIFY_WITH_TIMEOUT(!panel->busy(),10000);
         QCOMPARE(panel->property("csvSavedPath").toString(),path);auto original=bytes(path);
         auto input=w.findChild<QLineEdit*>("initial_temperature_c");input->setText("unchanged after export errors");
         auto resultPath=frozen.items[0].resultPath;auto originalResult=json(resultPath);
         for(bool badUnit:{false,true}){auto broken=originalResult;if(badUnit)broken["units"]["temperature"]="K";else broken["run_id"]="foreign-run";write(resultPath,broken);
             panel->saveTo(path,CsvKind::Summary,frozen);QTRY_VERIFY_WITH_TIMEOUT(!panel->busy(),10000);QCOMPARE(bytes(path),original);
-            QVERIFY(panel->findChild<QLabel*>("csvStatus")->text().contains(QString::fromUtf8("не сохранён")));QCOMPARE(input->text(),QString("unchanged after export errors"));
+            QVERIFY(panel->findChild<QLabel*>("csvStatus")->text().contains(QString::fromUtf8("не сохранен")));QCOMPARE(input->text(),QString("unchanged after export errors"));
         }write(resultPath,originalResult);
-        // A directory cannot be replaced by QSaveFile, independently of user privileges.
+        // QSaveFile не может заменить каталог независимо от прав пользователя.
         auto blocked=auditDirectory+"/blocked.csv";QVERIFY(QDir().mkpath(blocked));write(blocked+"/sentinel.json",{{"preserved",true}});
         panel->saveTo(blocked,CsvKind::Summary,frozen);QTRY_VERIFY_WITH_TIMEOUT(!panel->busy(),10000);
         QCOMPARE(json(blocked+"/sentinel.json"),Json({{"preserved",true}}));QCOMPARE(bytes(path),original);
@@ -153,11 +161,11 @@ private slots:
     }
     void firstRunInstructionUsesTheShippedExample(){
         QVERIFY(QFile::exists(firstRunProject));auto project=decode(json(firstRunProject));QVERIFY(project.demonstration);
-        QCOMPARE(project.settings.source,std::string("First-run tutorial; synthetic criteria, not approved engineering limits"));
+        QCOMPARE(project.settings.source,string("First-run tutorial; synthetic criteria, not approved engineering limits"));
         Window w;QCOMPARE(dialogs(w,"Открыть",firstRunProject),1);QCOMPARE(w.findChild<QLineEdit*>("name")->text(),QString::fromStdString(project.name));
-        button(w,"Расчёты")->click();w.findChild<QSpinBox*>("radialCells")->setValue(7);w.findChild<QSpinBox*>("axialCells")->setValue(9);
+        button(w,"Расчеты")->click();w.findChild<QSpinBox*>("radialCells")->setValue(7);w.findChild<QSpinBox*>("axialCells")->setValue(9);
         w.findChild<QDoubleSpinBox*>("runDuration")->setValue(90);w.findChild<QDoubleSpinBox*>("maximumStep")->setValue(1);w.findChild<QDoubleSpinBox*>("outputInterval")->setValue(60);
-        button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(!batch(w)->running(),10000);QCOMPARE(batch(w)->state(),BatchState::Completed);
+        button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);QCOMPARE(batch(w)->state(),BatchState::Completed);
         for(const auto& item:batch(w)->items()){QCOMPARE(item.request.project.id,project.id);QCOMPARE(item.request.nr,size_t(7));QCOMPARE(item.request.nz,size_t(9));QCOMPARE(item.request.duration_s,5400.);}
         compare(w,"ranked");auto protocol=ranking(w)->archiveRanking();for(const auto& row:protocol["rows"])QVERIFY(row["candidate"].get<bool>());
         exportAndRecord(w,"first-run");
@@ -167,7 +175,7 @@ private slots:
         QCOMPARE(project.geometry.wall_mm.value(),47.3);QCOMPARE(project.material.density.value(),7700.);QCOMPARE(project.material.heat_capacity.value(),514.);QCOMPARE(project.material.conductivity.value(),45.);
         Window w;QCOMPARE(dialogs(w,"Открыть",diplomaProject),1);QCOMPARE(w.findChild<QLineEdit*>("density_kg_m3")->text(),QString("7700"));
         QVERIFY(w.findChild<QLineEdit*>("inner_radius_mm")->text().isEmpty());QCOMPARE(w.findChild<QLineEdit*>("initial_temperature_c")->text(),QString("497"));
-        button(w,"Расчёты")->click();button(w,"Запустить пакет")->click();QVERIFY(!batch(w)->running());QVERIFY(batch(w)->items().empty());
+        button(w,"Расчеты")->click();button(w,"Запустить пакет")->click();QVERIFY(!batch(w)->running());QVERIFY(batch(w)->items().empty());
         QCOMPARE(w.findChild<QLineEdit*>("density_kg_m3")->text(),QString("7700"));QVERIFY(w.findChild<QLineEdit*>("outer_radius_mm")->text().isEmpty());
     }
     void cleanupTestCase(){write(auditDirectory+"/workflow-source.json",sources_);}

@@ -1,3 +1,6 @@
+// Проверяет, что выбранный режим соответствует результатам расчёта и действующим правилам.
+// Записывает выбор инженера и сохраняет историю его изменений.
+
 #include "lockingvalve/decision.hpp"
 #include <algorithm>
 #include <charconv>
@@ -6,27 +9,29 @@
 #include <stdexcept>
 
 namespace lockingvalve {
+using namespace std;
+
 namespace {
-void require(bool ok, const char* message) { if (!ok) throw std::invalid_argument(message); }
-void keys(const Json& json, std::initializer_list<const char*> fields) {
+void require(bool ok, const char* message) { if (!ok) throw invalid_argument(message); }
+void keys(const Json& json, initializer_list<const char*> fields) {
     require(json.is_object() && json.size() == fields.size(), "Неизвестные или отсутствующие поля записи решения");
     for (auto field : fields) require(json.contains(field), "Неизвестные или отсутствующие поля записи решения");
 }
-std::string string(const Json& value) { require(value.is_string(), "Ожидалась строка записи решения"); return value.get<std::string>(); }
+string read_string(const Json& value) { require(value.is_string(), "Ожидалась строка записи решения"); return value.get<string>(); }
 bool hex_digest(const Json& value) {
     if (!value.is_string()) return false;
-    auto text = value.get<std::string>();
-    return text.size() == 64 && std::all_of(text.begin(), text.end(), [](char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'); });
+    auto text = value.get<string>();
+    return text.size() == 64 && all_of(text.begin(), text.end(), [](char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'); });
 }
-void identifier(const std::string& id) {
-    require(!id.empty() && id.size() <= 128 && std::all_of(id.begin(), id.end(), [](unsigned char c) {
+void identifier(const string& id) {
+    require(!id.empty() && id.size() <= 128 && all_of(id.begin(), id.end(), [](unsigned char c) {
         return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '_';
     }), "Некорректный идентификатор решения");
 }
-const Json& selected_row(const Json& ranking, const std::string& run_id) {
+const Json& selected_row(const Json& ranking, const string& run_id) {
     require(ranking.is_object() && ranking.at("format") == "lockingvalve-mode-ranking" && ranking.at("schema_version").is_number_integer() && ranking.at("schema_version") == 1 &&
         ranking.at("algorithm_version") == "verified-batch-ranking-1" && ranking.at("policy") == time_margin_order && ranking.at("state") == "ranked" &&
-        ranking.at("ranked") == true && ranking.at("comparable") == true && ranking.at("engineer_confirmed") == false && !string(ranking.at("batch_id")).empty(),
+        ranking.at("ranked") == true && ranking.at("comparable") == true && ranking.at("engineer_confirmed") == false && !read_string(ranking.at("batch_id")).empty(),
         "Для подтверждения нужно актуальное сопоставимое сравнение с выбранным правилом");
     require(ranking.at("rows").is_array() && !ranking.at("rows").empty() && ranking.at("rows").size() <= 64, "Нет проверенных строк сравнения");
     const Json* selected = nullptr;
@@ -35,22 +40,23 @@ const Json& selected_row(const Json& ranking, const std::string& run_id) {
     const auto& row = *selected; const auto& check = row.at("constraints");
     require(row.at("candidate") == true && row.at("state") == "candidate" && row.at("source_state") == "completed" && row.at("rank").is_number_integer() && row.at("rank") > 0 &&
         check.at("state") == "passed" && check.at("all_evaluated") == true && check.at("has_violations") == false && row.at("target").at("state") == "reached" &&
-        row.at("target_time_s").is_number() && std::isfinite(row.at("target_time_s").get<double>()) && row.at("target_time_s").get<double>() >= 0,
+        row.at("target_time_s").is_number() && isfinite(row.at("target_time_s").get<double>()) && row.at("target_time_s").get<double>() >= 0,
         "Непроверенный, нарушающий или не достигший цели режим подтверждать нельзя");
-    require(hex_digest(row.at("result_sha256")) && !string(row.at("result_file")).empty(), "Потеряна ссылка на проверенный результат");
+    require(hex_digest(row.at("result_sha256")) && !read_string(row.at("result_file")).empty(), "Потеряна ссылка на проверенный результат");
     auto request = decode_request(check.at("request"));
     require(request.run_id == run_id && check.at("run_id") == run_id && row.at("mode_id") == request.mode_id && check.at("mode_id") == request.mode_id &&
         row.at("input_revision") == request.input_revision && check.at("input_revision") == request.input_revision && check.at("project_id") == request.project.id &&
         check.at("model") == (request.project.fem?fem_model:thermal_model), "Потеряна связь решения со снимком входов и критериями");
-    require(check.at("checks").is_array() && check.at("checks").size() == 3, "Нет полного набора проверок");
-    const char* quantities[] = {"max_temperature", "temperature_difference", "heating_rate"};
-    for (size_t i = 0; i < 3; ++i) require(check.at("checks")[i].at("quantity") == quantities[i] && check.at("checks")[i].at("state") == "passed", "Нет полного набора выполненных критериев");
+    const size_t required = request.project.fem ? 4 : 3;
+    require(check.at("checks").is_array() && check.at("checks").size() == required, "Нет полного набора проверок");
+    const char* quantities[] = {"max_temperature", "temperature_difference", "heating_rate", "wall_gap"};
+    for (size_t i = 0; i < required; ++i) require(check.at("checks")[i].at("quantity") == quantities[i] && check.at("checks")[i].at("state") == "passed", "Нет полного набора выполненных критериев");
     return row;
 }
 void journal_size(const Json& journal) { require(journal.dump().size() <= 16u * 1024u * 1024u, "Журнал решений превысил 16 МиБ"); }
 }
-void validate_engineer_name(const std::string& name) {
-    require(!name.empty() && name.size() <= 256 && name.find_first_not_of(" \t\r\n") != std::string::npos, "Введите имя инженера, не длиннее 256 байт UTF-8");
+void validate_engineer_name(const string& name) {
+    require(!name.empty() && name.size() <= 256 && name.find_first_not_of(" \t\r\n") != string::npos, "Введите имя инженера, не длиннее 256 байт UTF-8");
     for (unsigned char c : name) require(c >= 32 && c != 127, "Имя не должно содержать управляющие символы");
     (void)Json(name).dump();
     bool content = false;
@@ -64,11 +70,11 @@ void validate_engineer_name(const std::string& name) {
     }
     require(content, "Введите непустое имя инженера");
 }
-void validate_utc_timestamp(const std::string& value) {
+void validate_utc_timestamp(const string& value) {
     require(value.size() == 20 && value[4] == '-' && value[7] == '-' && value[10] == 'T' && value[13] == ':' && value[16] == ':' && value[19] == 'Z', "Время решения должно быть задано в UTC");
     auto number = [&](size_t start, size_t length) { int parsed = 0; auto first = value.data() + start; auto last = first + length;
-        require(std::all_of(first,last,[](char c){return c>='0'&&c<='9';}), "Некорректное время решения");
-        auto result = std::from_chars(first, last, parsed); require(result.ec == std::errc() && result.ptr == last, "Некорректное время решения"); return parsed; };
+        require(all_of(first,last,[](char c){return c>='0'&&c<='9';}), "Некорректное время решения");
+        auto result = from_chars(first, last, parsed); require(result.ec == errc() && result.ptr == last, "Некорректное время решения"); return parsed; };
     int year = number(0,4), month = number(5,2), day = number(8,2);
     const int days[] = {31,28,31,30,31,30,31,31,30,31,30,31};
     const bool leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
@@ -76,11 +82,11 @@ void validate_utc_timestamp(const std::string& value) {
         day <= days[month-1] + (month == 2 && leap ? 1 : 0) &&
         number(11,2) < 24 && number(14,2) < 60 && number(17,2) < 60, "Некорректная дата или время решения");
 }
-Json make_decision(const std::vector<RankingInput>& inputs, const Json& expected, const std::string& run_id,
-                   const std::string& engineer, const std::string& confirmed_at, const std::string& id) {
+Json make_decision(const vector<RankingInput>& inputs, const Json& expected, const string& run_id,
+                   const string& engineer, const string& confirmed_at, const string& id) {
     validate_engineer_name(engineer); validate_utc_timestamp(confirmed_at); identifier(id);
-    auto original = expected; auto batch_id = string(original.at("batch_id")); original.erase("batch_id");
-    auto current = encode_ranking(rank_modes(inputs, string(expected.at("policy"))));
+    auto original = expected; auto batch_id = read_string(original.at("batch_id")); original.erase("batch_id");
+    auto current = encode_ranking(rank_modes(inputs, read_string(expected.at("policy"))));
     require(current == original, "Результаты, критерии или сравнение изменились. Повторите проверку перед подтверждением");
     const auto& row = selected_row(expected, run_id); const auto& check = row.at("constraints");
     Json record = {{"format","lockingvalve-engineer-decision"},{"schema_version",1},{"decision_id",id},{"engineer",engineer},{"confirmed_at_utc",confirmed_at},
@@ -95,8 +101,8 @@ void validate_decision(const Json& record) {
     require(record.at("format") == "lockingvalve-engineer-decision" && record.at("schema_version").is_number_integer() && record.at("schema_version") == 1 &&
         record.at("identity_method") == "self-entered-name" && record.at("electronic_signature") == false && record.at("scope") == "selection-for-saved-model-snapshot" && record.at("equipment_commands_sent") == false,
         "Неизвестный формат или назначение решения");
-    identifier(string(record.at("decision_id"))); validate_engineer_name(string(record.at("engineer"))); validate_utc_timestamp(string(record.at("confirmed_at_utc")));
-    const auto& ranking = record.at("ranking_snapshot"); auto run_id = string(record.at("run_id"));
+    identifier(read_string(record.at("decision_id"))); validate_engineer_name(read_string(record.at("engineer"))); validate_utc_timestamp(read_string(record.at("confirmed_at_utc")));
+    const auto& ranking = record.at("ranking_snapshot"); auto run_id = read_string(record.at("run_id"));
     const auto& row = selected_row(ranking, run_id); const auto& check = row.at("constraints");
     require(record.at("batch_id") == ranking.at("batch_id") && record.at("mode_id") == row.at("mode_id") && record.at("input_revision") == row.at("input_revision") &&
         record.at("result_file") == row.at("result_file") && record.at("result_sha256") == row.at("result_sha256"), "Ссылка решения не соответствует выбранной строке");
@@ -107,15 +113,15 @@ void validate_decision_journal(const Json& journal) {
     keys(journal,{"format","schema_version","current_decision_id","events"});
     require(journal.at("format") == "lockingvalve-decision-journal" && journal.at("schema_version").is_number_integer() && journal.at("schema_version") == 1 &&
         journal.at("events").is_array() && journal.at("events").size() <= 256, "Неизвестный или слишком большой журнал решений");
-    Json current = nullptr; std::set<std::string> identifiers;
+    Json current = nullptr; set<string> identifiers;
     for (auto& event : journal.at("events")) {
         if (event.at("kind") == "confirmed") {
-            keys(event,{"kind","record"}); validate_decision(event.at("record")); auto id = string(event.at("record").at("decision_id"));
+            keys(event,{"kind","record"}); validate_decision(event.at("record")); auto id = read_string(event.at("record").at("decision_id"));
             require(identifiers.insert(id).second, "Повторный идентификатор решения"); current = id;
         } else {
             keys(event,{"kind","decision_id","at_utc","reason"});
-            require(event.at("kind") == "invalidated" && !current.is_null() && event.at("decision_id") == current && !string(event.at("reason")).empty() && string(event.at("reason")).size() <= 512, "Некорректная отметка неактуальности решения");
-            validate_utc_timestamp(string(event.at("at_utc"))); current = nullptr;
+            require(event.at("kind") == "invalidated" && !current.is_null() && event.at("decision_id") == current && !read_string(event.at("reason")).empty() && read_string(event.at("reason")).size() <= 512, "Некорректная отметка неактуальности решения");
+            validate_utc_timestamp(read_string(event.at("at_utc"))); current = nullptr;
         }
     }
     require(current == journal.at("current_decision_id"), "Текущее решение не соответствует событиям журнала"); journal_size(journal);
@@ -126,7 +132,7 @@ Json append_decision(const Json& journal, const Json& record) {
     next["events"].push_back({{"kind","confirmed"},{"record",record}}); next["current_decision_id"] = record.at("decision_id");
     validate_decision_journal(next); require(next.dump().size() <= 16u * 1024u * 1024u - 4096u, "Журнал заполнен; новое решение не записано"); return next;
 }
-Json invalidate_decision(const Json& journal, const std::string& reason, const std::string& at_utc) {
+Json invalidate_decision(const Json& journal, const string& reason, const string& at_utc) {
     validate_decision_journal(journal); if (journal.at("current_decision_id").is_null()) return journal;
     require(!reason.empty(), "Не указана причина неактуальности решения"); validate_utc_timestamp(at_utc); auto next = journal;
     next["events"].push_back({{"kind","invalidated"},{"decision_id",journal.at("current_decision_id")},{"at_utc",at_utc},{"reason",reason}});

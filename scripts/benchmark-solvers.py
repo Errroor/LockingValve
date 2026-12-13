@@ -1,4 +1,7 @@
-"""Repeated local measurements of production workers; no physics validation claim."""
+# Повторяет запуски последовательного и MPI-решателей, собирает времена и формирует отчёт для
+# сравнения производительности.
+
+"""Повторные замеры времени работы штатных решателей на этом компьютере. Физическая достоверность модели здесь не оценивается."""
 import argparse
 import copy
 import datetime

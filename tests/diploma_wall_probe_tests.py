@@ -1,3 +1,6 @@
+# Проверяет эксперимент сопоставления эквивалентной стенки с графиком ВКР, его входные данные и
+# расчёт расхождений.
+
 import copy
 import importlib.util
 import math
@@ -46,7 +49,7 @@ class WallProbeTests(unittest.TestCase):
         project = {"material": {"conductivity_w_m_k": 1.}, "modes": [{"boundaries": [{"region": "inner_wall", "transfer_w_m2_k": 2.}]}]}
         trace = probe.incremental_observables(baseline, step, project)
         self.assertEqual(trace["volume_average_rise_c"][-1], 10.)
-        # Equal half-cell and film resistances give the mean of cell rise (10) and fluid rise (25).
+        # При равных сопротивлениях половины ячейки и плёнки берём среднее приростов температуры ячейки (10) и среды (25).
         self.assertEqual(trace["inner_surface_rise_c"][-1], 17.5)
         damaged = copy.deepcopy(step);damaged["frames"][1]["time_s"] = 2.
         with self.assertRaises(ValueError):
