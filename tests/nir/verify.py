@@ -31,6 +31,7 @@ def rows(path):
     with path.open(newline='') as f:
         return list(csv.DictReader(f))
 
+# Сравниваем соответствующие строки по ключам, чтобы не пропустить различие временных слоёв.
 def diff(a, b, name, keys):
     ar, br = (rows(a / name), rows(b / name))
     assert len(ar) == len(br)

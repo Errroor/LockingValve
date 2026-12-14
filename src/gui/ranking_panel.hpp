@@ -49,6 +49,7 @@ class RankingPanel final : public QFrame {
     QFutureWatcher<DecisionOutcome>* decisionWatcher_;
     QPointer<DecisionDialog> decisionDialog_;
     static std::string utcNow() { return QDateTime::currentDateTimeUtc().toString("yyyy-MM-dd'T'HH:mm:ss'Z'").toStdString(); }
+    // Наличие строки в таблице ещё не означает, что режим можно подтвердить.
     bool canConfirm() const {
         auto index = selected();
         return !busy_ && !running_ && !stale_ && report_ && report_->ranked && report_->comparable && index &&
@@ -84,6 +85,7 @@ class RankingPanel final : public QFrame {
         try { decisions_.confirm(outcome.record); refreshDecision(); decisionDialog_->accept(); }
         catch (const exception& error) { refreshDecision(); decisionDialog_->showError(QString::fromUtf8(error.what())); }
     }
+    // Перед записью решения связываем выбранную строку с конкретным запуском.
     void confirmSelected() {
         using namespace std;
         if (!canConfirm()) return;

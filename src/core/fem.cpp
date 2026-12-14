@@ -61,6 +61,7 @@ void validate_fem_request(const SolverRequest& q) {
     require(q.duration_s/q.max_step_s<=1000000,"Слишком много шагов МКЭ. Увеличьте шаг по времени.");
 }
 double nir_steam_temperature(double t){return kernel::steam(t)[1];}
+// Этот шаблон сохраняет исходные условия НИР для повторения эксперимента.
 Project nir_project() {
     auto p=new_project("Учебная модель НИР");p.template_id="nir-p1-fem-v2";p.demonstration=true;p.fem=FemSettings{};
     p.geometry={112.5,159.8,189.2,47.3,{},{},{}};
@@ -81,6 +82,7 @@ Project nir_project() {
     p.evaluation.target={"center_wall","first_crossing","Цель учебной модели НИР"};
     return p;
 }
+// В этом шаблоне сравниваем режимы с учётом скорости нагрева и перепада по стенке.
 Project controlled_project() {
     Project p=nir_project();
     p.template_id="controlled-wall-v1";
@@ -149,6 +151,7 @@ Json encode_fem_result(const SolverRequest& q,const SolverResult& r,int processe
     if(processes)j["execution"]={{"implementation","mpi"},{"processes",processes},{"partition","axial-node-slabs"}};
     validate_fem_result(q,j,processes);return j;
 }
+// Проверяем, что сохранённое поле соответствует заданию, прежде чем передать его интерфейсу.
 void validate_fem_result(const SolverRequest& q,const Json& j,int processes) {
     validate_fem_request(q);
     auto require=[](bool ok,const char* text){if(!ok)throw invalid_argument(text);};
@@ -166,6 +169,7 @@ void validate_fem_result(const SolverRequest& q,const Json& j,int processes) {
     const auto& frames=j.at("frames");const auto& active=j.at("mesh").at("active");
     require(frames.size()==size_t(ceil(q.duration_s/q.output_interval_s))+1,"Incomplete FEM output time axis");
     for(size_t f=0;f<frames.size();++f){require(abs(frames[f].at("time_s").get<double>()-min(q.duration_s,f*q.output_interval_s))<1e-8,"Invalid FEM output time");const auto& values=frames[f].at("temperature_c");require(values.size()==active.size(),"Invalid FEM field size");
+        // Вне контура выступа ячейки массива пусты. Нулевая температура означала бы реальный узел.
         for(size_t i=0;i<active.size();++i){if(!active[i].get<bool>()){require(values[i].is_null(),"Inactive FEM node contains a temperature");continue;}require(values[i].is_number()&&isfinite(values[i].get<double>()),"Non-finite FEM temperature");if(f==0)require(values[i]==*q.project.initial_c,"Invalid FEM initial field");}}
     const auto& summary=j.at("nir_summary");const auto& history=j.at("nir_history");
     require(summary.at("target_center_C")==*q.project.settings.target_c&&summary.at("processes")== (processes?processes:1),"FEM summary does not match request");
@@ -178,6 +182,7 @@ void validate_fem_result(const SolverRequest& q,const Json& j,int processes) {
         if(time<60)require(row.at("inner_rate_c_min").is_null(),"Rate requires a 60-second interval");
         else{require(row.at("inner_rate_c_min").is_number()&&isfinite(row.at("inner_rate_c_min").get<double>()),"Invalid FEM rate");peakRate=max(peakRate,row.at("inner_rate_c_min").get<double>());}
         const double threshold=*q.project.settings.target_c-q.project.settings.tolerance_c.value_or(0.);
+        // Момент достижения цели уточняем линейной интерполяцией между соседними отсчётами.
         if(!target&&center>=threshold)target=time==0?0:previous+(time-previous)*(threshold-previousCenter)/(center-previousCenter);
         previous=time;previousCenter=center;
     }

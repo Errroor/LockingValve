@@ -12,6 +12,7 @@ check = importlib.util.module_from_spec(spec);spec.loader.exec_module(check)
 
 
 class DiplomaReferenceTests(unittest.TestCase):
+    # Сравнение с точным решением отделяет ошибку интегрирования от ошибки исходных данных.
     def test_rk4_against_exact_third_order_step(self):
         times = [0., 1., 2., 5.]
         actual = check.response(times, {"gain": 1., "a3": 1., "a2": 3., "a1": 3.}, .01)

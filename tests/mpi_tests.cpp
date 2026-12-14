@@ -17,6 +17,7 @@ int main(int argc,char** argv){
             for(int side=2;side<4;++side){auto& b=boundaries[size_t(side)];b.type="temperature";b.interpolation="linear";b.jumps="reject";b.after_last="hold";b.points={{0,side==2?200.:80.}};}
             SolverRequest q{p,p.modes[0].id,"mpi-test","mpi-revision",example?size_t(processes):7,example?5u:9u,123,10,13};
             if(argc>1&&string(argv[1])=="too-many")q.nr=1;
+            // Параллельное решение сравниваем с последовательным при одинаковом разбиении сетки.
             auto parallel=solve_mpi(q,MPI_COMM_WORLD,[&](double){if(argc>1&&string(argv[1])=="fault"&&rank==1)throw runtime_error("Injected rank failure");return true;});
             int ok=1;if(rank==0){auto sequential=solve_sequential(q);auto j=encode_mpi_result(q,parallel,processes);validate_mpi_result(q,j,processes);double discrepancy=0;
                 if(parallel.frames.size()!=sequential.frames.size()||parallel.steps!=sequential.steps||parallel.stability_step_s!=sequential.stability_step_s)ok=0;

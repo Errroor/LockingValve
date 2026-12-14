@@ -17,6 +17,7 @@ int main(int argc, char **argv) {
 #endif
     try {
         if (argc==2 && string(argv[1])=="--version") {heat::print_version();return 0;}
+        // Без MPI тот же алгоритм обрабатывает сетку целиком за один запуск.
         return heat::run(heat::parse(argc, argv), heat::Comm{});
     } catch (const exception &e) {
         cerr << "ERROR: " << e.what() << '\n';

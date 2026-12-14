@@ -42,6 +42,7 @@ def physical_input(request):
     return result
 
 
+# Перед расчётом ускорения проверяем сопоставимость сеток, шагов и полей.
 def compare(seq_request, seq, request, result):
     need(physical_input(seq_request) == physical_input(request), "Incomparable benchmark inputs")
     for key in ("model", "mesh", "units", "steps", "stability_step_s"):

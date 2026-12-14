@@ -32,6 +32,7 @@ def save(path, value):
     os.replace(temp, path)
 
 
+# Подбираем размеры кольцевой стенки по площадям её поверхностей и толщине.
 def equivalent_geometry(inner_area=1.931, outer_area=2., thickness=.0473):
     require(all(math.isfinite(v) and v > 0 for v in (inner_area, outer_area, thickness)) and outer_area > inner_area,
             "Equivalent cylinder requires positive areas/thickness and outer area greater than inner area")

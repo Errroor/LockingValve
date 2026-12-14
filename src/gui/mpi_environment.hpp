@@ -10,6 +10,7 @@ inline RunnerOptions mpi_options(int processes){
     if(processes!=1 && processes!=2 && processes!=4 && processes!=8)
         throw invalid_argument("Выберите 1, 2, 4 или 8 процессов MPI");
 #ifdef Q_OS_WIN
+    // Для запуска в Windows нужны исполнитель MPI, программа расчёта и процесс управления.
     auto directory=QCoreApplication::applicationDirPath();auto host=directory+"/lockingvalve_mpi_host.exe",solver=directory+"/lockingvalve_mpi.exe";
     auto runtime=QStandardPaths::findExecutable("mpiexec.exe");if(runtime.isEmpty())runtime=QStandardPaths::findExecutable("mpiexec.exe",{qEnvironmentVariable("ProgramFiles")+"/Microsoft MPI/Bin"});
     if(runtime.isEmpty()||!QFileInfo::exists(host)||!QFileInfo::exists(solver))throw runtime_error("MPI недоступна: нужны MS-MPI Runtime и файлы MPI-решателя рядом с приложением.");

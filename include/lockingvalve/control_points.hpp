@@ -14,6 +14,7 @@ namespace lockingvalve {
     };
 
     // Положение точки на расчётной сетке.
+    // Индекс выбранного узла служит ориентиром. Температуру МКЭ определяют по трём вершинам.
     struct PointCell {
         size_t radial = 0; // Радиальный индекс.
         size_t axial = 0;  // Осевой индекс.
@@ -56,4 +57,4 @@ namespace lockingvalve {
     // Загрузка точек из JSON с проверкой принадлежности текущему расчёту.
     vector<ControlPoint> decode_points(const Json& result, const Json& json);
 
-} // namespace lockingvalve
+} // Конец пространства имён lockingvalve.

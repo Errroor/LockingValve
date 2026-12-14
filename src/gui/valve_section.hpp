@@ -32,6 +32,7 @@ inline void drawValveSection(QPainter& p,QRectF area,const QImage& field,
     };
     const double top=-h/2,bottom=h/2;
     // Входной и выходной патрубки за пределами расчётной стенки оставляем без температурной окраски.
+    // Один и тот же контур патрубка рисуем дважды, меняя направление горизонтальной оси.
     for(int side:{-1,1}){
         p.save();p.scale(side,1);
         metal({R*.55,-.17*h,1.04*R,.34*h});

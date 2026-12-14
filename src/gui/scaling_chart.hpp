@@ -7,6 +7,7 @@
 
 class ScalingChart final:public QWidget {
 public:
+    // Ключ задаёт число процессов, значение показывает измеренное ускорение.
     std::map<int,double> speedups;
     explicit ScalingChart(QWidget* parent=nullptr):QWidget(parent){setMinimumHeight(190);}
     void paintEvent(QPaintEvent*)override{

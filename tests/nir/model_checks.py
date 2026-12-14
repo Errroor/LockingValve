@@ -6,6 +6,7 @@ import csv, json, math, subprocess, time, hashlib, os
 from pathlib import Path
 root=Path(__file__).resolve().parents[2]
 base=root/'results'/('model_checks_'+time.strftime('%Y%m%d_%H%M%S'));base.mkdir(parents=True)
+# Имя эксперимента отделяет его выходные файлы от других вариантов сетки и шага.
 def run(name, args, mpi=False):
     out=base/name
     cmd=([os.environ.get('MPIEXEC','mpiexec'),'-n','4',str(root/'build-qt/heat_mpi.exe')] if mpi else [str(root/'build-qt/heat_serial.exe')])+list(map(str,args))+['--out',str(out)]

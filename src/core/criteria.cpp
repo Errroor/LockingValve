@@ -23,6 +23,7 @@ optional<double> number(const Json& j){if(j.is_null())return {};require(j.is_num
 Json value(optional<double> n){if(!n)return nullptr;require(isfinite(*n));return *n;}
 }
 EvaluationRules new_evaluation(){EvaluationRules r;for(auto q:{"max_temperature","temperature_difference","heating_rate"}){Criterion c;c.quantity=q;c.unit=unit(q);r.criteria.push_back(move(c));}return r;}
+// В черновике допускаются незаполненные поля, но уже введённые значения проверяются.
 vector<Problem> validate_evaluation(const EvaluationRules& rules,const PackageSettings& settings,bool complete){
     vector<Problem> out;auto add=[&](string f,string m){out.push_back({move(f),move(m)});};set<string> seen;
     for(auto& c:rules.criteria){auto prefix="criteria."+c.quantity;try{format(c);}catch(const exception&){add(prefix,"Неизвестная величина, единица, область или правило");continue;}

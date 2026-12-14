@@ -26,6 +26,7 @@ except ImportError:
 def csr(matrix):return matrix.tocsr() if hasattr(matrix,"tocsr") else matrix
 def csc(matrix):return matrix.tocsc() if hasattr(matrix,"tocsc") else matrix
 root=Path(__file__).resolve().parents[2]
+# Считаем температуру насыщения независимо от реализации на C++.
 def saturation(p):
     n=[0,1167.0521452767,-724213.16703206,-17.073846940092,12020.82470247,-3232555.0322333,14.91510861353,-4823.2657361591,405113.40542057,-.23855557567849,650.17534844798]
     b=p**.25; E=b*b+n[3]*b+n[6]; F=n[1]*b*b+n[4]*b+n[7]; G=n[2]*b*b+n[5]*b+n[8]; d=2*G/(-F-sqrt(F*F-4*E*G))

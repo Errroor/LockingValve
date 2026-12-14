@@ -88,6 +88,7 @@ namespace lockingvalve {
     // result — результаты расчёта.
     // frame — индекс временного слоя.
     // limits — заданные ограничения прогрева.
+    // Самый большой перепад и наименьший запас могут наблюдаться в разных сечениях.
     inline WallReview review_wall(const Json& result, size_t frame,
         const PackageSettings& limits) {
 

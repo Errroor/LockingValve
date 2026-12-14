@@ -47,6 +47,7 @@ class ComparisonPanel final:public QFrame {
     QFutureWatcher<Outcome>* watcher_;
     lockingvalve::Json protocol_;
     bool busy_=false;
+    // После смены входных данных прежний протокол уже не описывает текущую задачу.
     void invalidate(){scaling_->hide();protocol_=lockingvalve::Json();save_->setEnabled(false);setProperty("protocolPath",QString());status_->setText("Запустите расчет для сравнения.");}
     static lockingvalve::Json read(const QString& path){
         using namespace std;
@@ -126,6 +127,7 @@ public:
         modes_->clear();modes_->hide();runs_.clear();
         invalidate();status_->setText(message);
     }
+    // Для каждого режима связываем результаты двух реализаций одной задачи.
     void showPairs(const BatchController& serial,const BatchController& mpi,
                    const lockingvalve::Json& a,const lockingvalve::Json& b,const QString& selected){
         clear("Нет завершенных пар для сравнения.");

@@ -99,6 +99,7 @@ class CsvPanel final : public QFrame {
     std::vector<QPushButton *> buttons_;
     QLabel *status_;
     QFutureWatcher<Outcome> *watcher_;
+    // Выбор состава выгрузки предшествует выбору пути к файлу.
     void begin(lockingvalve::CsvKind kind) {
         using namespace std;
         if (busy_ || !source) {
@@ -163,6 +164,7 @@ public:
         connect(button, &QPushButton::clicked, this, [this, kind] { begin(kind); });
     }
     bool busy() const { return busy_; }
+    // Пока идёт запись, повторный запуск выгрузки блокируется.
     void saveTo(const QString &path, lockingvalve::CsvKind kind, csv_export::Source frozen) {
         using namespace std;
         if (busy_) {

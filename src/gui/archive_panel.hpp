@@ -57,9 +57,11 @@ public:
     }
     bool busy()const{return busy_;}
     const project_archive::Json& loaded()const{return loaded_;}
+    // Сборка снимка может занять время, поэтому выполняем её вне потока интерфейса.
     void saveTo(const QString& path,project_archive::Source frozen){
         using namespace std;
         if(busy_)return;working();watcher_->setFuture(QtConcurrent::run([path,frozen=std::move(frozen)]{Outcome out;out.path=path;try{auto archive=project_archive::capture(frozen);project_archive::save(archive,path);}catch(const exception& error){out.error=QString::fromUtf8(error.what());}return out;}));}
+    // Перед показом проверяем содержимое снимка и связи сохранённых расчётов.
     void openFrom(const QString& path,bool show=true,project_archive::Json parsed=nullptr){
         using namespace std;
         if(busy_)return;

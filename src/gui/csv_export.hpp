@@ -34,6 +34,7 @@ inline lockingvalve::CsvStats save(const QString& path,lockingvalve::CsvKind kin
             if(same)throw invalid_argument("Выберите другой путь: CSV не должен заменять исходный файл расчета");
         }
     }
+    // Записываем через QSaveFile, чтобы при сбое сохранить предыдущую версию CSV.
     auto runs=load(source,kind);QSaveFile file(path);file.setDirectWriteFallback(false);
     if(!file.open(QIODevice::WriteOnly))throw runtime_error("Не удалось создать временный CSV. Предыдущий файл сохранен");
     auto stats=lockingvalve::write_csv(kind,source.context,runs,[&](string_view bytes){if(file.write(bytes.data(),qint64(bytes.size()))!=qint64(bytes.size()))throw runtime_error("Ошибка записи CSV. Предыдущий файл сохранен");},max_rows,max_bytes);

@@ -103,6 +103,7 @@ public:
         }
         setReport(report, name, path);
     }
+    // Для каждого критерия показываем фактическое значение и предел в одинаковых единицах.
     void setReport(const lockingvalve::ConstraintReport &report, const QString &name = {},
                    const QString &path = {}) {
         using namespace std;

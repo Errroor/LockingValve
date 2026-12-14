@@ -76,6 +76,7 @@ class CriteriaEditor final : public QDialog {
         return form;
     }
 
+    // Считываем правила проверки отдельно от числовых пределов проекта.
     bool collect(bool requireComplete) {
         auto candidate = draft_;
         for (size_t i = 0; i < controls_.size(); ++i) {
@@ -121,6 +122,7 @@ class CriteriaEditor final : public QDialog {
         }
         status_->setText(message.trimmed());
     }
+    // Проверка полноты помогает найти пропуски до начала расчёта.
     void completeness(const std::vector<lockingvalve::Problem> &issues) {
         for (int i = 0; i < 3; ++i) {
             bool missing = false;

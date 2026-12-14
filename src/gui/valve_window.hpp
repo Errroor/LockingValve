@@ -45,6 +45,7 @@ class ValveWindow final:public QWidget {
     double steamTemperature(double t)const{
         return steam_?lockingvalve::profile_temperature(*steam_,t):lockingvalve::nir_steam_temperature(t);
     }
+    // При проверке перепада сравниваем поверхности на одной высоте клапана.
     void showSections(const lockingvalve::Json& result,size_t index){
         using namespace std;
         const auto r=lockingvalve::review_wall(result,index,limits_);
@@ -110,6 +111,7 @@ class ValveWindow final:public QWidget {
         QFile::remove(directory_+"/preview.json");
         directory_.clear();run_.clear();live_=nullptr;
     }
+    // При работающем решателе считываем очередное доступное поле для предварительного просмотра.
     void readFrame(){
         using namespace std;
         QFile file(directory_+"/preview.json");
@@ -300,6 +302,7 @@ public:
             flag.close();poll_.start(120);
         }catch(const exception&){status_->setText("Предпросмотр недоступен. Дождитесь окончания расчета.");}
     }
+    // Для завершённого расчёта доступны сохранённые слои, поэтому можно перемещаться по времени.
     void saved(const QString& name,const lockingvalve::Json& result,int index,bool previous){
         const auto& frames=result.at("frames");
         const auto& frame=frames.at(index);

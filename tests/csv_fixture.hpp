@@ -4,6 +4,7 @@
 #pragma once
 #include "../src/gui/csv_export.hpp"
 #include "ranking_fixture.hpp"
+// Корневой каталог передаёт тест, чтобы записи разных запусков не пересекались.
 inline csv_export::Source csvFixture(const QString& root){
     using namespace std;
     csv_export::Source source;source.context={"csv-fixture","2026-11-29T20:00:00Z","csv-batch","completed",true};auto inputs=ranking_fixture::inputs();

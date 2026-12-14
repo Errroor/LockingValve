@@ -16,6 +16,7 @@ bool text(const string& s){return s.find_first_not_of(" \t\r\n")!=string::npos;}
 void require(bool ok){if(!ok)throw invalid_argument("Invalid boundary schema, type or unit");}
 void keys(const Json& j,initializer_list<const char*> names){require(j.is_object()&&j.size()==names.size());for(auto n:names)require(j.contains(n));}
 optional<double> number(const Json& j){if(j.is_null())return {};require(j.is_number());double x=j.get<double>();require(isfinite(x));return x;}
+// Пустое поле при записи становится null, а введённый ноль остаётся числом.
 Json value(optional<double> n){if(!n)return nullptr;require(isfinite(*n));return *n;}
 void format(const BoundaryCondition& b){
     require(one_of(b.region,{"inner_wall","outer_wall","z_min","z_max"}));
@@ -30,6 +31,7 @@ vector<BoundaryCondition> new_boundaries(){
 }
 vector<Problem> validate_boundaries(const vector<BoundaryCondition>& boundaries,bool complete){
     vector<Problem> out;set<string> seen;
+    // Привязываем замечания к полям формы, чтобы пользователь мог исправить их за один проход.
     auto add=[&](string field,string message){out.push_back({move(field),move(message)});};
     for(auto& b:boundaries){
         auto prefix="boundaries."+b.region;

@@ -30,6 +30,7 @@ void compareContext(RankingReport& report, const Json& base, const Json& current
     for (auto it = a.begin(); it != a.end(); ++it) if (!b.contains(it.key()) || it.value() != b.at(it.key())) addDifference(report, "project." + it.key());
     for (auto it = b.begin(); it != b.end(); ++it) if (!a.contains(it.key())) addDifference(report, "project." + it.key());
 }
+// Сначала сравниваем время достижения цели, при равенстве учитываем запасы до пределов.
 int compareScores(const RankingRow& a, const RankingRow& b) {
     if (*a.target_time_s != *b.target_time_s) return *a.target_time_s < *b.target_time_s ? -1 : 1;
     for (size_t i = 0; i < 3; ++i) if (*a.margins[i] != *b.margins[i]) return *a.margins[i] > *b.margins[i] ? -1 : 1;
@@ -118,6 +119,7 @@ RankingReport rank_modes(const vector<RankingInput>& inputs, const string& polic
     if (active) { report.state = "pending"; report.reason = "Пакет еще выполняется; порядок и рекомендация недоступны"; return report; }
     if (candidates.empty()) { report.state = "no_candidates"; report.reason = "Проверенных кандидатов нет. Рекомендация отсутствует"; return report; }
     if (policy != time_margin_order) { report.state = "policy_required"; report.reason = "Кандидаты проверены. Выберите правило порядка; рекомендация отсутствует"; return report; }
+    // Сортируем индексы, чтобы сохранить связь каждой строки с исходным запуском.
     sort(candidates.begin(), candidates.end(), [&](size_t a, size_t b) {
         auto comparison = compareScores(report.rows[a], report.rows[b]);
         return comparison ? comparison < 0 : report.rows[a].mode_id < report.rows[b].mode_id;

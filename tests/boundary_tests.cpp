@@ -17,6 +17,7 @@ int main(int argc,char** argv){
         auto b=draft;for(auto& x:b){x.type="insulated";x.source="Test fixture only";}
         auto& heated=b[0];heated.type="convection";heated.transfer=850.;heated.interpolation="linear";heated.jumps="reject";heated.after_last="hold";heated.points={{0.,25.},{60.,100.},{120.,200.}};
         check(validate_boundaries(b,true).empty(),"Complete fixture rejected");
+        // После преобразования в JSON и обратно должны сохраниться все условия теплообмена.
         auto original=encode_boundaries(b);check(encode_boundaries(decode_boundaries(original))==original,"Boundary round trip");
         auto p=demo_project();p.modes[0].boundaries=b;check(encode(decode(encode(p)))==encode(p),"Project loses boundaries");
         auto copy=p.modes[0];copy.boundaries[0].points[0].temperature_c=99.;check(p.modes[0].boundaries[0].points[0].temperature_c==25.,"Copied profile shares points");

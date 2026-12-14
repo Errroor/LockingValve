@@ -19,6 +19,7 @@ void require(bool ok,const char* message){if(!ok)throw invalid_argument(message)
 using Cells=vector<string>;
 string text(string value){
     (void)Json(value).dump();require(value.find('\0')==string::npos,"CSV text contains a null byte");
+    // Защищаем текстовые ячейки от выполнения формул при открытии в электронной таблице.
     auto first=value.find_first_not_of(" \t\r\n");
     bool guard=(!value.empty()&&(value.front()=='\''||static_cast<unsigned char>(value.front())<32))||
         (first!=string::npos&&string_view("=+-@").find(value[first])!=string_view::npos);
@@ -74,6 +75,7 @@ void validate(const CsvContext& context,const vector<CsvRun>& runs){
 }
 }
 const char* csv_kind_name(CsvKind kind){switch(kind){case CsvKind::Summary:return "summary-v1";case CsvKind::Field:return "field-v1";case CsvKind::ControlPoints:return "control-points-v1";}throw invalid_argument("Unknown CSV schema");}
+// Передаём строки получателю по мере формирования, чтобы не хранить весь CSV в памяти.
 CsvStats write_csv(CsvKind kind,const CsvContext& context,const vector<CsvRun>& runs,const function<void(string_view)>& sink,size_t max_rows,size_t max_bytes){
     (void)csv_kind_name(kind);validate(context,runs);require(bool(sink),"Missing CSV output");auto head=headers(kind,!runs.empty()&&runs.front().request.project.fem.has_value(),!runs.empty()&&controlled(runs.front().request.project));CsvStats stats;
     auto emit=[&](const string& value,bool row){require(!row||stats.rows<max_rows,"CSV exceeds row limit");require(value.size()<=max_bytes-stats.bytes,"CSV exceeds byte limit");sink(value);stats.bytes+=value.size();stats.rows+=row;};

@@ -50,6 +50,7 @@ Json value(optional<double> x) {
     return *x;
 }
 bool meaningful(const string& s) { return s.find_first_not_of(" \t\r\n")!=string::npos; }
+// Разным проектам и режимам нужны собственные идентификаторы даже при одинаковых названиях.
 string unique_id() {
     random_device random;
     ostringstream s;
@@ -223,6 +224,7 @@ void save_project(const Project& p,const filesystem::path& path) {
 #endif
     } catch(...) {error_code ec;filesystem::remove(tmp,ec);throw;}
 }
+// Проверка формата сообщения не заменяет проверку физической модели.
 void validate_exchange(const Json& j) {
     keys(j,{"format","schema_version","project_id","run_id","input_revision","solver_version","demonstration","state","payload"});
     require(j.at("format")=="lockingvalve-exchange","Unsupported exchange format");

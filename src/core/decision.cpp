@@ -82,6 +82,7 @@ void validate_utc_timestamp(const string& value) {
         day <= days[month-1] + (month == 2 && leap ? 1 : 0) &&
         number(11,2) < 24 && number(14,2) < 60 && number(17,2) < 60, "Некорректная дата или время решения");
 }
+// Повторная проверка не даёт подтвердить устаревшую рекомендацию.
 Json make_decision(const vector<RankingInput>& inputs, const Json& expected, const string& run_id,
                    const string& engineer, const string& confirmed_at, const string& id) {
     validate_engineer_name(engineer); validate_utc_timestamp(confirmed_at); identifier(id);
@@ -132,6 +133,7 @@ Json append_decision(const Json& journal, const Json& record) {
     next["events"].push_back({{"kind","confirmed"},{"record",record}}); next["current_decision_id"] = record.at("decision_id");
     validate_decision_journal(next); require(next.dump().size() <= 16u * 1024u * 1024u - 4096u, "Журнал заполнен; новое решение не записано"); return next;
 }
+// Отмену фиксируем отдельным событием, сохраняя первоначальный выбор.
 Json invalidate_decision(const Json& journal, const string& reason, const string& at_utc) {
     validate_decision_journal(journal); if (journal.at("current_decision_id").is_null()) return journal;
     require(!reason.empty(), "Не указана причина неактуальности решения"); validate_utc_timestamp(at_utc); auto next = journal;

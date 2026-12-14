@@ -25,6 +25,7 @@ struct Accumulator {
 };
 }
 namespace {
+// Для треугольной сетки учитываем только узлы, принадлежащие металлу.
 MetricsAnalysis fem_metrics(const Json& result){
     const auto& mesh=result.at("mesh");const auto& points=mesh.at("nodes_m");const auto& frames=result.at("frames");
     MetricsAnalysis analysis;analysis.run_id=result.at("run_id");analysis.input_revision=result.at("input_revision");analysis.fem_summary=result.at("nir_summary");
@@ -64,6 +65,7 @@ MetricsAnalysis analyze_metrics(const Json& result){
         previous=move(values);previousTime=time;
     }return analysis;
 }
+// Отдельно учитываем конец наблюдения, если металл ещё не достиг цели.
 TargetMetrics evaluate_target(const MetricsAnalysis& analysis,const TargetDefinition& target,const PackageSettings& settings){
     TargetMetrics evaluated;if(!analysis.fem_summary.is_null()){
         if(target.region!="center_wall"||target.rule!="first_crossing"||!meaningful(target.source)||!settings.target_c||!settings.max_duration_s||analysis.fem_summary.at("target_center_C")!=*settings.target_c){evaluated.reason="Для МКЭ задайте цель в середине стенки, первое пересечение и источник";return evaluated;}

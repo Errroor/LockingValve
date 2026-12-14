@@ -9,6 +9,7 @@
 inline std::vector<lockingvalve::RankingInput> load_ranking_inputs(const std::vector<BatchItem>& items) {
     using namespace std;
     vector<lockingvalve::RankingInput> inputs; qint64 bytes = 0;
+    // При загрузке сохраняем порядок заданий, включая завершившиеся с ошибкой.
     for (auto& item : items) {
         lockingvalve::RankingInput input; input.request = item.request; input.state = job_state_name(item.state);
         input.message = item.message.toStdString(); input.mpi = item.mpi; input.processes = item.processes;

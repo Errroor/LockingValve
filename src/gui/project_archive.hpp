@@ -72,6 +72,7 @@ inline vector<lockingvalve::RankingInput> rankingInputs(const Json& archive,cons
         inputs.push_back(std::move(input));
     }return inputs;
 }
+// Восстанавливаем рейтинг из сохранённых данных и сверяем его с записью в снимке.
 inline void validateRanking(const Json& archive,const Json& ranking){
     auto expected=ranking;require(expected.at("batch_id").is_string()&&!expected.at("batch_id").get<string>().empty(),"Не указан пакет сравнения");expected.erase("batch_id");
     auto inputs=rankingInputs(archive,ranking);require(lockingvalve::encode_ranking(lockingvalve::rank_modes(inputs,ranking.at("policy")))==expected,"Сравнение не соответствует сохраненным результатам");
@@ -139,6 +140,7 @@ inline BatchItem itemFromRow(const Json& row){
     require(state=="completed"||state=="failed"||state=="cancelled","Пакет еще выполняется");item.mpi=row.at("execution").at("implementation")=="mpi";item.processes=row.at("execution").at("processes");item.resultPath=QString::fromStdString(row.at("result_file"));
     string prefix="Расчет не завершен успешно: "+state+"; ";auto reason=row.at("reason").get<string>();if(reason.rfind(prefix,0)==0)item.message=QString::fromStdString(reason.substr(prefix.size()));return item;
 }
+// Включаем содержимое результатов в архив, чтобы его можно было открыть на другом компьютере.
 inline Json capture(const Source& source){
     std::map<string,BatchItem> items;for(const auto& item:source.items)if(item.request.project.id==source.project.id)items[item.request.run_id]=item;
     auto collect=[&](const Json& ranking){if(ranking.is_null())return;for(const auto& row:ranking.at("rows")){auto item=itemFromRow(row);auto old=items.find(item.request.run_id);if(old==items.end())items.emplace(item.request.run_id,std::move(item));else require(lockingvalve::encode_request(old->second.request)==lockingvalve::encode_request(item.request)&&old->second.resultPath==item.resultPath&&old->second.state==item.state,"Противоречивые сведения о запуске");}};

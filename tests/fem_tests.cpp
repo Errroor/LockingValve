@@ -15,6 +15,7 @@ int main(){try{
     check(abs(nir_steam_temperature(0)-120.211545936)<1e-6,"IAPWS initial temperature");
     check(!WallSection{150,100}.exceeded() && WallSection{150.00001,100}.exceeded(),"Strict positive gap");
     check(!WallSection{100,190}.exceeded() && !WallSection{600,550}.exceeded(),"No cooling or undefined-limit alarm");
+    // Для управляемого прогрева проверяем собственные параметры шаблона отдельно от условий НИР.
     auto control=controlled_project();
     auto retired=encode(control);
     retired["template"]["id"]="constant-alpha-v1";

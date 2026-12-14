@@ -55,6 +55,7 @@ class BoundaryEditor final:public QDialog {
     QWidget* tableActions_=nullptr;
     QLabel* note_=nullptr;
     bool builtin()const{return preset_ && preset_->currentIndex()==0;}
+    // Встроенный профиль НИР определяется формулой, поэтому редактирование его точек отключено.
     void applyPreset(int index){
         using namespace std;
         auto& c=controls_.front();
@@ -106,6 +107,7 @@ class BoundaryEditor final:public QDialog {
         for(int row=0;row<c.table->rowCount();++row){bool a=false,b=false;auto x=c.table->item(row,0),y=c.table->item(row,1);double t=x?x->text().replace(',','.').toDouble(&a):0,temp=y?y->text().replace(',','.').toDouble(&b):0;if(a&&b&&isfinite(t)&&isfinite(temp)&&t>=0)c.chart->points.emplace_back(t,temp);}
         c.chart->update();
     }
+    // Перед проверкой переносим значения из элементов формы в описание границы.
     bool collect(){
         using namespace std;
         if(builtin())return true;

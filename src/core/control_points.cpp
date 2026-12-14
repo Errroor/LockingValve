@@ -63,6 +63,7 @@ struct FemLocation {
     array<size_t, 3> nodes;
     array<double, 3> weights;
 };
+// Для интерполяции ищем треугольник, содержащий точку, и веса трёх вершин.
 FemLocation fem_location(const Json &result, const ControlPoint &point) {
     require(isfinite(point.r_m) && isfinite(point.z_m), "Некорректная координата точки");
     const auto &mesh = result.at("mesh");
@@ -91,6 +92,7 @@ optional<double> interpolate(const Json &frame, const FemLocation &location) {
     return value;
 }
 } // Конец безымянного пространства имён.
+// Для привязки к сетке выбираем вершину с наибольшим весом.
 PointCell locate_point(const Json &result, const ControlPoint &point) {
     if (result.at("model") == fem_model) {
         units(result);

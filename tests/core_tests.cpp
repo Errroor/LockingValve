@@ -16,6 +16,7 @@ void check(bool ok,const char* message){++checks;if(!ok)throw runtime_error(mess
 template<class F>void rejects(F f){bool rejected=false;try{f();}catch(const exception&){rejected=true;}check(rejected,"Expected rejection");}
 }
 int main(int argc,char** argv){
+    // Временный каталог изолирует проверку сохранения от рабочих проектов пользователя.
     auto dir=filesystem::temp_directory_path()/new_project("tests").id;
     try{
         filesystem::create_directory(dir);

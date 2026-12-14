@@ -17,11 +17,13 @@ int main(){try{
     check(report.rows[3].target_time_s==60&&report.rows[3].margins[0]==-100);
     check(report.leading_run_ids==vector<string>{inputs[2].request.run_id});
     check(report.rows[2].margins[0]==45&&report.rows[1].margins[0]==37);
+    // Перестановка входных данных не должна менять результат выбора.
     auto shuffled=inputs;reverse(shuffled.begin(),shuffled.end());auto again=rank_modes(shuffled,time_margin_order);
     check(again.leading_run_ids==report.leading_run_ids);vector<string> first,second;for(auto i:report.order)first.push_back(report.rows[i].run_id);for(auto i:again.order)second.push_back(again.rows[i].run_id);check(first==second);
     auto noPolicy=rank_modes(inputs,"unspecified");check(noPolicy.state=="policy_required"&&noPolicy.order.empty()&&!noPolicy.ranked&&noPolicy.leading_run_ids.empty());
     check(noPolicy.rows[0].candidate&&!noPolicy.rows[0].rank);check(rank_modes(inputs,"unknown").state=="policy_required");
     check(encode_ranking(noPolicy).at("order_keys").empty());
+    // Создаём режим с теми же показателями, чтобы проверить равенство мест.
     auto twin=inputs[1];twin.request.mode_id=inputs[3].request.mode_id;twin.request.run_id="twin";twin.result["mode_id"]=twin.request.mode_id;twin.result["run_id"]="twin";
     auto tied=rank_modes({inputs[1],twin,inputs[0]},time_margin_order);check(tied.leading_run_ids.size()==2&&tied.rows[0].rank==1&&tied.rows[1].rank==1&&tied.rows[2].rank==3);
     auto near=twin;near.result["frames"][3]["temperature_c"][3]=63.00000001;auto close=rank_modes({inputs[1],near},time_margin_order);check(close.rows[0].rank==1&&close.rows[1].rank==2);

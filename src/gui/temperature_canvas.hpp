@@ -32,6 +32,7 @@ class TemperatureCanvas final:public QWidget {
         return palette[qRound(clamp(level,0.,1.)*1000)];
     }
     // В центрах пикселей используем линейные функции формы P1. Области без треугольников остаются прозрачными.
+    // Внутри треугольника восстанавливаем поле по значениям в трёх вершинах.
     void drawTriangle(QPointF a,QPointF b,QPointF c,double ta,double tb,double tc,const std::vector<double>& threshold){
         const QPointF u=b-a,v=c-a;
         const double det=u.x()*v.y()-u.y()*v.x();
@@ -83,6 +84,7 @@ public:
         refresh();
     }
     void reset(){image_=QImage();probe_=0;refresh();}
+    // Для сохранённого слоя используем сетку того же запуска.
     void setFrame(const lockingvalve::Json& result,size_t frame){
         using namespace std;
         if(result.at("model")==lockingvalve::fem_model){

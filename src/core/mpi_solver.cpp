@@ -11,10 +11,12 @@ using namespace std;
 namespace {
 void mpi_check(int code){if(code!=MPI_SUCCESS){char message[MPI_MAX_ERROR_STRING];int length=0;MPI_Error_string(code,message,&length);throw runtime_error(string(message,size_t(length)));}}
 }
+// Остаток от деления распределяем между первыми процессами, по одной ячейке на процесс.
 RadialPartition radial_partition(size_t nr,int rank,int processes){
     if(processes<=0||processes>64||size_t(processes)>nr||rank<0||rank>=processes)throw invalid_argument("MPI requires 1..min(radial cells,64) processes");
     size_t base=nr/size_t(processes),remainder=nr%size_t(processes);return {size_t(rank)*base+min(size_t(rank),remainder),base+(size_t(rank)<remainder?1:0)};
 }
+// Для МКЭ сразу переходим в общее ядро НИР, где сетка делится вдоль оси.
 SolverResult solve_mpi(const SolverRequest& q,MPI_Comm comm,const function<bool(double)>& progress,const FrameObserver& preview){
     if(q.project.fem){int comparison=0;MPI_Comm_compare(comm,MPI_COMM_WORLD,&comparison);if(comparison!=MPI_IDENT&&comparison!=MPI_CONGRUENT)throw invalid_argument("FEM currently requires MPI_COMM_WORLD");return solve_fem_mpi(q,progress,preview);}
     int rank=0,processes=0;mpi_check(MPI_Comm_rank(comm,&rank));mpi_check(MPI_Comm_size(comm,&processes));

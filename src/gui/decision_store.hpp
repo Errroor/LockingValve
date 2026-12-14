@@ -11,6 +11,7 @@ class DecisionStore final {
     lockingvalve::Json journal_ = lockingvalve::new_decision_journal();
     QString path_, error_;
     std::unique_ptr<QTemporaryDir> directory_;
+    // Сначала сохраняем новый журнал, чтобы при ошибке не потерять прежнюю историю.
     void persist(const lockingvalve::Json& document) {
         using namespace std;
         if (path_.isEmpty()) {
@@ -42,6 +43,7 @@ public:
         try { auto next = lockingvalve::append_decision(journal_, record); persist(next); journal_ = std::move(next); error_.clear(); }
         catch (const exception& error) { error_ = QString::fromUtf8(error.what()); throw; }
     }
+    // При изменении данных отмечаем прежнее решение как утратившее силу.
     void invalidate(const QString& reason, const std::string& at_utc) {
         using namespace std;
         if (!current()) return;

@@ -25,6 +25,7 @@ Json result_for(const SolverRequest& q) {
     return result;
 }
 }
+// Граничный случай для проверки предела возникает, когда факт равен заданному значению.
 int main() { try {
     auto q = fixture(); auto result = result_for(q); auto report = check_constraints(&q, result);
     check(report.state == "violated" && report.all_evaluated && report.has_violations);

@@ -47,6 +47,7 @@ Mesh make_mesh(GeometrySI g,size_t nr,size_t nz){
     for(size_t j=0;j<nz;++j)m.z_centers.push_back((j+.5)*m.dz);
     return m;
 }
+// Коэффициенты постоянной сетки вычисляем заранее и используем на каждом шаге.
 ThermalOperator::ThermalOperator(const Mesh& m,ThermalProperties p,const array<FaceCondition,4>& boundaries,size_t radial_begin,size_t radial_end):stability_step_(numeric_limits<double>::infinity()){
     positive(p.density);positive(p.heat_capacity);positive(p.conductivity);
     require(m.nr>0&&m.nz>0&&m.nr<=1000000/m.nz&&m.volumes.size()==m.nr*m.nz&&m.r_faces.size()==m.nr+1,"Malformed mesh");
@@ -73,6 +74,7 @@ void ThermalOperator::advance(const vector<double>& old,vector<double>& next,dou
     require(first_==0&&cells_.size()==total_,"Partitioned operator requires halo rows");advance_impl(old,next,dt,temperatures,0);
 }
 void ThermalOperator::advance_halo(const vector<double>& old,vector<double>& next,double dt,const array<double,4>& temperatures)const{advance_impl(old,next,dt,temperatures,nz_);}
+// Смещение учитывает крайние ряды соседних процессов в буфере старых температур.
 void ThermalOperator::advance_impl(const vector<double>& old,vector<double>& next,double dt,const array<double,4>& temperatures,size_t padding)const{
     require(old.size()==cells_.size()+2*padding&&next.size()==cells_.size()&&old.data()!=next.data(),"Invalid temperature buffers");positive(dt);require(dt<=stability_step_*(1+1e-12),"Time step exceeds the stability limit");
     for(double temperature:old)require(isfinite(temperature),"Non-finite input temperature");
@@ -89,6 +91,7 @@ double profile_temperature(const BoundaryCondition& b,double time){
     require(upper!=b.points.begin(),"Time precedes the first profile point");auto& left=*(upper-1);if(upper==b.points.end()||b.interpolation=="previous")return *left.temperature_c;
     double fraction=(time-*left.time_s)/(*upper->time_s-*left.time_s);return (1-fraction)**left.temperature_c+fraction**upper->temperature_c;
 }
+// Модель проекта определяет выбор между МКЭ и архивной схемой конечных объёмов.
 SolverResult solve_sequential(const SolverRequest& q,const function<bool(double)>& progress,const FrameObserver& preview){
     if(q.project.fem)return solve_fem(q,progress,preview);
     request_valid(q);auto& mode=mode_of(q);auto boundaries=boundaries_of(mode);SolverResult result;result.mesh=make_mesh(geometry_si(q.project),q.nr,q.nz);

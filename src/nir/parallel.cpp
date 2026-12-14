@@ -24,6 +24,7 @@ int main(int argc, char **argv) {
         else result = heat::run(heat::parse(argc, argv), heat::Comm{});
     } catch (const exception &e) {
         cerr << "ERROR: " << e.what() << '\n';
+        // При ошибке одного процесса остальные могут ждать обмена, поэтому завершаем всю группу.
         MPI_Abort(MPI_COMM_WORLD, 1);
         return 1;
     }

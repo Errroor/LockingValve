@@ -4,6 +4,7 @@
 from pathlib import Path
 import tempfile, json, statistics, subprocess, time, csv, runpy, sys
 from types import SimpleNamespace
+# Первый аргумент указывает каталог сборки, второй задаёт место для результатов проверки.
 build=Path(sys.argv[1]).resolve()
 out=Path(sys.argv[2])
 out.mkdir(exist_ok=True,parents=True)

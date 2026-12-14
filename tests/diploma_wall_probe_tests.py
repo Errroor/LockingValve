@@ -23,6 +23,7 @@ class WallProbeTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 probe.equivalent_geometry(*args)
 
+    # За пределами временного ряда нельзя достоверно восстановить температуру интерполяцией.
     def test_interpolation_refuses_extrapolation_and_corrupted_axes(self):
         self.assertEqual(probe.interpolate([0., 2.], [10., 30.], .5), 15.)
         for times, values, at in (([0., 2.], [10., 30.], 3.), ([0., 0.], [10., 30.], 0.),

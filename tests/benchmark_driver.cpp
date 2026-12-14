@@ -49,5 +49,6 @@ int run(const vector<filesystem::path>& args){
 #ifdef _WIN32
 int wmain(int argc,wchar_t** argv){return run(vector<filesystem::path>(argv,argv+argc));}
 #else
+// Точка входа для замеров без затрат на отрисовку интерфейса.
 int main(int argc,char** argv){return run(vector<filesystem::path>(argv,argv+argc));}
 #endif

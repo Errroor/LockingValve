@@ -19,6 +19,7 @@ CASES = {
 }
 
 
+# Путь к исполняемому файлу и каталог результатов передаются при запуске теста.
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workflow-exe", required=True)

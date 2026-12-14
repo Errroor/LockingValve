@@ -25,6 +25,7 @@ try{
             inner.interpolation="linear";inner.jumps="reject";inner.after_last="hold";
             inner.points={{0,90},{951,90},{1400,270},{1850,210}};
         }
+        // Все процессы участвуют в расчёте, а сопоставление полей выполняется после их сборки.
         auto mpi=solve_mpi(q,MPI_COMM_WORLD);
         if(rank==0){auto parallel=encode_mpi_result(q,mpi,p);auto serial=encode_result(q,solve_sequential(q));
             if(custom && (serial.at("frames")[4].at("temperature_c")[0]!=90 ||

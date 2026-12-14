@@ -23,6 +23,7 @@ cases=[(f'early_{n}x{n}','cylinder','B',n,n,1,60,5,[0,1,2,4]) for n in [32,64,12
 if not args.quick:cases += [('full_cylinder_16x24','cylinder','B',16,24,10,9000,3,[0,2,4]),('full_flange_12x20','flange','A',12,20,10,9000,3,[0,2,4]),('full_cylinder_64x64','cylinder','B',64,64,10,9000,3,[0,2,4])]
 jobs=[(c,r,n) for c in cases for r in range(c[7]) for n in c[8]];random.Random(64).shuffle(jobs)
 trials=[]
+# Порядок запусков влияет на прогрев процессора, поэтому задания перемешаны.
 for c,r,n in jobs:
     name,profile,mode,nr,nz,dt,end,repeats,_=c;out=base/f'{name}_p{n}_r{r}'
     cmd=([str(serial)] if not n else [args.mpiexec,'-n',str(n),str(mpi)])+['--case','heat','--profile',profile,'--scenario',mode,'--nr',str(nr),'--nz',str(nz),'--dt',str(dt),'--end',str(end),'--out',str(out)]

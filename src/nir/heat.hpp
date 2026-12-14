@@ -90,6 +90,7 @@ inline double now() {
                chrono::steady_clock::now().time_since_epoch())
         .count();
 }
+// В последовательном режиме операции обмена не нужны, а локальные суммы уже являются общими.
 struct Comm {
     int rank = 0, size = 1;
     Comm() {
@@ -124,11 +125,15 @@ struct Comm {
 #endif
     }
 };
+// Геометрия ядра задаётся в метрах, время в секундах, температура в градусах Цельсия.
 struct Config {
+    // nr и nz задают число разбиений по радиусу и высоте, maxit ограничивает число итераций PCG.
     int nr = 16, nz = 24, maxit = 3000;
     bool trace = false;
+    // dt задаёт шаг по времени, end задаёт длительность расчёта, tol ограничивает относительную невязку.
     double dt = 10, end = 9000, tol = 1e-12;
     double ri = .1125, ro = .1598, height = .1892, flange = .02365;
+    // rho, cp и k задают плотность, удельную теплоёмкость и теплопроводность металла.
     double rho = 7700, cp = 514, k = 45, t0 = 90, alpha = 300;
     double alpha_initial = 8000, target = 450, target_tolerance = 0;
     string test = "heat", profile = "cylinder", scenario = "B", out;
@@ -152,6 +157,7 @@ inline int parse_integer(const string &value) {
 }
 
 // В трёх исходных сценариях НИР меняется только коэффициент теплоотдачи.
+// Множитель сценария применяем один раз к базовому коэффициенту теплоотдачи.
 inline double convection_alpha(const Config &c) {
     if (c.scenario == "A") {
         return 2 * c.alpha;
@@ -251,6 +257,7 @@ inline Config parse(int argc, char **argv) {
     return c;
 }
 // Температура насыщения по IAPWS-IF97, область 4, уравнение 31. Давление задано в МПа.
+// Температура насыщения на начальном участке зависит от давления пара.
 inline double saturation(double p) {
     const double n[] = {0,
                         1167.0521452767,
@@ -292,6 +299,7 @@ struct Point {
 // Наружный выступ учебной модели имеет прямоугольное сечение. Узлы сетки совпадают с его границами по оси.
 // На ортогональной сетке получаются прямоугольные треугольники P1 и неположительные внедиагональные
 // элементы матрицы жёсткости. Это позволяет обойтись без искусственной диффузии на скошенных элементах.
+// Дополнительные ячейки продолжают стенку по радиусу только в зоне выступа.
 inline int extra_cells(const Config& c) {
     return c.profile=="flange" && c.flange>0 ? max(1,int(ceil(c.nr*c.flange/(c.ro-c.ri)))) : 0;
 }
@@ -318,6 +326,7 @@ inline bool boundary(int id, const Config &c) {
     int i = id % (c.nr + 1), j = id / (c.nr + 1);
     return i == 0 || i == c.nr || j == 0 || j == c.nz;
 }
+// В задаче MMS известное решение служит эталоном при проверке сходимости.
 inline array<double, 2> exact(Point p, double t, const Config &c) {
     double h = c.ro - c.ri, g = 4 * (p.r - c.ri) * (c.ro - p.r) / (h * h);
     double gr = 4 * (c.ro + c.ri - 2 * p.r) / (h * h), grr = -8 / (h * h);
@@ -341,6 +350,7 @@ constexpr double qw[7] = {.225,
                           .125939180544827,
                           .125939180544827,
                           .125939180544827};
+// Каждый процесс хранит свою полосу сетки. Номера узлов всей задачи остаются общими.
 struct Domain {
     const Config &c;
     const Comm &comm;
@@ -363,6 +373,7 @@ struct Domain {
         Vec y(count + 2 * width, 0);
         copy(x.begin(), x.end(), y.begin() + width);
 #ifdef HEAT_MPI
+        // На торцах области MPI_PROC_NULL заменяет отсутствующего соседа.
         int left = comm.rank ? comm.rank - 1 : MPI_PROC_NULL;
         int right =
             comm.rank + 1 < comm.size ? comm.rank + 1 : MPI_PROC_NULL;
@@ -402,13 +413,16 @@ struct Domain {
 struct Entry {
     double m = 0, k = 0, b = 0;
 };
+// При сборке учитываем вклад каждого треугольника в строки его вершин.
 struct Matrix {
     const Domain &d;
+    // В разреженной матрице row задаёт границы строк, col хранит номера столбцов.
     vector<int> row, col;
     Vec m, k, b, load, edge, lumped_mass;
 
     Matrix(const Domain &domain)
         : d(domain), load(d.count, 0), edge(d.count, 0) {
+        // По координатам трёх вершин вычисляем вклад одного линейного элемента P1.
         vector<map<int, Entry>> rows(d.count);
         auto tri = [&](array<int, 3> ids) {
             Point p[3];
@@ -447,6 +461,7 @@ struct Matrix {
                                (grad[a][0] * grad[b0][0] +
                                 grad[a][1] * grad[b0][1]);
                     }
+                // Добавляем прилегающий ряд элементов, чтобы учесть вклад по обе стороны границы процессов.
                 }
             }
         };
@@ -455,6 +470,7 @@ struct Matrix {
                 int a = j * d.width + i, b0 = a + 1, cc = a + d.width,
                     dd = cc + 1;
                 tri({a, b0, dd});
+                // Внутренняя грань при вращении образует полосу цилиндра площадью 2πrΔz.
                 tri({a, dd, cc});
             }
         }
@@ -541,6 +557,7 @@ struct Matrix {
         return y;
     }
 };
+// Скалярное произведение требует суммирования вкладов всех процессов.
 inline double dot(const Vec &a, const Vec &b, const Comm &c) {
     double v = 0;
     for (size_t i = 0; i < a.size(); ++i) {
@@ -560,6 +577,7 @@ inline SolveInfo pcg(const Matrix &a, const Vec &rhs, Vec &x, double dt,
         p(x.size());
     const Vec diag = a.diagonal(dt, alpha);
     // Оба скалярных произведения используют одну невязку. Суммируем их по всем процессам за одну коллективную операцию.
+    // Предобусловливатель Якоби масштабирует невязку по диагонали системы.
     auto precondition = [&] {
         array<double,2> sums{};
         for (size_t i=0;i<r.size();++i) {
@@ -572,6 +590,7 @@ inline SolveInfo pcg(const Matrix &a, const Vec &rhs, Vec &x, double dt,
 #endif
         return sums;
     };
+    // Начальное приближение берём из текущего вектора температурных приращений.
     for (size_t i=0;i<x.size();++i) r[i]=rhs[i]-ax[i];
     const double scale = max(1., sqrt(dot(rhs, rhs, comm)));
     auto products=precondition();
@@ -587,6 +606,7 @@ inline SolveInfo pcg(const Matrix &a, const Vec &rhs, Vec &x, double dt,
             throw runtime_error("PCG breakdown");
         }
         double step = rz / pap;
+        // Вдоль направления p обновляем приближение x и соответствующую невязку r.
         for (size_t i = 0; i < x.size(); ++i) {
             x[i] += step * p[i];
             r[i] -= step * ap[i];
@@ -594,6 +614,7 @@ inline SolveInfo pcg(const Matrix &a, const Vec &rhs, Vec &x, double dt,
         products=precondition();
         residual=sqrt(products[0])/scale;
         const bool restart=residual<=c.tol;
+        // Перед остановкой заново вычисляем невязку по исходной системе, чтобы исключить накопленное округление.
         if (restart) {
             ax=a.multiply(x,dt,alpha);
             for (size_t i=0;i<x.size();++i) r[i]=rhs[i]-ax[i];
@@ -671,6 +692,7 @@ inline void write_vtu(const Domain &d, const Vec &u) {
     f << "</DataArray></Cells></Piece></UnstructuredGrid></VTKFile>\n";
     f.close();
 }
+// Норма ошибки учитывает объём, который представляет элемент при вращении вокруг оси.
 inline double l2_error(const Domain &d, const Vec &u, double t) {
     Vec h = d.halo(u);
     double err = 0, norm = 0;
@@ -706,6 +728,7 @@ inline double l2_error(const Domain &d, const Vec &u, double t) {
 struct Cancelled : runtime_error { Cancelled():runtime_error("Calculation cancelled"){} };
 struct Sample {
     double time, minimum, maximum, center, inner, outer, delta;
+    // Для скорости нагрева нужна история за полную минуту, поэтому первые значения могут отсутствовать.
     optional<double> rate;
 };
 struct Observer {
@@ -713,6 +736,7 @@ struct Observer {
     function<bool(double)> progress;
     function<void(double,const Vec&)> frame;
     function<double(double)> steam_temperature;
+    // Временные точки профиля задают дополнительные границы шагов интегрирования.
     vector<double> knots;
     function<void(const Sample&)> sample;
     function<void(const string&)> summary;
@@ -789,6 +813,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
     int steps = 0;
     double next_frame=0;
     double lower_bound_c=c.t0, upper_bound_c=c.t0;
+    // Здесь фиксируем показатели одного момента времени для истории прогрева.
     auto record = [&](double t, SolveInfo info, double alpha, double ts) {
         if(observer.frame && t>=next_frame-1e-9){auto full=d.gather(u);if(comm.rank==0)observer.frame(t,full);next_frame=min(c.end,next_frame+observer.output_interval);}
         if(observer.progress){double stop=!observer.progress(t/c.end)?1:0;if(comm.reduce(stop,true)>0)throw Cancelled();}
@@ -846,6 +871,7 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
     if (!isfinite(requested) || requested > 1000000) throw runtime_error("Too many time steps");
     auto temperature=[&](double t){return observer.steam_temperature ? observer.steam_temperature(t) : steam(t)[1];};
     record(0, {0,0}, 0, temperature(0));
+    // Шаг делим в точках смены условий и выдачи результатов, чтобы не пропустить их.
     int requested_steps = int(requested), iterations = 0;
     double solve_seconds = 0, max_residual = 0;
     for (int s=1; s<=requested_steps; ++s) {
@@ -867,10 +893,12 @@ inline int run(const Config &c, const Comm &comm, const Observer& observer={}) {
         for (double endpoint : endpoints) {
             double dt=endpoint-prev, alpha=0,ts=0;
             if(c.test=="heat") {
+                // Для неявной схемы Эйлера берём условия теплообмена на конец шага.
                 alpha=endpoint<=1800 ? c.alpha_initial : convection_alpha(c);
                 ts=temperature(endpoint);
             }
             double tic=now();
+            // Правая часть объединяет вклад предыдущего слоя и приток тепла за текущий шаг.
             Vec rhs=a.multiply(u,dt,alpha,true);
             for(int i=0;i<d.count;++i)
                 rhs[i]=rhs[i]/dt+(c.test=="mms" ? a.load[i]*exp(-endpoint/300) : alpha*a.edge[i]*(ts-c.t0));

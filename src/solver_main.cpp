@@ -12,6 +12,7 @@ using solver_io::event;
 int run(const filesystem::path& input,const filesystem::path& output,const filesystem::path& cancel){
     string id;try{
         auto request=decode_request(load(input));id=request.run_id;if(filesystem::exists(output))throw runtime_error("Result file already exists");event({{"run_id",id},{"state","running"},{"progress",0}});int last=-1;
+        // Появление файла отмены сообщает решателю, что пользователь остановил расчёт.
         auto result=solve_sequential(request,[&](double progress){if(filesystem::exists(cancel))return false;int percent=int(progress*100);if(percent>=last+5){event({{"run_id",id},{"state","running"},{"progress",progress}});last=percent;}return true;},solver_io::preview_writer(output,id));
         write_result(encode_result(request,result),output);event({{"run_id",id},{"state","completed"},{"progress",1}});return 0;
     }catch(const SolverCancelled&){event({{"run_id",id},{"state","cancelled"}});return 2;}

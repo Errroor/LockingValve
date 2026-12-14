@@ -6,6 +6,7 @@ import sys
 import argparse, csv, json, statistics, subprocess, tempfile, time, uuid
 from pathlib import Path
 
+# Множитель задаёт темп роста температуры пара до достижения верхней границы.
 def ramp(factor):
     points, T = [], 90.
     for t in range(0, 21001, 60):

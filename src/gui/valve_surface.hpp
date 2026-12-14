@@ -19,11 +19,13 @@ public:
         :depth_(size_t(size.width())*size.height(),-1e30f),image(size,QImage::Format_RGB32){
         image.fill(QColor("#f8fafc"));
     }
+    // Координаты u и v задают положение вершины на изображении температурного поля.
     struct Vertex { QVector3D p; float u=0,v=0; };
     void triangle(Vertex a,Vertex b,Vertex c,QRgb metal,const QImage* field){
         using namespace std;
         const auto ab=b.p-a.p,ac=c.p-a.p;
         const float det=ab.x()*ac.y()-ab.y()*ac.x();
+        // Треугольник с почти нулевой площадью на экране пропускаем, чтобы избежать деления на ноль.
         if(abs(det)<1e-5f)return;
         const int x0=max(0,int(min({a.p.x(),b.p.x(),c.p.x()})));
         const int y0=max(0,int(min({a.p.y(),b.p.y(),c.p.y()})));

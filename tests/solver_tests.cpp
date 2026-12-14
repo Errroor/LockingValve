@@ -30,6 +30,7 @@ double eigen_error(size_t nz,double maxDt,bool twoModes=false,bool semidiscrete=
 int main(){try{
     auto mesh=make_mesh({.12,.26,.48},7,9);check(mesh.volumes.size()==63,"Mesh dimensions");double volume=0;for(double v:mesh.volumes)volume+=v;check(abs(volume-lockingvalve::pi*(.26*.26-.12*.12)*.48)<1e-14,"Cylindrical volume");check(mesh.r_faces.front()==.12&&mesh.r_faces.back()==.26,"Radial faces");check(mesh.z_faces.front()==0&&mesh.z_faces.back()==.48,"Axial faces");
     rejects([]{make_mesh({.12,.26,.48},0,2);});rejects([]{make_mesh({.26,.12,.48},2,2);});rejects([]{make_mesh({.12,.26,.48},1000001,2);});
+    // Равномерно нагретая изолированная стенка должна сохранять начальную температуру.
     ThermalOperator isolated(mesh,{7800,520,35},insulated());vector<double> a(63,25),b(63);isolated.advance(a,b,isolated.stability_step(),{});check(a==b,"Constant insulated field changed");
     for(size_t k=0;k<a.size();++k)a[k]=20+double(k);
     double initialEnergy=energy(mesh,a);for(int n=0;n<100;++n){isolated.advance(a,b,isolated.stability_step(),{});a.swap(b);}check(abs(energy(mesh,a)-initialEnergy)<1e-12,"Insulated energy is not conserved");

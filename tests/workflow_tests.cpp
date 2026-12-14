@@ -108,6 +108,7 @@ private slots:
         w.findChild<QLineEdit*>("initial_temperature_c")->setText("invalid draft, preserved");exportAndRecord(w,"complete",report);
         QCOMPARE(w.findChild<QLineEdit*>("initial_temperature_c")->text(),QString("invalid draft, preserved"));
     }
+    // Сбой одного задания не должен препятствовать выгрузке остальных результатов.
     void solverErrorRetainsOtherModesAndExportsIncompleteBatch(){
         Window w(RunnerOptions{QCoreApplication::applicationDirPath()+"/process_fixture" LV_EXE_SUFFIX,{"fail-first"},1000,100});QVERIFY(prepare(w,"solver-error"));
         button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);
@@ -117,6 +118,7 @@ private slots:
         auto report=ranking(w)->archiveRanking();int candidates=0;for(const auto& row:report["rows"])candidates+=row["candidate"].get<bool>();QCOMPARE(candidates,2);
         exportAndRecord(w,"solver-error");
     }
+    // Даже при отсутствии допустимых режимов фактические показатели нужны для анализа.
     void noAdmissibleModesStillExportsComputedFacts(){
         Window w;QVERIFY(prepare(w,"no-candidates",true));button(w,"Запустить пакет")->click();QTRY_VERIFY_WITH_TIMEOUT(button(w,"Запустить пакет")->isEnabled(),20000);
         QCOMPARE(batch(w)->state(),BatchState::Completed);compare(w,"no_candidates");

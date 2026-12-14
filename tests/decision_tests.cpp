@@ -13,6 +13,7 @@ template<class F>void rejects(F action){bool rejected=false;try{action();}catch(
 int main(){try{
     auto inputs=ranking_fixture::inputs();for(size_t i=0;i<inputs.size();++i){inputs[i].result_file="synthetic-result-"+to_string(i)+".json";inputs[i].result_sha256=string(64,char('a'+i));}
     auto ranking=encode_ranking(rank_modes(inputs,time_margin_order));ranking["batch_id"]="decision-batch";
+    // Фиксируем исходный рейтинг, чтобы обнаружить изменения перед подтверждением выбора.
     auto make=[&](const string& name,const string& time,const string& id){return make_decision(inputs,ranking,inputs[2].request.run_id,name,time,id);};
     auto record=make("Тестовый инженер","2026-11-29T12:34:56Z","decision-one");validate_decision(record);check(record.at("engineer")=="Тестовый инженер");check(record.at("confirmed_at_utc")=="2026-11-29T12:34:56Z");
     check(record.at("run_id")==inputs[2].request.run_id&&record.at("mode_id")==inputs[2].request.mode_id);check(record.at("input_revision")=="rank-revision"&&record.at("solver_version")=="sequential-fvm-1");check(record.at("ranking_snapshot")==ranking&&record.at("result_sha256")==inputs[2].result_sha256);check(!record.at("electronic_signature").get<bool>()&&!record.at("equipment_commands_sent").get<bool>());

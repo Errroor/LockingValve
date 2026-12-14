@@ -14,6 +14,7 @@ int main(int argc,char** argv){
     QCoreApplication app(argc,argv);auto args=app.arguments();if(args.size()!=5)return 4;
     QFile input(args[2]);if(!input.open(QIODevice::ReadOnly))return 5;
     auto request=decode_request(Json::parse(input.readAll().toStdString()));auto scenario=args[1];
+    // Подменяем события рабочего процесса, чтобы воспроизводить ошибки протокола.
     auto send=[&](const Json& event){cout<<event.dump()<<endl;};
     if(scenario=="silent"){QThread::msleep(10000);return 1;}
     if(scenario=="malformed"){cout<<"not-json"<<endl;return 0;}

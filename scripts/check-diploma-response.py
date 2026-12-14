@@ -17,6 +17,7 @@ def response(times, coefficients=COEFFICIENTS, max_step=.25):
         raise ValueError("Invalid integration time axis")
     if not all(math.isfinite(v) for v in coefficients.values()) or coefficients["a3"] <= 0:
         raise ValueError("Invalid transfer function coefficients")
+    # Производные задают систему первого порядка для интегрирования методом Рунге — Кутты.
     def derivative(v):
         return (v[1], v[2], (coefficients["gain"]-v[0]-coefficients["a1"]*v[1]-coefficients["a2"]*v[2])/coefficients["a3"])
     def add(v, k, h):

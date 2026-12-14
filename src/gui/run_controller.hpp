@@ -21,6 +21,7 @@ case JobState::Cancelling:return "cancelling";case JobState::Completed:return "c
 inline QString job_state_label(JobState s){switch(s){
 case JobState::Idle:return "Нет задания";case JobState::Queued:return "В очереди";case JobState::Running:return "Выполняется";
 case JobState::Cancelling:return "Ожидается отмена";case JobState::Completed:return "Завершено";case JobState::Failed:return "Ошибка";case JobState::Cancelled:return "Отменено";}return "Ошибка";}
+// Время ожидания сообщений и задержка до принудительной остановки задаются в миллисекундах.
 struct RunnerOptions {QString program;QStringList prefixArguments;int silenceWarningMs=30000,stopGraceMs=2000;bool mpi=false;int processes=1;};
 class RunController final:public QObject {
     QProcess* process_;
@@ -49,6 +50,7 @@ class RunController final:public QObject {
     void transition(JobState s){state_=s;record("state");if(stateChanged)stateChanged(s);}
     void finish(JobState s,const QString& message){if(!active_)return;wallTime_=elapsed_.nsecsElapsed()/1e9;active_=false;monitor_->stop();transition(s);if(done)done(s==JobState::Completed,message);}
     void fault(const QString& code,const QString& message){if(error_.isEmpty()){errorCode_=code;error_=message;record("error",message);}process_->kill();}
+    // Сообщение решателя может прийти частями, поэтому сохраняем незавершённую строку в буфере.
     void output(){
         using namespace std;
         buffer_+=process_->readAllStandardOutput();if(buffer_.size()>65536){fault("PROTOCOL_SIZE","Слишком большой ответ расчетного процесса");return;}
@@ -78,6 +80,7 @@ class RunController final:public QObject {
         }
     }
     void stderrOutput(){stderr_+=process_->readAllStandardError();if(stderr_.size()>16384)stderr_=stderr_.right(16384);}
+    // Проверяем код завершения и содержимое результата до показа статуса задания.
     void exited(int code,QProcess::ExitStatus status){
         using namespace std;
         if(!active_)return;output();stderrOutput();
@@ -138,6 +141,7 @@ public:
         }
         auto args=options_.prefixArguments;args<<requestPath()<<resultPath()<<directory_->filePath("cancel.flag");process_->setProgram(program);process_->setArguments(args);process_->start();monitor_->start();
     }
+    // Сначала уведомляем решатель об отмене, затем контролируем завершение процесса.
     void cancel(){
         if(!active_||state_==JobState::Cancelling)return;transition(JobState::Cancelling);QFile flag(directory_->filePath("cancel.flag"));
         if(!flag.open(QIODevice::WriteOnly)||flag.write("cancel\n")!=7)record("cancel_flag_error","Не удалось передать запрос отмены; ожидается принудительная остановка");

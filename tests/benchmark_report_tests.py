@@ -21,6 +21,7 @@ class BenchmarkReportTests(unittest.TestCase):
                 result.append({"backend": name, "cycle": cycle, "phase": "measured", "compute_s": value, "process_wall_s": value*2})
         return result
 
+    # Ускорение вычисляется по медианам времени после исключения прогревочного запуска.
     def test_ratio_of_medians_excludes_warmup_and_preserves_range(self):
         report = benchmark.summarize(self.samples())
         self.assertEqual(report["sequential"]["compute_s"], {"count": 3, "median": 3, "min": 1, "max": 100, "speedup_ratio_of_medians": 1})

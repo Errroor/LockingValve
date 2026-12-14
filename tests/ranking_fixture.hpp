@@ -9,6 +9,7 @@ using namespace std;
 // Искусственные поля нужны только для проверки отбора и порядка режимов. Физическую модель здесь не проверяем.
 inline vector<lockingvalve::RankingInput> inputs() {
     using namespace lockingvalve;
+    // При копировании режима меняем идентификатор, чтобы различать записи в рейтинге.
     auto p = demo_project(); auto extra = p.modes[0]; extra.id = new_mode("D").id; extra.name = "D synthetic"; p.modes.push_back(extra);
     apply_teaching_conditions(p);
     for (auto& c : p.evaluation.criteria) { c.region = "whole_model"; c.interval = "all"; c.equality = "allow"; c.source = "Synthetic ranking limit"; }

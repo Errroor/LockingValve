@@ -39,6 +39,7 @@ lockingvalve::SolverResult run_fem(const lockingvalve::SolverRequest& q,const fu
     auto c=fem_config(q);kernel::Comm world;
     SolverResult result;
     const size_t width=kernel::grid_width(c), layers=c.nz+1;
+    // Полную сетку для передачи в интерфейс формирует только процесс с номером ноль.
     if(world.rank==0){
         result.fem_mesh=make_fem_mesh(q);
         result.mesh.nr=width;
@@ -54,6 +55,7 @@ lockingvalve::SolverResult run_fem(const lockingvalve::SolverRequest& q,const fu
             observer.steam_temperature=[&b](double t){return profile_temperature(b,t);};
         }
     }
+    // Ядро хранит приращения по рядам z. Для интерфейса меняем порядок индексов и возвращаем начальную температуру.
     observer.frame=[&](double t,const kernel::Vec& full){
         Frame frame{t,vector<double>(width*layers,c.t0)};
         for(size_t r=0;r<width;++r)

@@ -23,6 +23,7 @@ class GeometryView final:public QWidget {
     QPointF last_,pan_;
     double yaw_=-.48,pitch_=.29,zoom_=1;
     bool cut_=false;
+    // Вращением профиля вокруг оси получаем поверхность для отображения корпуса.
     void lathe(const std::vector<QPointF>& profile,QColor color,QVector3D offset={},bool alongX=false,bool wall=false,int segments=64){
         using namespace std;
         auto vertex=[&](QPointF point,int i){double angle=2*lockingvalve::pi*i/segments;QVector3D p(float(point.x()*cos(angle)),float(point.y()),float(point.x()*sin(angle)));if(alongX)p={p.y(),p.x(),p.z()};return p+offset;};
@@ -119,6 +120,7 @@ public:
     void setGeometryData(const lockingvalve::Geometry& g,bool fem=false,double lip=0){
         fem_=fem;geometry_=g;lip_=lip;field_={};rebuild();resetView();
     }
+    // Цвет расчётного участка обновляется при выборе другого момента времени.
     void setField(double inner,double base,double length,double lip,const QImage& field){
         if(!fem_ || geometry_.inner_mm!=inner || geometry_.outer_mm!=base ||
            geometry_.length_mm!=length || lip_!=lip){

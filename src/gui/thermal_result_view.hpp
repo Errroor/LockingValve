@@ -109,6 +109,7 @@ class ThermalResultView final : public QWidget {
     QPushButton *viewValve_;
     QString modeName_;
     bool previous_ = false;
+    // Синхронизируем отдельное окно клапана с выбранным моментом на странице результатов.
     void syncValve() {
         if (!valve_->isVisible() || valve_->watching() || !hasResult() ||
             result_.at("model") != lockingvalve::fem_model)
@@ -131,6 +132,7 @@ class ThermalResultView final : public QWidget {
         if (!file.open(QIODevice::WriteOnly) || file.write(bytes) != bytes.size() || !file.commit())
             throw runtime_error("Не удалось сохранить контрольные точки");
     }
+    // По каждой точке строим отдельную кривую на общей оси времени.
     void rebuildCurves(const std::vector<lockingvalve::ControlPoint> &points) {
         using namespace std;
         vector<TemperatureCurves::Curve> curves;
@@ -179,6 +181,7 @@ public:
         valve_->activateWindow();
         syncValve();
     }
+    // Изменение проекта делает предыдущие результаты непригодными для нового выбора.
     void markPrevious() {
         previous_ = true;
         viewValve_->setText("Открыть прогрев · прежние данные");

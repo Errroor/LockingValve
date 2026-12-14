@@ -8,6 +8,7 @@ namespace lockingvalve {
     using namespace std;
 
     // Участок радиальной сетки прежней конечно-объёмной модели.
+    // В МКЭ используется другое разбиение, по рядам узлов вдоль оси z.
     struct RadialPartition {
         size_t begin; // Индекс первой ячейки участка.
         size_t count; // Количество ячеек участка.

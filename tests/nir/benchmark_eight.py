@@ -39,6 +39,7 @@ rows=[]
 for case in templates:
     selected=[trial for trial in trials if trial['case']==case]
     reference=next(row for row in baseline['rows'] if row['case']==case and row['p']==0)
+    # Полное время включает запуск процессов, а время решателя охватывает только вычисления.
     wall=statistics.median(trial['external_wall_s'] for trial in selected)
     solver=statistics.median(trial['summary']['solver_s'] for trial in selected)
     rows.append(dict(case=case,p=8,repeats=3,wall_median_s=wall,solver_median_s=solver,speedup_wall=reference['wall_median_s']/wall,speedup_solver=reference['solver_median_s']/solver))

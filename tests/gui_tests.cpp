@@ -67,6 +67,7 @@ class GuiTests : public QObject {
         timer.stop();return elapsed.elapsed()>5000?-1:seen;
     }
 private slots:
+    // Отсутствие MPI должно приводить к сообщению об ошибке без скрытого запуска другой реализации.
     void missingMpiDoesNotRunSerial(){
         const auto oldPath=qgetenv("PATH");
         const auto oldProgramFiles=qgetenv("ProgramFiles");
@@ -170,6 +171,7 @@ private slots:
         button(w,"Расчеты")->click();
         QCOMPARE(run->currentData().toString(),QString::fromStdString(w.project_.modes.back().id));
     }
+    // Проверяем весь путь от расчёта трёх режимов до исключения аварийного режима.
     void controlledBatchAndWarning(){
         Window window;window.resize(1366,730);window.show();
         auto load=window.findChild<QAction*>("controlledTemplate");
@@ -516,6 +518,7 @@ private slots:
         QVERIFY(probe->text().contains("45.0"));
         QVERIFY(!delta->property("alarm").toBool());
     }
+    // Проверяем два источника кадров, текущий расчёт и воспроизведение сохранённых полей.
     void valvePlaybackAndLivePreview(){
         Window window;window.show();
         window.findChild<QAction*>("nirTemplate")->trigger();
@@ -707,6 +710,7 @@ private slots:
             QVERIFY(QFile::copy(snapshot,review+"/fem-workflow.lvsnapshot"));QVERIFY(QFile::copy(path,review+"/fem-field.csv"));
         }
     }
+    // На малых экранах проверяем доступность кнопок и отсутствие горизонтального переполнения.
     void mainPagesRemainReachableInSmallWindows() {
         Window window;
         loadLegacy(window);
@@ -783,6 +787,7 @@ private slots:
         project_archive::Source source;source.project=inputs[0].request.project;source.numerical=project_archive::numerical(2,2,180,1,60,4);source.batch={{"batch_id","history-batch"},{"state","completed"},{"run_ids",Json::array()}};for(const auto& item:items)source.batch["run_ids"].push_back(item.request.run_id);source.items=items;source.decisions=ranking.archiveDecisions();
         auto archive=project_archive::capture(source);for(size_t i=0;i<items.size();++i)QCOMPARE(archive["runs"][i]["request"]["run_id"],Json(items[i].request.run_id));ArchiveViewer viewer(archive);auto table=viewer.findChild<QTableWidget*>("archiveDecisions");QCOMPARE(table->rowCount(),2);QCOMPARE(table->item(0,0)->text(),QString("Archive history test"));QCOMPARE(table->item(0,2)->text(),QString::fromStdString(inputs[2].request.run_id));QCOMPARE(table->item(1,2)->text(),QString::fromStdString(inputs[2].request.run_id));QVERIFY(!viewer.findChild<QPushButton*>("confirmEngineerMode"));
     }
+    // Отмена диалога и пустое имя не должны создавать запись в журнале.
     void decisionCancelAndBlankNameCreateNoRecord(){
         QTemporaryDir directory; auto items=rankingItems(directory,ranking_fixture::inputs());
         auto path=directory.filePath("decisions.json"); RankingPanel panel(nullptr,path);

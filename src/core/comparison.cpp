@@ -23,8 +23,10 @@ Json compare_results(const SolverRequest& sq,const Json& seq,const SolverRequest
     if(seq.at("steps")!=mpi.at("steps")||seq.at("stability_step_s")!=mpi.at("stability_step_s"))throw invalid_argument("Несопоставимые расчеты: число шагов или предел устойчивости");
     for(auto name:{"os","architecture","compiler","build"})if(!environment.contains(name)||!environment.at(name).is_string()||environment.at(name).get<string>().empty())throw invalid_argument("Comparison environment is incomplete");
     if(!environment.contains("logical_processors")||!environment.at("logical_processors").is_number_integer()||environment.at("logical_processors")<1)throw invalid_argument("Invalid comparison processor metadata");
+    // Ускорение считаем по времени вычислений без запуска процессов и записи файлов.
     double sequentialTime=seq.at("compute_s"),mpiTime=mpi.at("compute_s");if(!(sequentialTime>0&&mpiTime>0))throw invalid_argument("Время ядра должно быть положительным для сравнения");
     double ratio=sequentialTime/mpiTime;if(!isfinite(ratio)||ratio<=0)throw invalid_argument("Invalid timing ratio");
+    // Помимо максимальной ошибки сохраняем номер слоя и положение узла для разбора расхождения.
     double maximum=0;size_t frameIndex=0,cellIndex=0;
     for(size_t frame=0;frame<seq.at("frames").size();++frame){auto& a=seq.at("frames")[frame].at("temperature_c");auto& b=mpi.at("frames")[frame].at("temperature_c");for(size_t cell=0;cell<a.size();++cell){if(a[cell].is_null()&&b[cell].is_null())continue;double difference=abs(a[cell].get<double>()-b[cell].get<double>());if(!isfinite(difference))throw invalid_argument("Temperature difference overflow");if(difference>maximum){maximum=difference;frameIndex=frame;cellIndex=cell;}}}
     Json report={{"format","lockingvalve-comparison"},{"schema_version",1},{"model",sq.project.fem?fem_model:thermal_model},

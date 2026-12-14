@@ -13,6 +13,7 @@ namespace lockingvalve {
     void validate_utc_timestamp(const string& timestamp);
 
     // Создание записи о подтверждённом выборе режима прогрева.
+    // Перед записью повторно сверяем выбранный запуск с результатами ранжирования.
     Json make_decision(
         const vector<RankingInput>& inputs, // Данные для ранжирования режимов.
         const Json& expected_ranking,       // Ожидаемые результаты ранжирования.

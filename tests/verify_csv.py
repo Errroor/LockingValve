@@ -24,6 +24,7 @@ def need(ok, message):
     if not ok:
         raise AssertionError(message)
 
+# Числовые ячейки сверяем с расчётом с учётом допустимой погрешности.
 def numeric(row, key, expected):
     value = row[key]
     if expected is None:

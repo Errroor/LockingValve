@@ -34,6 +34,7 @@ struct Attributes {
 }
 int wmain(int argc,wchar_t** argv){
     if(argc!=7)return 1;
+    // Объект задания Windows объединяет дочерние процессы, чтобы завершать их вместе.
     Handle job,process,thread,readPipe,writePipe;string id;bool started=false;
     try{
         auto q=decode_request(solver_io::load(argv[4]));id=q.run_id;size_t used=0;int processes=stoi(argv[3],&used);

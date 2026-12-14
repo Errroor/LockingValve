@@ -3,5 +3,6 @@
 #pragma once
 
 namespace lockingvalve {
+// В формулах объёма и площади множитель 2π учитывает полный оборот вокруг оси.
 inline constexpr double pi = 3.141592653589793238462643383279502884;
 }

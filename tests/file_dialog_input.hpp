@@ -13,6 +13,7 @@
 inline void enter_test_file_path(QFileDialog* dialog,const QString& path){
     auto edit=dialog->findChild<QLineEdit*>("fileNameEdit");
     if(!edit)qFatal("Expected the Qt widget-based file dialog filename input");
+    // Явно передаём фокус полю, чтобы проверить тот же путь ввода, что и при работе с клавиатурой.
     edit->setFocus(Qt::OtherFocusReason);
     edit->setText(QDir::toNativeSeparators(QFileInfo(path).absoluteFilePath()));
 }

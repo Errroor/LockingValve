@@ -31,6 +31,7 @@ private slots:
         // Для открытия достаточно данных внутри архива, даже если все исходные результаты удалены.
         QCOMPARE(open(path),archive);QCOMPARE(archive.at("decisions").at("current_decision_id"),Json("archive-decision"));
     }
+    // Изменение байтов вложенного файла должно обнаруживаться при проверке снимка.
     void changedBytesOrBindingsAreRejectedBeforeReplacingSuccessfulCopy(){
         QTemporaryDir directory;auto s=source(directory);auto path=directory.filePath("good.lvsnapshot");auto archive=capture(s);save(archive,path);auto successful=read(path,max_file_bytes);
         auto bad=archive;bad["runs"][0]["result_text"]=bad["runs"][0]["result_text"].get<string>()+" ";QVERIFY_THROWS_EXCEPTION(invalid_argument,save(bad,path));QCOMPARE(read(path,max_file_bytes),successful);

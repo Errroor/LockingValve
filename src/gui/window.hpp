@@ -238,6 +238,7 @@ class Window final:public QMainWindow {
         return filesystem::path(p.toStdString());
 #endif
     }
+    // После правки исходных данных прежние результаты нельзя использовать для подтверждения нового решения.
     void invalidateResults() {
         if (resultView_) resultView_->markPrevious();
         if (ranking_) ranking_->markPrevious();
@@ -363,6 +364,7 @@ class Window final:public QMainWindow {
     }
 
     template <class F>
+    // Общая кнопка перехода сохраняет единое оформление на соседних страницах.
     void addNextButton(QVBoxLayout *page, const QString &title, const QString &id, F onClick) {
         auto row = new QHBoxLayout;
         row->addStretch();
@@ -552,9 +554,11 @@ class Window final:public QMainWindow {
         runMode_->setCurrentIndex(activeMode_);
         if(comparison_)comparison_->selectMode(runMode_->currentData().toString());
     }
+    // При отмене пары нужно остановить обе реализации, даже если одна ещё ожидает запуска.
     void cancelPair(){
         batch_->cancel();parallel_->cancel();cancelRun_->setEnabled(false);
     }
+    // Один набор параметров используем для последовательного и параллельного запуска.
     void startPair(bool all){
         using namespace std;
         if(paired_)return;
@@ -602,6 +606,7 @@ class Window final:public QMainWindow {
         if(!item.request.project.fem || item.resultPath.isEmpty())return;
         resultView_->valve()->watch(item.request,QFileInfo(item.resultPath).absolutePath());
     }
+    // Обновляем состояние пакета по мере получения сообщений от отдельных заданий.
     void updateBatch(size_t changed){
         if(resultView_->valve()->isVisible())watchCurrent();
         ranking_->setBatch(batch_->items(),true,batch_->id());
@@ -716,6 +721,7 @@ class Window final:public QMainWindow {
         status_->setText(text);
         status_->setVisible(!text.isEmpty());
     }
+    // При заполнении формы из проекта отличаем программную установку значений от правок пользователя.
     void fill(){
         using namespace std;
         invalidateResults();filling_=true;
@@ -874,6 +880,7 @@ class Window final:public QMainWindow {
         if(!read()){showPage(invalidPage_);inputMessage("Исправьте нечисловые значения. Ввод сохранен в форме.");return false;}auto chosen=QFileDialog::getSaveFileName(this,"Сохранить проект",{},"LockingValve (*.json)");if(chosen.isEmpty())return false;
         try{save_project(project_,path(chosen));path_=path(chosen);dirty_=false;auto text="Сохранено "+QDateTime::currentDateTime().toString("dd.MM.yyyy HH:mm");identity_->setText(text);saveInfo_->setText(text);inputMessage({});return true;}catch(const exception& e){QMessageBox::critical(this,"Ошибка сохранения",QString::fromUtf8(e.what()));return false;}}
     bool leave(){if(!dirty_)return true;auto answer=QMessageBox::question(this,"Несохраненные изменения","Сохранить изменения перед продолжением?",QMessageBox::Save|QMessageBox::Discard|QMessageBox::Cancel,QMessageBox::Cancel);return answer==QMessageBox::Discard||(answer==QMessageBox::Save&&save());}
+    // Одна команда открытия обслуживает и исходные данные, и снимок с результатами.
     void open(){
         using namespace std;
         if(archive_->busy()){
@@ -900,6 +907,7 @@ class Window final:public QMainWindow {
             project_=std::move(candidate);path_=path(chosen);fill();showPage(0);
         }catch(const exception& e){QMessageBox::critical(this,"Ошибка открытия",QString::fromUtf8(e.what()));}
     }
+    // Перед закрытием проверяем несохранённые изменения и состояние запущенных заданий.
     void closeEvent(QCloseEvent* e)override{if(paired_){closeAfterCancel_=true;cancelPair();e->ignore();return;}if((comparison_&&comparison_->busy())||(ranking_&&ranking_->busy())||(archive_&&archive_->busy())||(csv_&&csv_->busy())){QMessageBox::information(this,"Идет операция","Дождитесь завершения расчета, сравнения или сохранения. Расчет можно отменить в разделе «Расчеты».");e->ignore();return;}if(leave())e->accept();else e->ignore();}
 public:
     void resizeEvent(QResizeEvent* event) override {

@@ -55,6 +55,7 @@ void evaluate(ConstraintCheck& check, const MetricsAnalysis& analysis,
     const double start = check.interval == "all" ? 0 : *check.start_s;
     const double end = check.interval == "all" ? duration_s : *check.end_s;
     check.start_s = start; check.end_s = end;
+    // Границы интервала должны совпадать с сохранёнными моментами времени.
     auto hasTime = [&](double time) { return any_of(region->frames.begin(), region->frames.end(),
                                                        [&](auto& frame) { return frame.time_s == time; }); };
     if (start < 0 || end > duration_s || !hasTime(start) || !hasTime(end)) {
@@ -76,6 +77,7 @@ void evaluate(ConstraintCheck& check, const MetricsAnalysis& analysis,
             if(!rate && !review.inRange){check.reason="Вне диапазона. Предел ΔT неположителен";return;}
             if(rate && !review.rate){check.reason="Нет поля за 60 с до проверяемого момента";return;}
             const auto& worst=rate?*review.rate:review.gap;
+            // Фиксируем значение и предел из одного сечения и одного момента времени.
             if(!check.margin || worst.margin()<*check.margin){
                 check.fact=worst.value;check.limit=worst.limit;check.time_s=frame.time_s;
                 check.margin=worst.margin();
@@ -120,6 +122,7 @@ void evaluate(ConstraintCheck& check, const MetricsAnalysis& analysis,
                                  ". Показан перепад по толщине при наименьшем запасе";
 }
 }
+// Сохраняем идентификаторы запуска, чтобы проверку можно было связать с исходными данными.
 ConstraintReport check_constraints(const SolverRequest* request, const Json& result) {
     ConstraintReport report;
     for (auto quantity : quantities) report.checks.push_back(describe(quantity, request));

@@ -17,6 +17,7 @@ private slots:
         RunController run;vector<JobState> states;int doneCount=0;bool success=false;run.stateChanged=[&](JobState s){states.push_back(s);};run.done=[&](bool ok,const QString&){success=ok;++doneCount;};run.start(request());QVERIFY(!states.empty()&&states.front()==JobState::Queued);
         QTRY_COMPARE_WITH_TIMEOUT(doneCount,1,10000);QVERIFY(success);QVERIFY(states==vector<JobState>({JobState::Queued,JobState::Running,JobState::Completed}));auto log=journal(run);QCOMPARE(log.at("state"),Json("completed"));QCOMPARE(log.at("complete"),Json(true));QCOMPARE(log.at("run_id"),Json("controller-run"));cleanup(run);
     }
+    // Отсутствие исполняемого файла проверяем отдельно от ошибки уже запущенной программы.
     void missingProgramFailsOnce(){
         RunController run(nullptr,{QCoreApplication::applicationDirPath()+"/missing-solver.exe",{},80,100});int finishes=0;run.done=[&](bool ok,const QString&){QVERIFY(!ok);++finishes;};run.start(request());QTRY_COMPARE_WITH_TIMEOUT(finishes,1,5000);QCOMPARE(run.state(),JobState::Failed);QCOMPARE(run.errorCode(),QString("START_FAILED"));QVERIFY(run.result.is_null());QCOMPARE(journal(run).at("complete"),Json(false));cleanup(run);
     }

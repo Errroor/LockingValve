@@ -11,6 +11,7 @@ public:
     std::function<std::array<double,5>()> dimensions;
     bool flange=false;
     explicit NirGeometryView(QWidget* parent=nullptr):QWidget(parent){setMinimumHeight(190);}
+    // Размеры модели переводим в экранные координаты только для отрисовки.
     void paintEvent(QPaintEvent*)override{
         using namespace std;
         QPainter p(this);p.fillRect(rect(),QColor("#f8fafc"));p.setPen(QColor("#526074"));

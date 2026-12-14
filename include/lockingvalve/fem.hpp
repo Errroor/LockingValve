@@ -7,6 +7,7 @@ namespace lockingvalve {
     using namespace std;
 
     // Проверка корректности исходных параметров расчёта.
+    // Размеры в форме заданы в миллиметрах. Ядро получает их в метрах.
     void validate_fem_request(const SolverRequest& request);
 
     // Формирование расчётной сетки МКЭ.

@@ -13,6 +13,7 @@ int main(){try{
     CsvContext context{"csv-unit","2026-11-29T20:00:00Z","csv-batch","completed",true};vector<CsvRun> runs;
     auto fixture=ranking_fixture::inputs();for(const auto& in:fixture){CsvRun run;run.request=in.request;run.state="completed";run.result_file="Synthetic result.json";run.result_sha256=string(64,'a');run.result=in.result;runs.push_back(run);}
     string output;auto save=[&](CsvKind kind,const vector<CsvRun>& selected){output.clear();return write_csv(kind,context,selected,[&](string_view bytes){output+=bytes;});};
+    // Для каждого вида выгрузки отдельно сверяем состав и число строк.
     auto stats=save(CsvKind::Summary,runs);check(stats.rows==12&&stats.bytes==output.size());check(output.rfind("csv_schema_version,export_kind,text_encoding,",0)==0);check(output.find("criterion_unit")!=string::npos&&output.find("peak_heating_rate_c_min")!=string::npos);
     stats=save(CsvKind::Field,runs);check(stats.rows==64&&stats.bytes==output.size());check(output.find("r_m,z_m,temperature_c,reason\r\n")!=string::npos);
     stats=save(CsvKind::ControlPoints,runs);check(stats.rows==48);check(output.find("default-cell-centers-v1")!=string::npos);

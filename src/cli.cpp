@@ -13,6 +13,7 @@ int main(int argc,char** argv){
         if(command=="new")save_project(new_project("Untitled project"),argv[2]);
         else if(command=="nir")save_project(nir_project(),argv[2]);
         else if(command=="demo")save_project(demo_project(),argv[2]);
+        // Команда проверки читает проект с диска и выводит замечания без изменения файла.
         else if(command=="validate"){
             auto p=open_project(argv[2]);auto errors=validate(p);
             for(auto& e:errors)cerr<<e.field<<": "<<e.message<<'\n';

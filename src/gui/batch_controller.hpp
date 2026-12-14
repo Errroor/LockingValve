@@ -16,6 +16,7 @@ struct BatchItem {
     bool mpi=false;
     int processes=1;
 };
+// Частичный результат позволяет анализировать завершённые режимы при сбое остальных.
 enum class BatchState {Idle,Running,Completed,Partial,Failed,Cancelled};
 inline const char* batch_state_name(BatchState s){switch(s){case BatchState::Idle:return "idle";case BatchState::Running:return "running";case BatchState::Completed:return "completed";case BatchState::Partial:return "partial";case BatchState::Failed:return "failed";case BatchState::Cancelled:return "cancelled";}return "failed";}
 inline QString batch_state_label(BatchState s){switch(s){case BatchState::Idle:return "Нет пакета";case BatchState::Running:return "Выполняется пакет";case BatchState::Completed:return "Пакет завершен";case BatchState::Partial:return "Пакет завершен частично";case BatchState::Failed:return "Пакет завершен с ошибками";case BatchState::Cancelled:return "Пакет отменен";}return "Ошибка";}
@@ -40,6 +41,7 @@ class BatchController final:public QObject {
         if(!file.open(QIODevice::WriteOnly)||file.write(bytes)!=bytes.size()||!file.commit())if(warning)warning("Не удалось сохранить журнал пакета");
     }
     void notify(size_t index){save();if(changed)changed(index);}
+    // Номер поколения защищает новый пакет от отложенных вызовов предыдущего.
     void later(){auto generation=generation_;QTimer::singleShot(0,this,[this,generation]{if(active_&&generation==generation_)advance();});}
     void advance(){
         using namespace std;
@@ -74,6 +76,7 @@ public:
     size_t currentIndex()const{return current_;}
     QString id()const{return id_;}
     QString manifestPath()const{return directory_?directory_->filePath("batch.json"):QString();}
+    // Каждому режиму соответствует отдельное задание со своим состоянием и результатом.
     void start(const std::vector<lockingvalve::SolverRequest>& requests){
         using namespace std;
         if(active_)throw runtime_error("A batch is already running");

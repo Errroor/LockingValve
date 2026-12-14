@@ -36,11 +36,13 @@ public:
         auto note = new QLabel("При сохранении будут записаны время нажатия «Подтвердить выбор» в UTC и ссылки на проверенные данные. Отмена не создает решение."); note->setWordWrap(true); layout->addWidget(note);
         auto buttons = new QHBoxLayout; buttons->addStretch(); auto cancel = new QPushButton("Отмена"); cancel->setObjectName("cancelDecision"); confirm_ = new QPushButton("Подтвердить выбор"); confirm_->setObjectName("submitDecision"); buttons->addWidget(cancel); buttons->addWidget(confirm_); layout->addLayout(buttons);
         connect(cancel,&QPushButton::clicked,this,&QDialog::reject);
+        // Проверяем имя до передачи решения на сохранение.
         connect(confirm_,&QPushButton::clicked,this,[this] {
             try { auto name = engineer_->text().trimmed(); lockingvalve::validate_engineer_name(name.toStdString()); if (submit) submit(name); }
             catch(const exception& error) { showError(QString::fromUtf8(error.what())); }
         });
     }
+    // Блокируем повторное подтверждение, пока идёт проверка исходных результатов.
     void setWorking(bool value) { engineer_->setEnabled(!value); confirm_->setEnabled(!value); if (value) error_->setText("Повторно проверяются результаты и ссылки. Можно отменить запись…"); }
     void showError(const QString& message) { setWorking(false); error_->setText(message); }
 };
